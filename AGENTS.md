@@ -59,6 +59,15 @@
 - 검증: `tests/test_free_incidents.py`·`test_senior_career.py`·`test_operating_branches.py`, `engine/tests/test_phase9_adapter.py`, 브라우저 `scripts/phase9-qa.mjs`(9개 검사, 포트 8789/5189, OS 임시 저장)·보완 `phase9-ux-qa.mjs`(9개, 8791/5191)·`phase9-seed-qa.mjs`(4개, 8792/5192, 공용 흐름 `phase9-flows.mjs`), 직렬 회귀 `scripts/phase9-regression.mjs --tag=이름`. **QA 실행 중에는 엔진/화면 소스를 수정하지 않습니다**(엔진 재시작·Vite 핫리로드로 결과 오염).
 - 기록: `docs/3d-world-expansion/PHASE9_GAME_DESIGN.md`·`PHASE9_ARCHITECTURE.md`·`QA_REPORT_PHASE9.md`·`REVIEW_PHASE9.md`·`WORK_LOG_PHASE9.md`·`PHASE9_REFERENCES.md`. 최종 결과(주 9/9·seed 4/4·UX 9/9·직렬 회귀 10/10·Python 976·adapter 58·보호 1,482개 불변)와 알려진 한계(무시된 사건은 근무를 끝내지 않는 Phase 7 규칙, Phase 7 동의 내림 식 유지)는 `QA_REPORT_PHASE9.md`를 확인합니다. Tk GUI 311개는 실행하지 않았습니다. 사용자 요청 없이 Phase 10으로 진행하지 않습니다.
 
+## Phase 10 실험 브랜치 인계
+
+- `experiment/3d-final-integration-phase10` (Claude Code). 기준 Phase 9 `3e1b161`. 사용자 직접 플레이 평가 전 1차 완성본.
+- `aidc/incidents/phase10.py` 규칙 블록 `ops_rules`(`phase10-ops-v1`)를 **새** 사건/Linux/선임/자유 저장에만 기록합니다. 블록 없는 Phase 7~9 저장은 기존 판정·저장 모양 그대로, 모르는 블록은 열지 않습니다. 테스트에서 이전 형식 저장은 `tests/phase10_support.legacy()`로 만듭니다.
+- 새 저장 규칙(`IncidentSession`): 동의·배치 축소 기한은 모든 모드에서 `ceil10`(기한과 같으면 준수), 공유 장애는 `impacted`(서버 원장) 전체에 안내·보고하고 "복구 전 안내"·사후 관측 창(`post_since`)도 영향 작업 전체 기준, 진행 중 사건이 있을 때만 명시적 인계(`handoff_view`/`handoff_shift`: 해결로 세지 않음, 책임 인계/방치 분류, 이후 시간·조치 잠금), 원인 확정 뒤 `incident_forecast`(실제 엔진으로 각 복구 경로를 시험하고 `_atomic` 롤백, `_dry` 동안 저장·도착·새 사건 없음).
+- 어댑터 행동 `incident_forecast`(읽기 전용), `handoff_shift`(`confirm: true` 필수). 화면: 사건 카드 영향 비교표·고객별 안내·인계 패널, 목표 카드 '내 직무'와 [미해결 인계 검토].
+- 검증: `tests/test_phase10_rules.py`, `engine/tests/test_phase10_adapter.py`, 브라우저 `scripts/phase10-qa.mjs`(기본 headless, 8793/5193), 직렬 회귀 `scripts/phase10-regression.mjs --tag=이름`(`SRS_QA_HEADLESS=1`로 Phase 4~9 QA도 headless). 기록: `docs/3d-world-expansion/PHASE10_ARCHITECTURE.md`·`QA_REPORT_PHASE10.md`·`WORK_LOG_PHASE10.md`·`PHASE10_REQUIREMENTS_AUDIT.md`·`FIRST_PLAY_GUIDE.md`.
+- 사용자 플레이 평가 결과 없이 다음 Phase로 진행하지 않습니다.
+
 ## 프로젝트 정보
 
 - 프로젝트명: 서버실 생존기 (Server Room Survival)

@@ -36,7 +36,8 @@ async function measure(sel){
   const m=()=>page.evaluate(s=>{const e=document.querySelector(s);if(!e)return {selector:s,missing:true};const b=e.getBoundingClientRect(),x=b.x+Math.min(b.width/2,40),y=b.y+Math.min(b.height/2,12);
     return {selector:s,x:Math.round(b.x),y:Math.round(b.y),w:Math.round(b.width),h:Math.round(b.height),visible:b.width>0&&b.height>0&&b.y>=0&&b.y<innerHeight&&b.x>=0&&b.x<innerWidth,hit:e.contains(document.elementFromPoint(x,y)),disabled:!!e.disabled};},sel);
   const first=await m();if(first.missing||first.visible&&first.hit)return {...first,scrolled:false,pageScroll:false};
-  await page.locator(sel).first().scrollIntoViewIfNeeded();await page.waitForTimeout(150);const second=await m();
+  // Scroll the control to the middle of its own panel (a long table scrolled only "if needed" can sit under the sticky tab bar).
+  await page.evaluate(s=>document.querySelector(s)?.scrollIntoView({block:'center',inline:'nearest'}),sel);await page.waitForTimeout(150);const second=await m();
   return {...second,scrolled:true,pageScroll:await page.evaluate(()=>scrollX!==0||scrollY!==0)};
 }
 async function layoutCheck(label,sels,{prepare=async()=>{}}={}){
