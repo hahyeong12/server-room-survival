@@ -122,6 +122,8 @@ try{
     const events=JSON.stringify(payload(g.id));assert.ok(events.includes('다음 교대에 인계'),'handoff logged in the incident timeline');
     await shot('p10-handoff-result.png');
     await restart('after handoff');g=await U.G(page);assert.equal(g.incident.handedOff,true);assert.equal(g.canAdvance,false);
+    // Review R7: after the handoff the card is a record only (no controls the engine would refuse).
+    await U.incidentTab(page,id);for(const sel of [`[data-incident-notify="${id}"]`,`[data-incident-actions="${id}"]`,`[data-hypothesis="${id}"]`,`[data-forecast-run="${id}"]`])assert.equal(await page.locator(sel).count(),0,sel);
     await U.drain(page);if(await page.locator('#screen-dialog[open]').count()){await U.click(page,'#screen-dialog[open] [data-next=stay]').catch(()=>{});await settle(page);}
     const src=g.id,h0=await bytes(src);await U.incidentTab(page);await U.click(page,'[data-ws-tab=result]');
     await page.waitForSelector('[data-retry-shift]');await U.click(page,'[data-retry-shift]');await page.waitForTimeout(800);
