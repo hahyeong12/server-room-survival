@@ -1,0 +1,20 @@
+FAIL shared UPS incident: both customers in scope, one notice reaches both, forecast shows the battery risk, both protected and reported: forecast 1280x720@1.5 {"selector":"[data-forecast=\"INC-F1\"] table","x":176,"y":259,"w":578,"h":373,"visible":true,"hit":false,"disabled":false,"scrolled":true,"pageScroll":false}
+phase10 QA: 0/1 passed
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: forecast 1280x720@1.5 {"selector":"[data-forecast=\"INC-F1\"] table","x":176,"y":259,"w":578,"h":373,"visible":true,"hit":false,"disabled":false,"scrolled":true,"pageScroll":false}
+    at layoutCheck (file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/phase10-qa.mjs:45:106)
+    at async file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/phase10-qa.mjs:73:5
+    at async check (file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/phase10-qa.mjs:27:54)
+    at async file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/phase10-qa.mjs:63:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v26.13.1

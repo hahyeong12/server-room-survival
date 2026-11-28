@@ -4,6 +4,8 @@
 
 ![실제 Chrome 실행 화면 — 제1~5장 완주 후 수료](../../docs/3d-world-expansion/qa/phase5/graduation.png)
 
+**Phase 10 (1차 완성본):** 미해결 사건의 명시적 인계(해결로 세지 않음, 방치 기록), 공유 장애의 영향 고객 전체 안내·검증, 모든 모드에서 같은 기한 계산, 원인 확정 뒤 조치별 영향 비교(실제 엔진으로 시험 후 되돌림, 안내 단계에서만)가 새 저장에 적용됩니다. 첫 플레이는 [FIRST_PLAY_GUIDE.md](../../docs/3d-world-expansion/FIRST_PLAY_GUIDE.md), 검증은 `node scripts/phase10-qa.mjs`(headless)와 `node scripts/phase10-regression.mjs --tag=이름`, 결과는 [QA_REPORT_PHASE10.md](../../docs/3d-world-expansion/QA_REPORT_PHASE10.md).
+
 **Phase 8 Linux 연수:** 제5장을 수료한 3D 스토리 저장이 있으면 메뉴의 Linux 연수에서 정규 근무를 시작할 수 있습니다. 5개 근무에서 도구 선택 → 명령어 조립 → 직접 입력 → 시설팀과의 분업 → 독립 평가로 성장합니다. 수료 기록 없이도 10종 사건별 연습을 선택할 수 있습니다. [구조와 사건별 학습표](../../docs/3d-world-expansion/PHASE8_ARCHITECTURE.md), [공식 명령 문법·한계](../../docs/3d-world-expansion/PHASE8_REFERENCES.md), [실행 QA 결과](../../docs/3d-world-expansion/QA_REPORT_PHASE8.md)를 확인하세요.
 
 내 자리 모니터의 **Linux 탭**에서 가상 NOC·네트워크 노드·배정된 GPU 서버·해당 업무의 Kubernetes 환경을 선택합니다. 지원하는 읽기 전용 진단 호출은 28개이며 `help`로 구문을 확인합니다. 출력에서 증거를 모으고 해석한 뒤 사건 탭에서 가설을 제출하고, 해당 현장 콘솔에서 승인된 조치를 요청합니다. 복구 후에는 새 명령 출력과 정상 관찰을 근거로 검증하고 고객에게 보고해야 합니다. Linux 입력으로 실제 컴퓨터의 명령어를 실행하지 않습니다. 입력 240자·출력 6,000자와 정해진 대상만 지원하며 셸 연결·파이프·변경 명령은 거절합니다.

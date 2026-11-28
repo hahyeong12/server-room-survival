@@ -1,0 +1,155 @@
+{
+  "phase": 10,
+  "kind": "phase10",
+  "headless": true,
+  "checks": [
+    {
+      "name": "shared UPS incident: both customers in scope, one notice reaches both, forecast shows the battery risk, both protected and reported",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: forecast 1280x720@1.5 {\"selector\":\"[data-forecast=\\\"INC-F1\\\"] table\",\"x\":176,\"y\":259,\"w\":578,\"h\":373,\"visible\":true,\"hit\":false,\"disabled\":false,\"scrolled\":true,\"pageScroll\":false}\n    at layoutCheck (file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/phase10-qa.mjs:45:106)\n    at async file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/phase10-qa.mjs:73:5\n    at async check (file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/phase10-qa.mjs:27:54)\n    at async file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/phase10-qa.mjs:63:3"
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "commands": [],
+  "actions": [],
+  "shifts": [],
+  "layouts": [
+    {
+      "label": "forecast",
+      "width": 1366,
+      "height": 768,
+      "dpr": 1,
+      "boxes": [
+        {
+          "selector": "[data-forecast=\"INC-F1\"] table",
+          "x": 176,
+          "y": 315,
+          "w": 664,
+          "h": 309,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": true,
+          "pageScroll": false
+        },
+        {
+          "selector": "[data-forecast-run=\"INC-F1\"]",
+          "x": 777,
+          "y": 286,
+          "w": 63,
+          "h": 24,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": false,
+          "pageScroll": false
+        }
+      ]
+    },
+    {
+      "label": "forecast",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "boxes": [
+        {
+          "selector": "[data-forecast=\"INC-F1\"] table",
+          "x": 238,
+          "y": 732,
+          "w": 1064,
+          "h": 229,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": false,
+          "pageScroll": false
+        },
+        {
+          "selector": "[data-forecast-run=\"INC-F1\"]",
+          "x": 1239,
+          "y": 703,
+          "w": 63,
+          "h": 24,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": false,
+          "pageScroll": false
+        }
+      ]
+    },
+    {
+      "label": "forecast",
+      "width": 1280,
+      "height": 720,
+      "dpr": 1.5,
+      "boxes": [
+        {
+          "selector": "[data-forecast=\"INC-F1\"] table",
+          "x": 176,
+          "y": 259,
+          "w": 578,
+          "h": 373,
+          "visible": true,
+          "hit": false,
+          "disabled": false,
+          "scrolled": true,
+          "pageScroll": false
+        },
+        {
+          "selector": "[data-forecast-run=\"INC-F1\"]",
+          "x": 691,
+          "y": 433,
+          "w": 63,
+          "h": 24,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": true,
+          "pageScroll": false
+        }
+      ]
+    }
+  ],
+  "resources": [],
+  "forecasts": [
+    {
+      "id": "INC-F1",
+      "rows": [
+        {
+          "option": "none",
+          "text": "조치하지 않고 지켜보기\t복구 전에 영향 작업이 실패 → 사건 실패\t\n✕ 작업 실패\n요청 #1 Deccan Speech Research · D1 09:40 실패 · 기한 D1 11:40\n정지 0분 · 감속 운전 0분\n✕ 작업 실패\n요청 #2 Coral Coast Drone Robotics · D1 09:40 실패 · 기한 D1 11:00\n정지 0분 · 감속 운전 0분",
+          "jobs": [
+            {
+              "risk": "fail",
+              "text": "✕ 작업 실패\n요청 #1 Deccan Speech Research · D1 09:40 실패 · 기한 D1 11:40\n정지 0분 · 감속 운전 0분"
+            },
+            {
+              "risk": "fail",
+              "text": "✕ 작업 실패\n요청 #2 Coral Coast Drone Robotics · D1 09:40 실패 · 기한 D1 11:00\n정지 0분 · 감속 운전 0분"
+            }
+          ]
+        },
+        {
+          "option": "escalate_facility",
+          "text": "시설·전원팀 호출\n원인 조치 · 복구 뒤 정상 속도\n\t복구 전에 영향 작업이 실패 → 사건 실패\nD1 09:20 시설·전원팀 호출 시작\n\t\n✕ 작업 실패\n요청 #1 Deccan Speech Research · D1 09:40 실패 · 기한 D1 11:40\n정지 0분 · 감속 운전 0분\n✕ 작업 실패\n요청 #2 Coral Coast Drone Robotics · D1 09:40 실패 · 기한 D1 11:00\n정지 0분 · 감속 운전 0분",
+          "jobs": [
+            {
+              "risk": "fail",
+              "text": "✕ 작업 실패\n요청 #1 Deccan Speech Research · D1 09:40 실패 · 기한 D1 11:40\n정지 0분 · 감속 운전 0분"
+            },
+            {
+              "risk": "fail",
+              "text": "✕ 작업 실패\n요청 #2 Coral Coast Drone Robotics · D1 09:40 실패 · 기한 D1 11:00\n정지 0분 · 감속 운전 0분"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [],
+  "startedAt": "2026-11-28T18:34:36.125Z",
+  "browserVersion": "158.0.8127.38",
+  "finishedAt": "2026-11-28T18:35:05.761Z"
+}
