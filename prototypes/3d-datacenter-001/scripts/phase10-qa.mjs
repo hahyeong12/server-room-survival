@@ -33,8 +33,9 @@ const bytes=async id=>createHash('sha256').update(await readFile(join(stack.save
 const SIZES=[[1366,768,1],[1920,1080,1],[1280,720,1.5],[911,512,1.5]];
 async function emulate(width,height,dpr){await page.setViewportSize({width,height});cdp??=await ctx.newCDPSession(page);await cdp.send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:dpr,mobile:false});await page.waitForTimeout(300);assert.equal(await page.evaluate(()=>devicePixelRatio),dpr);}
 async function measure(sel){
-  const m=()=>page.evaluate(s=>{const e=document.querySelector(s);if(!e)return {selector:s,missing:true};const b=e.getBoundingClientRect(),x=b.x+Math.min(b.width/2,40),y=b.y+Math.min(b.height/2,12);
-    return {selector:s,x:Math.round(b.x),y:Math.round(b.y),w:Math.round(b.width),h:Math.round(b.height),visible:b.width>0&&b.height>0&&b.y>=0&&b.y<innerHeight&&b.x>=0&&b.x<innerWidth,hit:e.contains(document.elementFromPoint(x,y)),disabled:!!e.disabled};},sel);
+  const m=()=>page.evaluate(s=>{const e=document.querySelector(s);if(!e)return {selector:s,missing:true};// Hit-test the vertical middle: a table taller than its scrolling panel keeps its top edge under the sticky tab bar.
+    const b=e.getBoundingClientRect(),x=b.x+Math.min(b.width/2,40),y=b.y+b.height/2;
+    return {selector:s,x:Math.round(b.x),y:Math.round(b.y),w:Math.round(b.width),h:Math.round(b.height),visible:b.width>0&&b.height>0&&y>=0&&y<innerHeight&&b.x>=0&&b.x<innerWidth,hit:e.contains(document.elementFromPoint(x,y)),disabled:!!e.disabled};},sel);
   const first=await m();if(first.missing||first.visible&&first.hit)return {...first,scrolled:false,pageScroll:false};
   // Scroll the control to the middle of its own panel (a long table scrolled only "if needed" can sit under the sticky tab bar).
   await page.evaluate(s=>document.querySelector(s)?.scrollIntoView({block:'center',inline:'nearest'}),sel);await page.waitForTimeout(150);const second=await m();
@@ -122,9 +123,9 @@ try{
     const events=JSON.stringify(payload(g.id));assert.ok(events.includes('다음 교대에 인계'),'handoff logged in the incident timeline');
     await shot('p10-handoff-result.png');
     await restart('after handoff');g=await U.G(page);assert.equal(g.incident.handedOff,true);assert.equal(g.canAdvance,false);
+    await U.drain(page);if(await page.locator('#screen-dialog[open]').count()){await U.click(page,'#screen-dialog[open] [data-next=stay]').catch(()=>{});await settle(page);}
     // Review R7: after the handoff the card is a record only (no controls the engine would refuse).
     await U.incidentTab(page,id);for(const sel of [`[data-incident-notify="${id}"]`,`[data-incident-actions="${id}"]`,`[data-hypothesis="${id}"]`,`[data-forecast-run="${id}"]`])assert.equal(await page.locator(sel).count(),0,sel);
-    await U.drain(page);if(await page.locator('#screen-dialog[open]').count()){await U.click(page,'#screen-dialog[open] [data-next=stay]').catch(()=>{});await settle(page);}
     const src=g.id,h0=await bytes(src);await U.incidentTab(page);await U.click(page,'[data-ws-tab=result]');
     await page.waitForSelector('[data-retry-shift]');await U.click(page,'[data-retry-shift]');await page.waitForTimeout(800);
     g=await U.G(page);assert.notEqual(g.id,src,'retry is a new slot');assert.equal(await bytes(src),h0,'source save bytes unchanged by retry');
