@@ -8,7 +8,7 @@ import {createHash} from 'node:crypto';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {DatabaseSync} from 'node:sqlite';
-import {startStack,CHROME,settle} from './qa-lib.mjs';
+import {startStack,CHROME,settle,qaLaunch} from './qa-lib.mjs';
 import * as U from './phase7-ui.mjs';
 import * as C from './campaign-flows.mjs';
 import {createFlows} from './phase9-flows.mjs';
@@ -52,7 +52,7 @@ async function restart(label){const before=await U.G(page);await stack.restartEn
 const screenOpen=async()=>(await U.S(page)).screens.open;
 
 try{
-  stack=await startStack({enginePort:8791,vitePort:5191,log:s=>console.log(s.trim())});browser=await chromium.launch({executablePath:CHROME,headless:false,args:['--no-first-run']});report.browserVersion=browser.version();await open();
+  stack=await startStack({enginePort:8791,vitePort:5191,log:s=>console.log(s.trim())});browser=await chromium.launch(qaLaunch(['--no-first-run']));report.browserVersion=browser.version();await open();
 
   await check('menu: career map, senior lock and free seed/difficulty/start reachable at 1366x768, 1920x1080 and 150 percent',async()=>{
     await menu();await layoutCheck('menu',['[data-career]','[data-new=senior]','[data-free-seed]','[data-free-difficulty]','[data-new=global_free]']);

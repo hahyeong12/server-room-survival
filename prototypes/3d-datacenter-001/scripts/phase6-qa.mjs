@@ -9,7 +9,7 @@ import {createHash} from 'node:crypto';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {DatabaseSync} from 'node:sqlite';
-import {startStack,settle,CHROME,tempSaveDir,python} from './qa-lib.mjs';
+import {startStack,settle,CHROME,tempSaveDir,python,qaLaunch} from './qa-lib.mjs';
 import {execFileSync} from 'node:child_process';
 import {S,G,click,places,toastText,canvasClick,briefing,rid,req,tab,selectRow,read,planTab,choose,startHall,start,negotiate,wait,reject,drainJobs,advance} from './phase6-ui.mjs';
 import * as story5 from './campaign-flows.mjs';
@@ -117,7 +117,7 @@ try{
   const seedDir=process.argv.includes('--seed')?tempSaveDir():undefined;
   if(seedDir){report.graduated=execFileSync(python(),['-m','engine.tests.seed_campaign',seedDir],{encoding:'utf8',env:{...process.env,PYTHONIOENCODING:'utf-8'}}).trim().split(/\s+/).at(-1);report.seeded=true;}
   stack=await startStack({enginePort:8796,vitePort:5196,...(seedDir?{saveDir:seedDir}:{})});report.url=stack.url;
-  browser=await chromium.launch({executablePath:CHROME,headless:false,args:['--window-size=1920,1080']});report.browserVersion=browser.version();
+  browser=await chromium.launch(qaLaunch(['--window-size=1920,1080']));report.browserVersion=browser.version();
 
   await check('neutral world before any game: 21 city markers and routes exist, nothing is lit, legacy markers neutral',async()=>{
     const {ctx,page,shot}=await open();await page.evaluate(()=>document.querySelector('#menu').hidden=true);await places(page,'world');

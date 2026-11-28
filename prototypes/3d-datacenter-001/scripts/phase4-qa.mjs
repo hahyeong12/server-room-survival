@@ -7,7 +7,7 @@ import {chromium} from 'playwright-core';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
-import {startStack,settle,snap,CHROME} from './qa-lib.mjs';
+import {startStack,settle,snap,CHROME,qaLaunch} from './qa-lib.mjs';
 
 // --out=<dir> keeps the Phase 4 evidence untouched when the suite is re-run as a regression (Phase 5+).
 const out=resolve(process.argv.find(x=>x.startsWith('--out='))?.slice(6)||'../../docs/3d-world-expansion/qa/phase4');await mkdir(out,{recursive:true});
@@ -98,7 +98,7 @@ async function storyJob(page,rid){
 
 try{
   stack=await startStack();report.url=stack.url;report.saveDir='(temporary, removed after QA)';
-  browser=await chromium.launch({executablePath:CHROME,headless:false,args:['--window-size=1920,1080']});report.browserVersion=browser.version();
+  browser=await chromium.launch(qaLaunch(['--window-size=1920,1080']));report.browserVersion=browser.version();
 
   await check('neutral opening: no game, no lit path or request badge, whatever is selected; first request lights only its own path',async()=>{
     const {ctx,page,shot}=await open({opening:true});

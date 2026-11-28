@@ -49,3 +49,9 @@ export async function startStack({ enginePort = 8775, vitePort = 5175, log = () 
 }
 export async function settle(page, ms = 250) { await page.evaluate(() => window.worldQA.idle()); await page.waitForTimeout(ms); }
 export const snap = page => page.evaluate(() => window.worldQA.snapshot());
+
+// Phase 10: SRS_QA_HEADLESS=1 runs any QA headless (installed Chrome, a throw-away profile created by Playwright, GPU
+// kept on through ANGLE/D3D11) so a long QA does not take over the user's screen. Default: the original headed run.
+export const QA_HEADLESS = process.env.SRS_QA_HEADLESS === '1';
+export const GPU_ARGS = ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'];
+export function qaLaunch(args = []) { return { executablePath: CHROME, headless: QA_HEADLESS, args: [...args, ...(QA_HEADLESS ? GPU_ARGS : [])] }; }

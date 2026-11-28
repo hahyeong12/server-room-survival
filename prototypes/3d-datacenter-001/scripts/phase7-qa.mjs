@@ -10,7 +10,7 @@ import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {spawn,execFileSync} from 'node:child_process';
 import {DatabaseSync} from 'node:sqlite';
-import {startStack,settle,CHROME,tempSaveDir,python,ROOT} from './qa-lib.mjs';
+import {startStack,settle,CHROME,tempSaveDir,python,ROOT,qaLaunch} from './qa-lib.mjs';
 import * as P6 from './phase6-ui.mjs';
 import * as U from './phase7-ui.mjs';
 import * as story5 from './campaign-flows.mjs';
@@ -157,7 +157,7 @@ try{
   const seedDir=process.argv.includes('--seed')?tempSaveDir():undefined;   // DEVELOPMENT shortcut only, never the reported run
   if(seedDir){report.graduated=execFileSync(python(),['-m','engine.tests.seed_campaign',seedDir],{encoding:'utf8',env:{...process.env,PYTHONIOENCODING:'utf-8'}}).trim().split(/\s+/).at(-1);report.seeded=true;}
   stack=await startStack({enginePort:8798,vitePort:5198,...(seedDir?{saveDir:seedDir}:{})});report.url=stack.url;
-  browser=await chromium.launch({executablePath:CHROME,headless:false,args:['--window-size=1920,1080']});report.browserVersion=browser.version();
+  browser=await chromium.launch(qaLaunch(['--window-size=1920,1080']));report.browserVersion=browser.version();
   let careerGlobal=null,incidentId=null;
 
   await check('incident shifts locked before global shift 3; per-cause practice open, labelled by symptom (menu)',async()=>{

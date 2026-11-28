@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {mkdir,writeFile,readFile,readdir} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
-import {startStack,settle,CHROME,tempSaveDir,python} from './qa-lib.mjs';
+import {startStack,settle,CHROME,tempSaveDir,python,qaLaunch} from './qa-lib.mjs';
 import {execFileSync} from 'node:child_process';
 import {DatabaseSync} from 'node:sqlite';
 import {S,story,req,click,places,canvasClick,toastText,screenOpen,readTalk,readAllTalk,closeScreen,drainScreens,tab,readRequest,choosePlan,startInHall,job,advance,advanceUntil,diagnose} from './phase5-ui.mjs';
@@ -208,7 +208,7 @@ try{
   const seedDir=process.argv.includes('--seed')?tempSaveDir():undefined;
   if(seedDir){campaignId=execFileSync(python(),['-m','engine.tests.seed_campaign',seedDir],{encoding:'utf8',env:{...process.env,PYTHONIOENCODING:'utf-8'}}).trim().split(/\s+/).at(-1);report.seeded=true;}
   stack=await startStack(seedDir?{saveDir:seedDir}:{});report.url=stack.url;
-  browser=await chromium.launch({executablePath:CHROME,headless:false,args:['--window-size=1920,1080']});report.browserVersion=browser.version();
+  browser=await chromium.launch(qaLaunch(['--window-size=1920,1080']));report.browserVersion=browser.version();
 
   await check('regular story chapters 1 -> 5 through the real UI, engine restart + resume after every chapter, graduation',async()=>{
     let {ctx,page,shot}=await open();

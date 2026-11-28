@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {DatabaseSync} from 'node:sqlite';
-import {startStack,CHROME,settle} from './qa-lib.mjs';
+import {startStack,CHROME,settle,qaLaunch} from './qa-lib.mjs';
 import * as U from './phase7-ui.mjs';
 import * as P6 from './phase6-ui.mjs';
 import * as C from './campaign-flows.mjs';
@@ -71,7 +71,7 @@ const ORDER={1:{0:[['start','KR-SEL','performance'],['start','US-SFO','performan
 async function globalShift(n){await U.talkThrough(page);const begin=(await U.G(page)).clock.minute;for(let i=0;i<40;i++){const g=await U.G(page);for(const [kind,site,arg]of ORDER[n][g.clock.minute-begin]??[]){const id=await P6.rid(page,site);if(kind==='start')await P6.start(page,id,arg);else if(kind==='wait')await P6.wait(page,id);else assert.equal((await P6.negotiate(page,id)).status,arg?'accepted':'rejected');}if((await U.G(page)).global.done)break;await U.advance(page,10);}assert.equal((await U.G(page)).global.result.cleared,true);}
 async function free(seed,difficulty){await fresh('global_free',{seed,difficulty});assert.equal((await U.G(page)).canAdvance,false);await U.talkThrough(page);for(let n=0;n<16;n++){await startAvailable();let g=await U.G(page);for(const r of g.incident.records.filter(r=>!['armed','closed','void','failed'].includes(r.state)))await handle(r);if(n===3)await restart('free midshift');if(n===5)await U.click(page,'[data-free-end]');g=await U.G(page);if(g.global.done)break;await U.advance(page,10);}let g=await U.G(page);for(let i=0;i<40&&!g.global.done;i++){await startAvailable();for(const r of g.incident.records.filter(r=>!['armed','closed','void','failed'].includes(r.state)))await handle(r);if(!(await U.G(page)).global.done)await U.advance(page,10);g=await U.G(page);}assert.equal(g.global.done,true);const p=payload(g.id);assert.deepEqual(p.global.result,g.global.result);report.free.push({seed,difficulty,events:p.free_incidents.events,result:g.global.result});await shot(`free-${seed}-${difficulty}.png`);return p;}
 try{
- stack=await startStack({enginePort:8789,vitePort:5189,log:s=>console.log(s.trim())});browser=await chromium.launch({executablePath:CHROME,headless:false,args:['--no-first-run']});await open();
+ stack=await startStack({enginePort:8789,vitePort:5189,log:s=>console.log(s.trim())});browser=await chromium.launch(qaLaunch(['--no-first-run']));await open();
  await check('public career map and senior lock',async()=>{assert.equal(await page.locator('[data-new=senior]').isDisabled(),true);assert.match(await page.locator('[data-career]').innerText(),/신입/);});
  await check('free none: start, jobs, restart, finish',async()=>{const p=await free(42,'none');assert.equal(p.incident.records.length,0);});
  await check('seeded challenge: real incidents, recovery, report, finish; same seed replay',async()=>{const a=await free(91,'challenge'),b=await free(91,'challenge');assert.ok(a.incident.records.length>0);assert.deepEqual(a.free_incidents,b.free_incidents);assert.deepEqual(a.global.result,b.global.result);});

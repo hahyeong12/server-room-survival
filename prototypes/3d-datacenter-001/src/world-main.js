@@ -37,7 +37,7 @@ document.querySelector('#app').innerHTML=`
 <div class="camera-help"><kbd>드래그</kbd> 회전 <kbd>우클릭</kbd> 이동 <kbd>휠</kbd> 확대 <kbd>W A S D</kbd> 이동 <kbd>F</kbd> 초점</div>
 <section id="talk" hidden aria-live="polite" aria-label="선배와의 대화"></section></section>
 <aside id="panel" aria-label="현재 목표와 작업">
-  <section class="goal-head"><div class="goal-top"><span id="goal-step"></span><span id="goal-pips" aria-hidden="true"></span></div><h2 id="goal-title"></h2><p id="goal-hint"></p><p id="goal-why"></p><p id="goal-where"></p></section>
+  <section class="goal-head"><div class="goal-top"><span id="goal-step"></span><span id="goal-pips" aria-hidden="true"></span></div><p id="goal-role" class="goal-role"></p><h2 id="goal-title"></h2><p id="goal-hint"></p><p id="goal-why"></p><p id="goal-where"></p></section>
   <section id="coach" hidden aria-label="선배의 튜토리얼 안내" aria-live="polite"></section>
   <section id="panel-body">
     <div class="req-summary" id="req-summary"></div>
@@ -216,6 +216,10 @@ function facilityCard(id,state,full=false){
 }
 
 // ---------- right panel ----------
+// Phase 10: who I am in this save (education role, not a real job title). Engine-given roles win (Linux / senior).
+const ROLE_BY_KIND={tutorial:'신입 운영 엔지니어 · 실습',story:'신입 운영 엔지니어',free:'운영 담당 · 자유 운영',practice:'운영 담당 · 장 연습',
+  global:'운영 담당 · 글로벌 교대',global_free:'운영 담당 · 자유 교대',incident:'장애 대응 담당',incident_practice:'장애 대응 담당 · 사건 연습',linux:'Linux 연수 엔지니어',linux_practice:'Linux 연수 · 사건 연습',senior:'담당 엔지니어 · 선임 평가'};
+function roleLine(g){if(!g)return '';const role=g.senior?.role||g.linux?.role||ROLE_BY_KIND[g.kind]||'';return role?`내 직무 · ${role}${g.story?.chapter?.label&&g.kind==='story'?` · ${g.story.chapter.label}`:''}`:'';}
 function goalHead(){
   const g=game(),j=g?.journey,cur=j?.current;let step='',title='',hint='',why='',where='',pips=[];
   if(!g){step='게임 선택 전';title=engine.online===false?'Python 엔진이 꺼져 있습니다':'모드를 고르세요';hint=engine.online===false?'npm run play 로 엔진을 실행한 뒤 새로고침하세요. 3D 공간은 둘러볼 수 있습니다.':'위쪽 [메뉴 · 모드]에서 튜토리얼 / 스토리 도전 / 자유·연습을 시작합니다.';}
@@ -227,6 +231,7 @@ function goalHead(){
   else{const sg=storyGoal(g)||freeGoal(g);if(sg){step=sg.label;title=sg.title;hint=sg.what;why=sg.mentor?`선배: ${sg.mentor}`:'';}}
   $('goal-step').textContent=step;$('goal-title').textContent=title;$('goal-hint').textContent=hint;$('goal-why').textContent=why;$('goal-where').textContent=where;
   $('goal-why').hidden=!why;$('goal-where').hidden=!where;
+  {const role=roleLine(g);$('goal-role').textContent=role;$('goal-role').hidden=!role;}
   $('goal-pips').replaceChildren(...pips.map(c=>{const p=el('i');p.className=c;return p;}));
   if(g?.global?.kind==='free'&&g.incident&&g.global.briefed&&!g.global.done&&!g.global.closing)$('goal-pips').append(button('교대 마무리·결과 보기',()=>send({type:'end_free_shift'}),'link',{'data-free-end':''}));
   // Phase 10: an explicit handoff is reachable from the goal card (it opens the review list, never ends the shift by itself).

@@ -6,7 +6,7 @@ import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {DatabaseSync} from 'node:sqlite';
-import {startStack,CHROME,settle} from './qa-lib.mjs';
+import {startStack,CHROME,settle,qaLaunch} from './qa-lib.mjs';
 import * as U from './phase7-ui.mjs';
 import * as C from './campaign-flows.mjs';
 
@@ -195,7 +195,7 @@ async function expandLayout(width,height,dpr){
 }
 try{
   stack=await startStack({enginePort:8808,vitePort:5208});report.url=stack.url;
-  browser=await chromium.launch({executablePath:CHROME,headless:false,args:['--window-size=1920,1080']});report.browserVersion=browser.version();await open();
+  browser=await chromium.launch(qaLaunch(['--window-size=1920,1080']));report.browserVersion=browser.version();await open();
   await check('menu separates regular Linux training and ten ungraded incident practices',async()=>{assert.ok(await page.locator('[data-new=linux]').isDisabled());assert.equal(await page.locator('[data-linux-practice] option').count(),10);await shot('p8-menu.png');});
   if(!dev){
     await check('prerequisite Chapter1 to Chapter5 graduation through real 3D UI, no seed',async()=>{

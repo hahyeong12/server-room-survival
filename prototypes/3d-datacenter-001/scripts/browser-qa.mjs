@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 
 const outputArg = process.argv.find(arg => arg.startsWith('--output='));
 const exec = promisify(execFile), out = resolve(outputArg ? outputArg.slice('--output='.length) : 'qa'); await mkdir(out, { recursive: true });
-const smoke = process.argv.includes('--smoke'), headless = process.argv.includes('--headless');
+const smoke = process.argv.includes('--smoke'), headless = process.argv.includes('--headless') || process.env.SRS_QA_HEADLESS === '1';
 const urlArg = process.argv.find(arg => arg.startsWith('--url='));
 const url = urlArg ? urlArg.slice('--url='.length) : 'http://127.0.0.1:5173';
 const reportName = smoke ? (urlArg ? 'production-smoke.json' : 'smoke.json') : 'browser-qa.json';
@@ -37,7 +37,7 @@ async function perf(label, seconds = 8) {
 try {
   await gpu('baseline-before-browser');
   browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless,
-    args: ['--window-size=1920,1080', '--no-first-run', '--no-default-browser-check'], timeout: 30000 });
+    args: ['--window-size=1920,1080', '--no-first-run', '--no-default-browser-check', ...(headless ? ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] : [])], timeout: 30000 });
   report.browserVersion = browser.version();
   const context = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
   page = await context.newPage();

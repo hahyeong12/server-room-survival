@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {DatabaseSync} from 'node:sqlite';
-import {startStack,CHROME,settle} from './qa-lib.mjs';
+import {startStack,CHROME,settle,qaLaunch} from './qa-lib.mjs';
 import * as U from './phase7-ui.mjs';
 import {createFlows} from './phase9-flows.mjs';
 
@@ -32,7 +32,7 @@ async function play(seed,difficulty,ticks=12){
   await page.screenshot({path:join(out,`free-${seed}-${difficulty}-${report.runs.length}.png`)});return events;
 }
 try{
-  stack=await startStack({enginePort:8792,vitePort:5192,log:s=>console.log(s.trim())});browser=await chromium.launch({executablePath:CHROME,headless:false,args:['--no-first-run']});report.browserVersion=browser.version();
+  stack=await startStack({enginePort:8792,vitePort:5192,log:s=>console.log(s.trim())});browser=await chromium.launch(qaLaunch(['--no-first-run']));report.browserVersion=browser.version();
   ctx=await browser.newContext({viewport:{width:1920,height:1080},reducedMotion:'reduce'});await ctx.addInitScript(()=>localStorage.setItem('srs3d.opening.seen.v1','1'));page=await ctx.newPage();page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.consoleErrors.push(m.text());});page.on('dialog',d=>d.accept());await page.goto(stack.url);await page.waitForFunction(()=>!!window.worldQA);await page.waitForTimeout(1000);
   let base;
   await check('seed 91 challenge: incidents happen and are all closed through the UI',async()=>{base=await play(91,'challenge');assert.ok(base.length>0);});
