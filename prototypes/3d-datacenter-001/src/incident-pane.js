@@ -93,11 +93,13 @@ export function createIncidentPane({ el, button, chip, readingsGrid, send, ui, r
   }
   function forecastBlock(g, rec) {
     const box = el('div', 'inc-block inc-forecast'); box.dataset.forecast = rec.id;
-    const f = ui.forecast?.[rec.id], fresh = f && f.minute === g.clock.minute;
-    const run = () => send({ type: 'incident_forecast', incident: rec.id }).then(res => { const out = res?.result?.incident?.forecast; if (res?.ok && out) { ui.forecast = { ...(ui.forecast || {}), [rec.id]: out }; render(); } });
+    // Fresh only for the same engine moment of this incident: minute, actions, approvals, consent and busy window.
+    const keyOf = (gg, r) => `${gg.id}:${gg.clock.minute}:${r.actions.length}:${Object.keys(r.escalations).length}:${r.consent}:${r.busyUntil}`;
+    const f = ui.forecast?.[rec.id], fresh = f && f.key === keyOf(g, rec);
+    const run = () => send({ type: 'incident_forecast', incident: rec.id }).then(res => { const out = res?.result?.incident?.forecast, now = res?.game?.incident?.records?.find(x => x.id === rec.id); if (res?.ok && out && now) { ui.forecast = { ...(ui.forecast || {}), [rec.id]: { ...out, key: keyOf(res.game, now) } }; render(); } });
     const head = el('div', 'inc-head'); head.append(el('strong', '', '조치별 영향 비교 · 엔진 예측'), button(fresh ? '다시 계산' : '영향 비교 계산', run, fresh ? 'link' : 'primary', { 'data-forecast-run': rec.id }));
     box.append(head);
-    if (!f || f.incident !== rec.id) { box.append(el('small', 'ops-note', '원인을 확정했습니다. 조치마다 준비·정지 시간, 복구 뒤 처리 속도, 영향 작업별 예상 완료와 기한 위험을 비교할 수 있습니다. 계산은 저장과 가상 시간을 바꾸지 않습니다.')); return box; }
+    if (!f || f.incident !== rec.id || !f.key?.startsWith(`${g.id}:`)) { box.append(el('small', 'ops-note', '원인을 확정했습니다. 조치마다 준비·정지 시간, 복구 뒤 처리 속도, 영향 작업별 예상 완료와 기한 위험을 비교할 수 있습니다. 계산은 저장과 가상 시간을 바꾸지 않습니다.')); return box; }
     if (!fresh) box.append(el('p', 'ws-warn', `${f.time} 기준 예측입니다. 시간이 지났으니 다시 계산하세요.`));
     const table = el('table', 'inc-forecast-table'); table.setAttribute('aria-label', '조치별 영향 비교');
     const hr = el('tr'); for (const h of ['조치', '준비 · 복구', '영향 작업별 결과']) hr.append(el('th', '', h)); table.append(hr);
@@ -105,7 +107,7 @@ export function createIncidentPane({ el, button, chip, readingsGrid, send, ui, r
       const tr = el('tr'); tr.dataset.forecastOption = o.action ?? 'none';
       const name = el('td'); name.append(el('strong', '', o.label));
       if (o.kind) name.append(el('small', 'inc-line', o.kind === 'workaround' ? '임시 우회 · 정지 짧음 · 복구 뒤 감속' : '원인 조치 · 복구 뒤 정상 속도'));
-      const prep = el('td'); prep.append(el('span', '', !o.feasible ? `불가 — ${o.reason}` : o.restored ? `복구 ${o.restored}` : o.incidentState === 'failed' ? '복구 전에 영향 작업이 실패 → 사건 실패' : o.action ? '8시간 안에 복구 안 됨' : '원인 그대로'));
+      const prep = el('td'); prep.append(el('span', '', !o.feasible ? `불가 — ${o.reason}` : o.interrupted ? `${o.interrupted} 조치를 시작하지 못함` : o.restored ? `복구 ${o.restored}` : o.incidentState === 'failed' ? '복구 전에 영향 작업이 실패 → 사건 실패' : o.action ? '8시간 안에 복구 안 됨' : '원인 그대로'));
       for (const st of o.steps || []) prep.append(el('small', 'inc-line', st));
       if (o.residual) prep.append(el('small', 'inc-line', o.residual));
       const jobs = el('td'); if (o.feasible) for (const j of o.jobs) jobs.append(jobLine(j)); else jobs.append(el('span', '', '—'));
@@ -130,7 +132,7 @@ export function createIncidentPane({ el, button, chip, readingsGrid, send, ui, r
     box.append(ul);
     if (h.incidents.some(x => x.class === 'neglect')) box.append(el('p', 'ws-tip', '방치로 기록될 사건이 있습니다. 넘기기 전에 [범위 확인]과 [고객 영향 안내]를 하면 책임 인계가 됩니다.'));
     const row = el('div', 'decision-row');
-    row.append(button('인계하고 교대 종료', () => send({ type: 'handoff_shift', confirm: true }).then(res => { if (res?.ok) { ui.handoffOpen = false; render(); } }), 'primary', { 'data-handoff-confirm': '' }),
+    row.append(button('인계하고 교대 종료', () => send({ type: 'handoff_shift', confirm: true }).then(res => { if (res?.ok) { ui.handoffOpen = false; render(); } }), 'primary', { 'data-handoff-confirm': '', ...(!h.available ? { disabled: '' } : {}) }),
       button('취소', () => { ui.handoffOpen = false; render(); }, 'link', { 'data-handoff-cancel': '' }));
     box.append(row);
     return box;
@@ -154,14 +156,15 @@ export function createIncidentPane({ el, button, chip, readingsGrid, send, ui, r
     box.append(head, el('p', 'ws-note', `요청 #${rec.rid} ${rec.client ?? ''}(${rec.city ?? ''}) · 발견 ${rec.detected ?? '—'} · 증상: ${rec.symptom ?? '—'}${rec.causeLabel ? ` · 원인: ${rec.causeLabel}` : ' · 원인 미확인'}`));
     box.append(stepper(rec));
     const now = el('p', 'inc-now'); now.dataset.incidentNext = rec.next; now.append(el('b', '', `지금 할 일: ${rec.next}`), document.createTextNode(` — ${rec.why}`)); box.append(now);
-    if (rec.hint) box.append(el('p', 'ws-tip mentor-hint', `선배: ${rec.hint}`));
-    const open = !['closed', 'failed', 'void'].includes(rec.state);
+    if (rec.hint && !g.incident.handedOff) box.append(el('p', 'ws-tip mentor-hint', `선배: ${rec.hint}`));
+    if (g.incident.handedOff) box.append(el('p', 'ws-warn', '다음 교대에 인계한 사건입니다 · 이 교대에서는 더 조치할 수 없습니다(기록 보기 전용).'));
+    const open = !['closed', 'failed', 'void'].includes(rec.state) && !g.incident.handedOff;
     const row = el('div', 'decision-row');
-    if (rec.state === 'alert') row.append(button('범위 확인 · 영향 고객·작업·장비', () => send({ type: 'incident_ack', incident: rec.id }), 'primary', { 'data-incident-ack': rec.id }));
+    if (rec.state === 'alert' && open) row.append(button('범위 확인 · 영향 고객·작업·장비', () => send({ type: 'incident_ack', incident: rec.id }), 'primary', { 'data-incident-ack': rec.id }));
     if (open && rec.acknowledged) row.append(button('고객 영향 안내 · 예상 시각', () => send({ type: 'incident_act', incident: rec.id, action: 'notify_customer' }), '', { 'data-incident-notify': rec.id }));
     if (g.linux && open && rec.acknowledged) row.append(button('Linux 진단 · 내 모니터', () => {ui.tab='linux';ui.incident=rec.id;if(ui.linux)ui.linux.incident=rec.id;goTo('noc');render();}, 'primary', {'data-open-linux':rec.id}));
-    if (rec.state === 'monitoring') row.append(button('사후 확인', () => send({ type: 'incident_verify', incident: rec.id }), 'primary', { 'data-incident-verify': rec.id }));
-    if (rec.state === 'verified') row.append(button('고객에게 사건 보고 · 종료', () => send({ type: 'incident_report', incident: rec.id }), 'primary', { 'data-incident-report': rec.id }));
+    if (rec.state === 'monitoring' && open) row.append(button('사후 확인', () => send({ type: 'incident_verify', incident: rec.id }), 'primary', { 'data-incident-verify': rec.id }));
+    if (rec.state === 'verified' && open) row.append(button('고객에게 사건 보고 · 종료', () => send({ type: 'incident_report', incident: rec.id }), 'primary', { 'data-incident-report': rec.id }));
     if (row.childElementCount) box.append(row);
     if (rec.scope) box.append(el('p', 'ws-note inc-scope', `영향 범위: ${rec.scope.text}`));
     const lines = statusLines(rec); if (lines.length) box.append(readingsGrid(lines.map((l, i) => [i ? '' : '진행', l]), 'ops-readings inc-status'));
@@ -171,15 +174,15 @@ export function createIncidentPane({ el, button, chip, readingsGrid, send, ui, r
       const p = el('div', 'inc-block'); p.dataset.labTarget = ''; p.dataset.labQuestion = `${rec.id}:${rec.state}`; p.append(el('strong', '', rec.state === 'monitoring' ? '복구 뒤 다시 관측 (지금 있는 곳에서 가능한 것)' : `근거 수집 · 지금 위치: ${where(g, here())}`));
       p.append(probeButtons(g, rec, g.incident.menu.probes)); p.append(el('small', 'ops-note', g.linux ? 'Linux 증거는 내 모니터 [Linux]에서 수집합니다. 냉각·UPS BMS는 해당 현장에서 별도로 관측합니다.' : '명령어 예시는 버튼 설명(마우스 올림)에만 있고 이번 단계에서 직접 입력하지 않습니다. 실제 OS·장비 명령은 실행되지 않습니다.')); box.append(p);
     }
-    if (rec.state === 'investigating') {
+    if (rec.state === 'investigating' && open) {
       const h = el('div', 'inc-block inc-hypo'), sel = el('select'); sel.dataset.causeSelect = rec.id; sel.setAttribute('aria-label', '원인 가설');
       for (const c of g.incident.menu.causes) { const o = el('option', '', c.label); o.value = c.id; sel.append(o); }
       sel.value = ui.cause?.[rec.id] ?? g.incident.menu.causes[0].id; sel.addEventListener('change', () => { ui.cause = { ...(ui.cause || {}), [rec.id]: sel.value }; });
       h.append(el('strong', '', '원인 판단 (관측과 맞지 않는 가설은 반박됩니다)'), sel, button('가설 판단', () => send({ type: 'incident_hypothesis', incident: rec.id, cause: sel.value }), 'primary', { 'data-hypothesis': rec.id }));
       box.append(h);
     }
-    if (rec.state === 'diagnosed' && g.incident.rules10) box.append(forecastBlock(g, rec));
-    if (['diagnosed', 'recovering'].includes(rec.state)) { const a = actionsBlock(g, rec); a.dataset.labTarget = ''; a.dataset.labQuestion = `${rec.id}:${rec.state}`; box.append(a); }
+    if (rec.state === 'diagnosed' && g.incident.rules10 && open) box.append(rec.forecastBlocker ? el('p', 'ws-note', `조치별 영향 비교: ${rec.forecastBlocker}`) : forecastBlock(g, rec));
+    if (['diagnosed', 'recovering'].includes(rec.state) && open) { const a = actionsBlock(g, rec); a.dataset.labTarget = ''; a.dataset.labQuestion = `${rec.id}:${rec.state}`; box.append(a); }
     if (rec.hypotheses.length) { const ul = el('ul', 'inc-list'); for (const x of rec.hypotheses.slice(-4)) { const [w, t] = VERDICT[x.verdict]; const li = el('li'); li.dataset.verdict = x.verdict; li.append(chip(w, t), el('span', '', `${x.label} — ${x.reason}`)); ul.append(li); } box.append(el('strong', '', '가설 기록'), ul); }
     if (rec.actions.length) { const ul = el('ul', 'inc-list'); for (const x of rec.actions.slice(-5)) { const [w, t] = RESULT[x.result]; const li = el('li'); li.dataset.result = x.result; li.append(chip(w, t), el('span', '', `${x.time} ${x.label} — ${x.text}`)); ul.append(li); } box.append(el('strong', '', '조치 기록'), ul); }
     if (rec.evidence.length) { const ul = el('ul', 'inc-evidence'); for (const e of rec.evidence.slice(-6).reverse()) ul.append(evidenceRow(e, g)); const d = el('details', 'inc-details'); d.open = rec.state === 'investigating'; d.append(el('summary', '', `관측 기록 ${rec.evidence.length}건`), ul); box.append(d); }

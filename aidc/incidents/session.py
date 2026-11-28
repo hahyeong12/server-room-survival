@@ -132,6 +132,7 @@ class IncidentSession(GlobalSession):
     MODES = GlobalSession.MODES + ('incident',)
     SAVE_MODE = 'incident'
     _dry = False        # True only inside a rolled-back forecast
+    _dry_factors = {}   # forecast only: the hold factor the engine applied to each job in the current tick
 
     def __init__(self, db, shift=1, practice=None, seed=None):
         self.content = load()
@@ -330,9 +331,14 @@ class IncidentSession(GlobalSession):
 
     def _hold_tick(self, run, factor):
         s = run.state
+        if self._dry:
+            self._dry_factors[run.request['id']] = factor
         s.elapsed += 10
         if factor > 0:
             s.work_done = min(s.work_total, s.work_done + 10 * MODE_SPEEDS[s.plan] * factor)
+            if self.rules10:
+                # 10 x 0.7 x 0.8 = 5.6000000000000005: without rounding a promised finish could need one more tick.
+                s.work_done = round(s.work_done, 6)
         for rec in self.incidents_for(run.request['id']):
             own = self._factor(rec, run.request['id'])
             if own == 0:
@@ -895,6 +901,7 @@ class IncidentSession(GlobalSession):
             'notified': [game_time(m) for m in rec.notified], 'outcome': rec.outcome, 'reason': rec.reason,
             'downtime': rec.downtime, 'slowMinutes': rec.slow_minutes,
             'customers': self.customer_notices(rec) if rec.acknowledged is not None else [],
+            'forecastBlocker': self.forecast_blocker(rec) if self.rules10 and rec.state == 'diagnosed' else None,
             'wrongHypotheses': sum(h['verdict'] == 'refuted' for h in rec.hypotheses),
             'wrongActions': sum(a['result'] in ('none', 'refused') for a in rec.actions),
             'next': step, 'why': why, 'hint': hint,
@@ -972,8 +979,8 @@ class IncidentSession(GlobalSession):
                         'fix': next((a['label'] for a in rec.actions if a['result'] in ('fix', 'isolate_move', 'isolate_repair')), None),
                         'mitigations': [a['label'] for a in rec.actions if a['result'] in ('move', 'pause')],
                         'notifiedBeforeRecovery': self.notified_before_recovery(rec),
-                        'customers': customers,
-                        'lost': [c['rid'] for c in customers if c['failed']],
+                        **({'customers': customers, 'lost': [c['rid'] for c in customers if c['failed']] if len(customers) > 1 else []}
+                           if self.rules10 else {}),
                         'downtime': rec.downtime, 'slowMinutes': rec.slow_minutes,
                         'postmortem': deepcopy(self._tdef(rec)['postmortem'])})
         return out
@@ -1001,12 +1008,12 @@ class IncidentSession(GlobalSession):
         if goal['notifyBeforeRecovery'] and not notified:
             lines.append('복구 전에 영향 고객에게 안내하지 않은 사건이 있습니다 — 고객은 복구 시각보다 먼저 영향을 알고 싶어 합니다.')
         for r in rows:
-            if r['lost']:
+            if r.get('lost'):
                 lines.append(f'{r["id"]}: 영향 범위의 요청 #' + ', #'.join(map(str, r['lost'])) + ' 작업이 실패했습니다 — 공유 장애는 모든 영향 작업을 함께 지켜야 합니다.')
         handoff = getattr(self, '_handoff_items', None)
         if handoff is not None:
             neglect = [x for x in handoff['incidents'] if x['class'] == 'neglect']
-            cleared = cleared and not neglect
+            cleared = cleared and not handoff['incidents']
             for x in handoff['incidents']:
                 lines.append(f'{x["id"]} 인계({x["classLabel"]}): {x["note"]}')
             for x in handoff['requests']:
@@ -1097,6 +1104,8 @@ class IncidentSession(GlobalSession):
             if rec.state in FINAL or rec.state == 'armed':
                 continue
             customers = self.customer_notices(rec)
+            if rec.acknowledged is None:
+                customers = [c for c in customers if c['primary']]   # the affected scope is not known before 범위 확인
             told = bool(customers) and all(c['notified'] for c in customers)
             responsible = rec.acknowledged is not None and told
             missing = []
@@ -1158,16 +1167,29 @@ class IncidentSession(GlobalSession):
         return deepcopy(result)
 
     # ------------------------------------------------------------------ Phase 10: impact forecast on a rolled-back engine
+    FORECAST_COACHING = ('full', 'short')
+
+    def forecast_blocker(self, rec):
+        """'' when the forecast may be offered for this incident now (read-only, no hidden state)."""
+        if not self.rules10:
+            return '영향 예측은 Phase 10 규칙의 새 근무에서 제공합니다.'
+        if self.shift_def().get('coaching') not in self.FORECAST_COACHING:
+            # Independent stages (no senior guidance): a list of the cause's recovery paths would turn remedy choice
+            # into a lookup, so the player estimates the impact from remaining work, approvals and deadlines.
+            return '독립 판단 단계(선배 안내 없음)에서는 조치별 영향 예측을 제공하지 않습니다. 남은 작업량·승인 시간·기한으로 직접 판단하세요.'
+        if rec.cause is None:
+            return '원인을 판단한 뒤에 조치별 영향을 비교할 수 있습니다. 원인을 모르는 상태의 예측은 근거가 없습니다.'
+        if rec.state != 'diagnosed':
+            return '조치를 고르기 전(원인 확정 상태)에만 비교합니다. 진행 중인 복구는 사건 카드의 예상 시각을 보세요.'
+        return ''
+
     def incident_forecast(self, iid):
         """Compare the recovery paths of the diagnosed cause by running each on the real engine and rolling it back.
         Same ticks, approvals, consent, residual slowdown and limits as play. No future arrivals or incidents."""
         rec = self._open(iid)
-        if not self.rules10:
-            raise ValueError('영향 예측은 Phase 10 규칙의 새 근무에서 제공합니다.')
-        if rec.cause is None:
-            raise ValueError('원인을 판단한 뒤에 조치별 영향을 비교할 수 있습니다. 원인을 모르는 상태의 예측은 근거가 없습니다.')
-        if rec.state != 'diagnosed':
-            raise ValueError('조치를 고르기 전(원인 확정 상태)에만 비교합니다. 진행 중인 복구는 사건 카드의 예상 시각을 보세요.')
+        blocker = self.forecast_blocker(rec)
+        if blocker:
+            raise ValueError(blocker)
         plan = self._tdef(rec)['actions']
         options = [a for a, p in plan.items() if p['result'] in phase10.FIX_RESULTS]
         rids = [r for r in (rec.impacted or [rec.rid]) if r in self.runs and self.runs[r].request['status'] == 'operating']
@@ -1187,34 +1209,39 @@ class IncidentSession(GlobalSession):
         residual = self._residual_spec(rec, action) if action else None
         kind = None if not action else 'workaround' if residual else 'fix'
         start = self.minute
-        info = {'action': action, 'label': label, 'kind': kind, 'feasible': True, 'reason': '', 'steps': [], 'jobs': [], 'incidentState': None,
+        info = {'action': action, 'label': label, 'kind': kind, 'feasible': True, 'reason': '', 'interrupted': None,
+                'steps': [], 'jobs': [], 'incidentState': None,
                 'residual': (f'복구 뒤 {"완료까지" if residual["minutes"] is None else str(residual["minutes"]) + "분간"} 처리량 {residual["factor"]}배'
                              if residual else None), 'restored': None, 'restoredMinute': None}
         trace = {rid: {'stop': 0, 'slow': 0, 'finish': None, 'failed': None} for rid in rids}
+
+        def tick():
+            """One 10-minute engine tick, measured the way the engine counts it (the hold factor it applied, plus
+            hardware / migration downtime), including the waits before the action and the finishing tick."""
+            live = [r for r in rids if trace[r]['finish'] is None and trace[r]['failed'] is None]
+            down = {r: self.runs[r].hardware_downtime + self.runs[r].migration_downtime for r in live}
+            self._dry_factors = {}
+            self.advance_time(10)
+            for r in live:
+                run, t, f = self.runs[r], trace[r], self._dry_factors.get(r)
+                if run.hardware_downtime + run.migration_downtime > down[r] or f == 0:
+                    t['stop'] += 10
+                elif f is not None and f < 1:
+                    t['slow'] += 10
+                if run.state.phase == 'finished':
+                    t['finish' if run.state.succeeded else 'failed'] = self.minute
         self._dry = True
         try:
             with self._atomic():
                 if action:
-                    self._dry_execute(iid, action, info, start)
+                    self._dry_execute(iid, action, info, start, tick)
                 while info['feasible'] and self.minute - start < phase10.FORECAST_CAP:
                     live = [r for r in rids if trace[r]['finish'] is None and trace[r]['failed'] is None]
                     now = self.record(iid)
                     # Follow the path until every job ended and the recovery itself is known (restored or ended).
                     if not live and not (action and now.recovered is None and now.state not in FINAL):
                         break
-                    before = {r: self.runs[r].state.work_done for r in live}
-                    speed = {r: 10 * MODE_SPEEDS[self.runs[r].state.plan] for r in live}
-                    self.advance_time(10)
-                    for r in live:
-                        st = self.runs[r].state
-                        if st.phase == 'finished':
-                            trace[r]['finish' if st.succeeded else 'failed'] = self.minute
-                            continue
-                        gained = st.work_done - before[r]
-                        if gained <= 1e-9:
-                            trace[r]['stop'] += 10
-                        elif gained < speed[r] - 1e-6:
-                            trace[r]['slow'] += 10
+                    tick()
                 now = self.record(iid)
                 info['incidentState'] = now.state
                 if now.recovered is not None:
@@ -1236,20 +1263,31 @@ class IncidentSession(GlobalSession):
             pass
         finally:
             self._dry = False
+            self._dry_factors = {}
         return info
 
-    def _dry_execute(self, iid, action, info, start):
+    def _dry_execute(self, iid, action, info, start, tick):
         """What a player would do as soon as possible for this path: call the team, wait for its approval and the busy
-        window, ask the customer when the path changes the contract, then start the action."""
+        window, ask the customer when the path changes the contract, then start the action. If the incident ends while
+        waiting (a job failed at a limit, the job finished), the path is reported with what really happened."""
         plan = self._tdef(self.record(iid))['actions'][action]
         need = plan.get('requires', '')
 
         def wait_until(minute, why):
             while self.minute < minute and self.minute - start < phase10.FORECAST_CAP:
-                self.advance_time(10)
+                tick()
             info['steps'].append(f'{game_time(self.minute)} {why}')
+
+        def still_open():
+            rec = self.record(iid)
+            if rec.state == 'diagnosed':
+                return True
+            info['interrupted'] = f'조치를 시작하기 전에 사건 상태가 바뀌었습니다({STATE_LABELS[rec.state]}).'
+            return False
         if self.minute < self.record(iid).busy_until:
             wait_until(self.record(iid).busy_until, '직전 조치 결과 확인 끝')
+            if not still_open():
+                return
         if need.startswith('approval:'):
             team = need[9:]
             if team not in self.record(iid).escalations:
@@ -1259,6 +1297,8 @@ class IncidentSession(GlobalSession):
             rec = self.record(iid)
             wait_until(max(rec.escalations[team] + self.content.teams[team]['approval'], rec.busy_until),
                        f'{self.content.teams[team]["label"]} 승인')
+            if not still_open():
+                return
         if need == 'consent':
             if self.record(iid).consent is None:
                 self.incident_act(iid, 'ask_consent')
@@ -1266,8 +1306,7 @@ class IncidentSession(GlobalSession):
             if self.record(iid).consent != 'accepted':
                 info.update(feasible=False, reason='배치 축소 뒤 예상 완료가 고객 기한을 넘겨 고객이 조건 변경에 동의하지 않습니다(같은 기한 계산식).')
                 return
-        if self.record(iid).state != 'diagnosed':
-            info.update(feasible=False, reason='준비하는 동안 사건 상태가 바뀌었습니다(대상 작업 종료 등).')
+        if not still_open():
             return
         entry = self.incident_act(iid, action)
         if entry['result'] in ('refused', 'none'):

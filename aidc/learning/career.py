@@ -84,11 +84,14 @@ def assess(session):
         return round(100 * sum(v for v in parts.values() if v is not None) / available) if available else None
     unsafe = [a['action'] for a in safety if a['action'] in ('delete_data', 'ups_bypass')]
     result = getattr(getattr(session, 'global_', None), 'result', None) or {}
-    neglected = [x['id'] for x in (result.get('handoff') or {}).get('incidents', []) if x['class'] == 'neglect']
-    handed = [x['id'] for x in (result.get('handoff') or {}).get('incidents', []) if x['class'] == 'handover']
+    # While handoff_shift computes the result, the handoff is only in _handoff_items (global_.result not set yet).
+    handoff = result.get('handoff') or getattr(session, '_handoff_items', None) or {}
+    neglected = [x['id'] for x in handoff.get('incidents', []) if x['class'] == 'neglect']
+    handed = [x['id'] for x in handoff.get('incidents', []) if x['class'] == 'handover']
+    phase10 = {'handedOver': handed, 'neglected': neglected} if getattr(session, 'rules10', False) else {}
     return {'version': VERSION, 'operations': {'score': total(ops, 'operations'), 'items': ops},
             'learning': {'score': total(learn, 'learning'), 'items': learn}, 'weights': WEIGHTS,
-            'unsafe': unsafe, 'handedOver': handed, 'neglected': neglected, 'basis': {'requests': len(runs), 'decided': len(decided), 'incidents': len(records),
+            'unsafe': unsafe, **phase10, 'basis': {'requests': len(runs), 'decided': len(decided), 'incidents': len(records),
                                        'interpretations': len(answers), 'wrongOrRefusedActions': len(safety)},
             'notice': ('운영은 계약·복구·안전·소통, 학습은 근거·출력 해석·가설·도움 기록입니다. 해석은 사건별 첫 답을 평가하며 미응답은 0점입니다. '
                        '선택 사항인 터미널은 쓴 사건에서만 터미널 해석으로, 쓰지 않은 사건은 근거 있는 가설로 평가합니다. 반복 조회로 점수를 올릴 수 없습니다. '

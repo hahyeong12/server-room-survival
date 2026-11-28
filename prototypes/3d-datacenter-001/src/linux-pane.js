@@ -25,6 +25,8 @@ export function createLinuxPane({el, button, send, ui, render, toast}) {
     if (!l || !g.global.briefed) {body.append(el('p', '', '먼저 근무 브리핑을 확인하세요.')); return;}
     const recs = g.incident.records.filter(r => r.state !== 'armed');
     if (!recs.length) {body.append(el('p', '', '아직 경보가 없습니다. 요청함 → 배정 계획 → 서버동의 실제 랙에서 업무를 시작하고 시간을 진행하세요.')); return;}
+    // Phase 10: after an explicit handoff the engine refuses every command; the record stays in the incident and result tabs.
+    if (g.incident?.handedOff) {body.append(el('p', 'ws-warn', '다음 교대에 인계해 마친 교대입니다. 이 교대의 터미널 조회는 끝났습니다. 관측 기록은 [사건]·[결과] 탭에서 볼 수 있습니다.')); return;}
     const key = `${g.id}:${l.shift}`;
     if (ui.linuxKey !== key) {ui.linuxKey = key; ui.linux = {draft:'', history:[], historyIndex:0, node:'noc', command:'ping', parts:{}, transient:[], scroll:null, clearSeqByIncident:{}};}
     const u = ui.linux;

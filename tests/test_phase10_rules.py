@@ -410,5 +410,154 @@ class SaveCompatibilityTests(unittest.TestCase):
         self.assertEqual(again.record(rec.id).impacted, [rec.rid])
 
 
+class ReviewFixTests(unittest.TestCase):
+    """Independent review of Phase 10 (REVIEW_PHASE10.md): each test failed on 2997ae2 and passes after the fix."""
+
+    def setUp(self):
+        self.temp = Temp()
+        self.addCleanup(self.temp.cleanup)
+
+    def _diagnosed(self, cause, cls=IncidentSession):
+        s = practice(self.temp, cause, cls)
+        rec = triggered(s)
+        diagnose(s, rec)
+        s.incident_act(rec.id, 'notify_customer')
+        return s, rec
+
+    def test_forecast_counts_stop_and_slow_minutes_like_the_engine_including_waits(self):
+        """R1: ticks spent waiting for approval and the finishing tick were not measured."""
+        cases = [(IncidentSession, 'crashloop'), (IncidentSession, 'storage_full'), (IncidentSession, 'gpu_oom'),
+                 (IncidentSession, 'cooling'), (Phase9Practice, 'crashloop'), (Phase9Practice, 'dns'), (IncidentSession, 'gpu_health')]
+        for cls, cause in cases:
+            s, rec = self._diagnosed(cause, cls)
+            forecast = s.incident_forecast(rec.id)
+            for option in forecast['options']:
+                if not option['feasible']:
+                    continue
+                with self.subTest(cls=cls.__name__, cause=cause, action=option['action']):
+                    twin, trec = self._diagnosed(cause, cls)
+                    run = twin.runs[trec.rid]
+                    base = (trec.downtime + run.hardware_downtime + run.migration_downtime, trec.slow_minutes)
+                    need = twin._tdef(trec)['actions'][option['action']].get('requires', '')
+                    steps = []
+                    if need.startswith('approval:'):
+                        steps += [next(a for a, spec in C.actions.items() if spec['group'] == 'escalate' and spec.get('team') == need[9:]), '+10']
+                    if need == 'consent':
+                        steps.append('ask_consent')
+                    fix(twin, trec, steps + [option['action']])
+                    for _ in range(48):
+                        if run.state.phase == 'finished':
+                            break
+                        twin.advance_time(10)
+                    job = option['jobs'][0]
+                    self.assertEqual(job['stopMinutes'], trec.downtime + run.hardware_downtime + run.migration_downtime - base[0])
+                    self.assertEqual(job['slowMinutes'], trec.slow_minutes - base[1])
+
+    def test_forecast_survives_an_incident_that_ends_while_waiting(self):
+        """R1: a wrong action's busy window ran past the cooling limit and the whole forecast raised."""
+        s = practice(self.temp, 'cooling')
+        rec = triggered(s)
+        diagnose(s, rec)
+        while rec.detected + s._tdef(rec)['limit'] - s.minute > 10:
+            s.advance_time(10)
+        self.assertEqual(s.incident_act(rec.id, 'dns_failover')['result'], 'none')
+        f = s.incident_forecast(rec.id)
+        pump = next(o for o in f['options'] if o['action'] == 'standby_pump')
+        self.assertTrue(pump['interrupted'])
+        self.assertEqual(pump['jobs'][0]['risk'], 'fail')
+
+    def test_no_forecast_in_independent_stages(self):
+        """R2: the list of recovery paths must not turn remedy choice into a lookup where guidance is off."""
+        s = IncidentSession(self.temp.db('c.db'), shift=3, seed=5)
+        self.assertEqual(s.shift_def()['coaching'], 'none')
+        s.confirm_shift_briefing()
+        rec = None
+        for _ in range(40):
+            start_open(s)
+            rec = next((r for r in s.incident.records if r.state == 'alert'), None)
+            if rec:
+                break
+            s.advance_time(10)
+        diagnose(s, rec)
+        self.assertIn('독립 판단 단계', s.incident_view(rec)['forecastBlocker'])
+        with self.assertRaises(ValueError):
+            s.incident_forecast(rec.id)
+        p, prec = self._diagnosed('dns')
+        self.assertEqual(p.incident_view(prec)['forecastBlocker'], '')
+
+    def test_senior_result_stores_the_neglect_in_its_assessment(self):
+        """R3: the saved senior assessment had empty handedOver/neglected lists."""
+        from aidc.learning.senior_session import SeniorSession
+        s = SeniorSession(self.temp.db('senior.db'), shift=1, seed=5)
+        s.confirm_shift_briefing()
+        for _ in range(30):
+            start_open(s)
+            if len(s.global_.delivered) == 3 and any(r.state == 'alert' for r in s.incident.records):
+                break
+            s.advance_time(10)
+        result = s.handoff_shift()
+        self.assertTrue(result['assessment']['neglected'])
+        self.assertEqual(result['assessment']['neglected'], [x['id'] for x in result['handoff']['incidents'] if x['class'] == 'neglect'])
+
+    def test_legacy_result_keeps_its_published_shape(self):
+        """R4: rows, feedback and assessment of a save without the stamp gained Phase 10 keys and lines."""
+        old = legacy(self.temp, lambda db: IncidentSession(db, practice='ups', seed=5), 'legacy-ups.db')
+        rec = triggered(old)
+        old.incident_ack(rec.id)
+        for _ in range(10):
+            old.advance_time(10)
+        result = old.global_.result
+        self.assertIsNotNone(result)
+        self.assertNotIn('customers', result['incidents'][0])
+        self.assertNotIn('lost', result['incidents'][0])
+        self.assertFalse(any('공유 장애는' in line for line in result['feedback']))
+        self.assertNotIn('neglected', assess(old))
+
+    def test_handoff_list_does_not_reveal_the_scope_before_it_is_confirmed(self):
+        """R5: the handoff view listed every affected customer of an unacknowledged alert."""
+        s = practice(self.temp, 'cooling')
+        rec, second = SharedIncidentTests._two_jobs(self, s, 'cooling')
+        if second not in s._affected(rec):
+            self.skipTest('no shared placement')
+        item = s.handoff_view()['incidents'][0]
+        self.assertEqual([c['rid'] for c in item['customers']], [rec.rid])
+        s.incident_ack(rec.id)
+        self.assertEqual(sorted(c['rid'] for c in s.handoff_view()['incidents'][0]['customers']), sorted({rec.rid, second}))
+
+    def test_promised_finish_holds_with_fractional_work_in_economy_mode(self):
+        """R6: 10 x 0.7 x 0.8 accumulated float noise and finished one tick after the promise."""
+        for base in (58.8, 47.599999999999994):
+            s = practice(self.temp, 'gpu_oom', Phase9Practice)
+            rec = triggered(s)
+            run, st = s.runs[rec.rid], s.runs[rec.rid].state
+            diagnose(s, rec)
+            st.plan = 'economy'
+            st.work_done = base
+            promise = s._consent_finish(run)
+            run.terms['due'] = promise
+            with self.subTest(base=base):
+                self.assertEqual(s.incident_act(rec.id, 'ask_consent')['consent'], 'accepted')
+                self.assertEqual(s.incident_act(rec.id, 'reduce_batch')['result'], 'fix')
+                while st.phase != 'finished':
+                    s.advance_time(10)
+                self.assertEqual(run.terms['completed'], promise)
+                self.assertEqual(outcome_key(run), 'on_time')
+
+    def test_free_handoff_with_unresolved_incidents_is_not_a_goal_reached(self):
+        """R8 (nit): a free-shift handoff with every customer told showed '근무 목표 달성'."""
+        s = FreeShiftSession(self.temp.db('free-goal.db'), seed=91, difficulty='challenge')
+        s.confirm_shift_briefing()
+        for _ in range(40):
+            start_open(s)
+            if any(r.state == 'alert' for r in s.incident.records):
+                break
+            s.advance_time(10)
+        for r in s.incident.records:
+            if r.state == 'alert':
+                s.incident_ack(r.id)
+                s.incident_act(r.id, 'notify_customer')
+        self.assertFalse(s.handoff_shift()['cleared'])
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -93,7 +93,7 @@ async function openGame(snapshotOrId){
   // Switching modes saves and releases the previous engine file (it stays on disk for 이어하기).
   if(gameId&&gameId!==res.game.id)api.close(gameId);
   gameId=res.game.id;try{sessionStorage.setItem(GAME_KEY,gameId);}catch{/* reload resume is a convenience only */}
-  ui.plans={};ui.diagnosis={};ui.conversation={};ui.tab='inbox';ui.talkPage=0;ui.talkClosed='';
+  ui.plans={};ui.diagnosis={};ui.conversation={};ui.tab='inbox';ui.talkPage=0;ui.talkClosed='';ui.forecast={};ui.handoffOpen=false;
   screens.reset(res.game);store.setGame(res.game);
   // Restore the place the engine journey last recorded; restoring is not a new navigation.
   const route=res.game.journey?.route||'noc';store.state.navigation.nocView='desk';store.navigate(route);history.replaceState(null,'',`#${route}`);
