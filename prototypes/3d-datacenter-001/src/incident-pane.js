@@ -2,6 +2,7 @@
 // View + clicks only: every judgement (evidence reading, hypothesis verdict, action effect, approval, consent, timers,
 // verification, report) is the Python engine's (IncidentSession). Before a diagnosis the snapshot carries no cause.
 import { isOpen } from './game-view.js';
+import { recoveryCard, incidentRecovery } from './recovery-view.js';
 
 export const INCIDENT_STAGES = Object.freeze(['경보', '범위 확인', '근거 수집', '원인 판단', '완화·복구', '검증', '보고/종료']);
 const STATE_TONE = { alert: 'fault', investigating: 'new', diagnosed: 'warn', recovering: 'recover', monitoring: 'recover', verified: 'ok', closed: 'done', failed: 'fault', void: 'muted' };
@@ -168,6 +169,8 @@ export function createIncidentPane({ el, button, chip, readingsGrid, send, ui, r
     if (row.childElementCount) box.append(row);
     if (rec.scope) box.append(el('p', 'ws-note inc-scope', `영향 범위: ${rec.scope.text}`));
     const lines = statusLines(rec); if (lines.length) box.append(readingsGrid(lines.map((l, i) => [i ? '' : '진행', l]), 'ops-readings inc-status'));
+    // Issue #11: recovery schematic for a diagnosed cause (records carry no cause before diagnosis, so nothing is drawn then).
+    if (rec.state !== 'closed') { const rv = recoveryCard(incidentRecovery(g, rec), el); if (rv) { if (['recovering', 'monitoring'].includes(rec.state)) now.after(rv); else box.append(rv); } }
     if (rec.verifyBlocker && rec.state === 'monitoring') box.append(el('p', 'ws-warn', rec.verifyBlocker));
     if (rec.verifyProbes?.length && ['recovering', 'monitoring'].includes(rec.state)) box.append(el('p', 'ws-note', '복구 뒤 다시 볼 지표: ' + rec.verifyProbes.map(id => { const p = g.incident.menu.probes.find(x => x.id === id); return p ? `${p.label}(${p.where})` : id; }).join(', ')));
     if (open && rec.acknowledged && ['investigating', 'monitoring'].includes(rec.state)) {

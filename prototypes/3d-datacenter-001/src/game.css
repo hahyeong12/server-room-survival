@@ -432,3 +432,25 @@ body.desk-view #toast{top:auto!important;bottom:22px!important}
 .progress-track i{transition:width var(--auto-step,400ms) linear}
 body.auto-on #clock{box-shadow:0 0 0 1px #5fd0b466,0 0 22px #5fd0b422}
 @media (prefers-reduced-motion:reduce){.progress-track i{transition:none}}
+
+/* ---- Issue #11 P3: recovery schematics (engine-driven, educational) ---- */
+.recovery-card{border-left:3px solid #f5b84d;}
+.recovery-card.rv-fault{border-left-color:#ff6b6b;}
+.recovery-card.rv-check{border-left-color:#7fb8ff;}
+.recovery-card.rv-ok{border-left-color:#4fd1b5;}
+.rv-head{display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.rv-chip{font-size:12px;padding:2px 8px;border-radius:10px;background:#26323f;color:#cfe1ef;white-space:nowrap;}
+.rv-chip-fault{background:#4a2229;color:#ffb3b3;}.rv-chip-recover{background:#4a3a1c;color:#ffd894;}
+.rv-chip-check{background:#1d3550;color:#b7d8ff;}.rv-chip-ok{background:#16413a;color:#9ff0dc;}
+.rv-svg{width:100%;height:132px;display:block;margin:4px 0;}
+.rv-svg text{fill:#cfe1ef;font-size:11px;font-family:inherit;}
+.rv-svg text.rv-sub{fill:#8aa0b4;font-size:10px;}
+.rv-gauge{height:8px;border-radius:4px;background:#1b2632;overflow:hidden;}
+.rv-gauge>i{display:block;height:100%;background:linear-gradient(90deg,#f5b84d,#4fd1b5);transition:width 1.2s ease;}
+.rv-detail{margin:6px 0 2px;font-size:13px;}
+.rv-spin{animation:rv-spin 1.6s linear infinite;transform-box:fill-box;transform-origin:center;}
+.rv-pulse{animation:rv-pulse 1.2s ease-in-out infinite;}
+.rv-x{animation:rv-pulse 1s ease-in-out infinite;}
+@keyframes rv-spin{to{transform:rotate(360deg);}}
+@keyframes rv-pulse{50%{opacity:.35;}}
+@media (prefers-reduced-motion: reduce){.rv-spin,.rv-pulse,.rv-x{animation:none;}.rv-packet{display:none;}}

@@ -8,6 +8,7 @@ import {resolve,join} from 'node:path';
 import {startStack,settle,qaLaunch,CHROME} from './qa-lib.mjs';
 import * as U from './phase6-ui.mjs';
 import {readAllTalk} from './phase5-ui.mjs';
+import * as I from './phase7-ui.mjs';
 
 const arg=(k,d)=>process.argv.find(x=>x.startsWith(`--${k}=`))?.slice(k.length+3)??d;
 const out=resolve(arg('out','../../docs/3d-world-expansion/qa/release/dev-shots'));
@@ -28,7 +29,24 @@ try{
       const m=await page.evaluate(()=>({scrollH:document.scrollingElement.scrollHeight,innerH:innerHeight,menuScroll:(()=>{const e=document.querySelector('#menu:not([hidden])');return e?e.scrollHeight-e.clientHeight:null;})()}));
       console.log(name,tag,JSON.stringify(m));};
     if(scenes.includes('menu'))await shot('menu');
-    if(scenes.some(s=>s!=='menu')){
+    if(scenes.includes('recovery')){
+      // Incident practice: diagnose, start the fix, then capture the schematic while recovering and after (engine minutes only).
+      const flows={cooling:{probe:'cooling',team:'escalate_facility',fix:'standby_pump'},tor_uplink:{probe:'tor_port',team:null,fix:'reroute_uplink'},ups:{probe:'ups',team:'escalate_facility',fix:null}};
+      for(const kind of arg('inc','cooling,tor_uplink').split(',')){const f=flows[kind];
+        await page.goto(stack.url);await page.waitForFunction(()=>window.worldQA);await page.waitForTimeout(500);
+        if(!await page.locator('[data-incident-practice]').isVisible())await U.click(page,'#menu-open');
+        await page.waitForSelector('[data-incident-practice]');await page.waitForTimeout(400);
+        await page.selectOption('[data-incident-practice]',kind);await U.click(page,'[data-new=incident_practice]');await page.waitForTimeout(700);
+        await I.talkThrough(page);const rid=(await U.G(page)).requests[0].id;await I.startJob(page,rid,'performance');
+        await I.until(page,g=>g.incident.records[0].state!=='armed');const id=(await I.incs(page))[0].id;
+        await I.ack(page,id);await I.observe(page,id,f.probe);await I.hypothesis(page,id,kind);await I.incidentTab(page,id);await shot(`rv-${kind}-fault`);
+        if(f.team){await I.act(page,id,f.team);await I.until(page,g=>Object.values(g.incident.records[0].escalations).every(e=>e.ready),6);}
+        if(f.fix){const a=await I.act(page,id,f.fix);console.log(kind,'fix',JSON.stringify(a?.result??a));}
+        await I.incidentTab(page,id);await shot(`rv-${kind}-recover`);console.log(kind,JSON.stringify(await page.evaluate(()=>[...document.querySelectorAll('[data-recovery]')].map(e=>[e.dataset.recovery,e.dataset.recoveryPhase,e.querySelector('[data-recovery-progress]')?.dataset.recoveryProgress]))));
+        await I.until(page,g=>g.incident.records[0].state!=='recovering',5);await I.incidentTab(page,id);await shot(`rv-${kind}-after`);
+        console.log(kind,'after',(await I.inc(page,id)).state,JSON.stringify(await page.evaluate(()=>[...document.querySelectorAll('[data-recovery]')].map(e=>[e.dataset.recovery,e.dataset.recoveryPhase]))));}
+    }
+    if(scenes.some(s=>!['menu','recovery'].includes(s))){
       await U.click(page,'[data-new=free]');await settle(page,600);await readAllTalk(page);
       const g=await U.G(page);const rid=g.requests[0]?.id;
       if(scenes.includes('inbox')){await U.read(page,rid);await shot('inbox');}

@@ -892,6 +892,9 @@ class IncidentSession(GlobalSession):
                                    'ready': self.minute >= at + self.content.teams[team]['approval']} for team, at in rec.escalations.items()},
             'consent': rec.consent, 'busyUntil': game_time(rec.busy_until) if self.minute < rec.busy_until else None,
             'recoveryLeft': rec.recovery_left, 'recoveryBy': self.content.actions[rec.recovery_by]['label'] if rec.recovery_by else None,
+            # Issue #11: the player's own recovery action key and its planned minutes (for the recovery schematic; no cause data).
+            'recoveryKey': rec.recovery_by,
+            'recoveryTotal': self._tdef(rec)['actions'].get(rec.recovery_by, {}).get('minutes') if rec.recovery_by else None,
             'eta': game_time(self.minute + rec.recovery_left) if rec.state == 'recovering' and rec.recovery_left else None,
             'recovered': game_time(rec.recovered) if rec.recovered is not None else None,
             'verified': game_time(rec.verified) if rec.verified is not None else None,

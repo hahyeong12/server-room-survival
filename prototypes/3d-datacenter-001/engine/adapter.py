@@ -228,7 +228,10 @@ class Game:
             # Chapter 5 (as the Python main screen): an active training incident shows no cause numbers.
             'network': {'needed': None if hide else st.network_needed, 'available': None if hide else st.network_available,
                         'hidden': hide, 'attempts': st.response_attempts,
-                        'downtime': st.downtime, 'incident': st.phase in ('incident', 'paused')},
+                        'downtime': st.downtime, 'incident': st.phase in ('incident', 'paused'),
+                        # Issue #11 recovery schematic: the response that worked and whether traffic now uses the backup path.
+                        # (The primary link state stays in the diagnosis view only, so the cause is not shown before diagnosing.)
+                        'recoveredBy': st.recovered_by, 'rerouted': bool(st.rerouted)},
             'recoveryLeft': st.recovery_left,
             'score': st.score, 'succeeded': st.succeeded, 'resultText': st.result_text,
             'deadline': s.deadline_summary(run), 'deadlineLevel': s.deadline_level(run),

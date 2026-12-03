@@ -18,6 +18,7 @@ import {createLinuxPane} from './linux-pane.js';
 import {assessmentCard} from './career-view.js';
 import {reviewCard} from './review-card.js';
 import {createRackPreview} from './rack-preview.js';
+import {recoveryCard,requestRecovery} from './recovery-view.js';
 import {createAutoTime} from './auto-time.js';
 
 document.querySelector('#app').innerHTML=`
@@ -474,6 +475,7 @@ function paneDiagnosis(body,g,r){
   if(!r||!r.allocation.length){body.append(el('p','ws-note','실행 중인 작업이 없습니다. 작업을 시작한 뒤 진단할 수 있습니다.'));return;}
   const d=ui.diagnosis[r.id];
   body.append(el('div','ws-label',`요청 #${r.id} ${diagLabel(g)}${d?` · 조회 ${d.clock}`:''} · 증상: ${STAGE_LABEL[r.stage]} · 진행률 ${Math.round(r.progress)}%`));
+  const rv=recoveryCard(requestRecovery(g,r,d&&d.stage===r.stage?d:null),el);if(rv)body.append(rv);
   if(!d){body.append(el('p','ws-note','엔진에 진단을 요청하는 중…'));return;}
   if(d.clock!==g.clock.label||d.stage!==r.stage)body.append(el('p','ws-warn',`진단 후 상태가 바뀌었습니다 (진단 ${d.clock} · 지금 ${g.clock.label} ${STAGE_LABEL[r.stage]}). 아래 [다시 진단]으로 최신 증거를 보세요.`));
   if(d.networkDiagnosis)body.append(panes.networkEvidence(d.networkDiagnosis));
