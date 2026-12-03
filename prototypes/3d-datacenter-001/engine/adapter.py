@@ -1493,7 +1493,9 @@ class GameHost:
                             'chapter': ({'key': str(chapter.key), 'number': chapter.number, 'heading': chapter.heading}
                                         if chapter else None),
                             'checkpoints': self.checkpoints(path) if kind == 'story' else [],
-                            'open': path.stem in self.games})
+                            'open': path.stem in self.games,
+                            # Release polish: the menu preselects the mode of the most recently played save.
+                            'updated': path.stat().st_mtime})
             return out
 
     def _kind(self, path):

@@ -573,30 +573,57 @@ function render(){
 }
 
 // ---------- mode menu (title) ----------
-let lastUnlocks=null;
+let lastUnlocks=null,menuPick=null;
 const menu=(()=>{
   const box=$('menu');let shown=false;
   async function show(){
     shown=true;box.hidden=false;box.replaceChildren(el('div','menu-card',''));renderTalk();coach.render();
     const health=await api.health();setEngine(!!health.ok,health.message);
     const savesRes=health.ok?await api.saves():null,saves=savesRes?.saves||[];lastUnlocks=savesRes?.unlocks||null;
-    const card=el('div','menu-card');card.append(el('span','eyebrow','SERVER ROOM SURVIVAL · 3D'),el('h2','','모드를 고르세요'),el('p','menu-sub','정규 근무를 따라 성장하고 선임 평가로 본편을 마칩니다. 자유 운영은 원하는 때 교대를 마칠 수 있는 연습입니다.'));
+    // Release polish (Issue #11): a game-like mode select without page scroll. Three base modes on top, the three
+    // growth tracks below; every card keeps its real start / resume / option controls (same data-* hooks), the
+    // long explanation moves to the detail bar of the selected card. Icons are inline line SVG (no emoji).
+    const card=el('div','menu-card menu-v2');
+    const head=el('div','menu-head');head.append(el('span','eyebrow','SERVER ROOM SURVIVAL · ULSAN AIDC'),el('h2','','근무 모드'),el('p','menu-sub','신입 운영자로 시작해 장애를 스스로 진단하는 선임 엔지니어가 되기까지. 자유 운영은 언제든 연습할 수 있습니다.'));card.append(head);
     const career=lastUnlocks?.career;
-    if(career){const map=el('div','career-map');map.dataset.career='';map.append(el('strong','',`내 직무: ${career.role} · 교육: ${career.education}`));
-      for(const stage of career.stages)map.append(el('span',stage.done?'career-done':'',`${stage.done?'✓':'○'} ${stage.title} ${stage.completed}/${stage.total}`));
-      map.append(button(career.ending?'선임 평가 다시 도전 (새 슬롯)':'최종 선임 평가 시작',async()=>{if(await newGame('senior'))hide();},'primary',{'data-new':'senior',...(health.ok&&career.seniorAvailable?{}:{disabled:''})}));
-      if(!career.seniorAvailable)map.append(el('small','',career.reason));
-      for(const s of saves.filter(x=>x.kind==='senior').slice(-2).reverse())map.append(button(`이어하기 · ${s.describe} · ${s.clock}`,async()=>{if(await openGame(s.id))hide();},'link',{'data-resume':s.id}));card.append(map);}
-    if(!health.ok)card.append(el('p','menu-warn','Python 엔진에 연결할 수 없습니다. 터미널에서 npm run play (또는 python -m engine.server)를 실행한 뒤 이 창을 다시 여세요.'));
-    const grid=el('div','mode-grid');
-    for(const [mode,title,desc,icon]of [['tutorial','튜토리얼','선배가 실제 화면의 위치와 이유를 알려 줍니다. 요청 확인부터 장애 복구·결과 보고까지 직접 조작합니다.','🎓'],['story','스토리 도전','제1장 첫 근무 → 제2장 한정된 자원 → 제3장 끊어진 연결 → 제4장 서버실의 경보 → 제5장 홀로 선 엔지니어. 장을 클리어하면 같은 저장에서 다음 장이 열리고, 안내는 점점 줄어듭니다.','📘'],['free','자유·연습','시간에 따라 요청이 계속 도착하고 네트워크 장애도 납니다. 장 연습은 진급 기록이 남지 않는 별도 저장입니다.','🛠'],['global','글로벌 운영','제5장 수료 후: 세계 21개 도시·32개 가상 고객의 서로 다른 AI 업무를 교대 근무 3개로 처리합니다. 자유 운영은 언제든 연습할 수 있습니다.','🌐'],['incident','장애 대응','글로벌 교대 3 클리어 후: 네트워크·GPU·스토리지·냉각·전원·플랫폼 사건 10건을 근무 A(선배와 함께)→B(팀 조정)→C(독립·겹친 증상)로 직접 진단·대응합니다.','🚨'],['linux','Linux 실무 연수','제5장 수료 후 5개 유한 근무: 도구 선택 → 명령 조립 → 직접 입력 → 독립 진단·복구·검증·보고. 기존 수료 슬롯이 있으면 바로 시작할 수 있고 사건별 연습도 가능합니다.','⌨']]){
-      const c=el('section','mode-card-big');c.dataset.modeCard=mode;c.append(el('span','mode-icon',icon),el('h3','',title),el('p','',desc));
+    if(career){const map=el('div','career-map');map.dataset.career='';
+      const who=el('div','career-who');who.append(el('strong','',`내 직무: ${career.role}`),el('small','',`교육: ${career.education}`));map.append(who);
+      const track=el('ol','career-track');for(const stage of career.stages){const li=el('li',stage.done?'career-done':'');li.append(el('i'),el('span','',`${stage.title} ${stage.completed}/${stage.total}`));track.append(li);}map.append(track);
+      const side=el('div','career-side');
+      side.append(button(career.ending?'선임 평가 다시 도전 (새 슬롯)':'최종 선임 평가 시작',async()=>{if(await newGame('senior'))hide();},'primary',{'data-new':'senior',...(health.ok&&career.seniorAvailable?{}:{disabled:''})}));
+      if(!career.seniorAvailable)side.append(el('small','',career.reason));
+      for(const s of saves.filter(x=>x.kind==='senior').slice(-2).reverse())side.append(button(`이어하기 · ${s.describe} · ${s.clock}`,async()=>{if(await openGame(s.id))hide();},'link',{'data-resume':s.id}));
+      map.append(side);card.append(map);}
+    if(!health.ok)card.append(el('p','menu-warn','Python 엔진에 연결할 수 없습니다. 저장소 폴더의 run_game.py를 실행(VS Code에서 F5)한 뒤 이 창을 다시 여세요.'));
+    const MODES=[
+      ['tutorial','튜토리얼','첫 근무 실습 · 약 10분','선배가 실제 화면의 위치와 이유를 알려 줍니다. 요청 확인 → 배정 → 서버동에서 시작 → 장애 진단·복구 → 결과 보고까지 직접 조작합니다.','base'],
+      ['story','스토리 도전','제1~5장 · 안내가 점점 줄어듭니다','첫 근무 → 한정된 자원 → 끊어진 연결 → 서버실의 경보 → 홀로 선 엔지니어. 장을 클리어하면 같은 저장에서 다음 장이 열립니다.','base'],
+      ['free','자유·연습','끝없는 근무 · 장 연습','시간에 따라 요청이 계속 도착하고 네트워크 장애도 납니다. 장 연습은 진급 기록이 남지 않는 별도 저장입니다.','base'],
+      ['global','글로벌 운영','21개 도시 · 32개 가상 고객','제5장 수료 후: 세계 각지의 서로 다른 AI 업무를 교대 근무 3개로 처리합니다. 글로벌 자유 운영은 seed와 장애 빈도를 정해 언제든 연습할 수 있습니다.','track'],
+      ['incident','장애 대응','사건 10종 · 근무 A→B→C','글로벌 교대 3 클리어 후: 네트워크·GPU·스토리지·냉각·전원·플랫폼 사건을 선배와 함께 → 팀 조정 → 독립으로 진단·대응합니다.','track'],
+      ['linux','Linux 실무 연수','명령 선택 → 조립 → 직접 입력','제5장 수료 후 5개 근무: 도구 선택 → 명령 조립 → 직접 입력 → 독립 진단·복구·검증·보고. 사건별 연습은 언제든 가능합니다.','track']];
+    const ICON={tutorial:'<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',story:'<path d="M5 4h9a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/>',free:'<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+      global:'<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/>',incident:'<path d="M12 4 21 19H3z"/><path d="M12 10v4M12 16.5v.5"/>',linux:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 10 3 2-3 2M12 15h5"/>'};
+    const svg=k=>{const s=el('span','mode-glyph');s.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;return s;};
+    const last=[...saves].sort((a,b)=>(a.updated??0)-(b.updated??0)).at(-1)?.kind;
+    const pickDefault={tutorial:'tutorial',story:'story',practice:'free',free:'free',global:'global',global_free:'global',incident:'incident',incident_practice:'incident',linux:'linux',linux_practice:'linux'}[last]||'tutorial';
+    const detail=el('div','menu-detail');detail.setAttribute('aria-live','polite');
+    const select=k=>{menuPick=k;for(const t of card.querySelectorAll('[data-mode-card]'))t.classList.toggle('selected',t.dataset.modeCard===k);const m=MODES.find(x=>x[0]===k);
+      detail.replaceChildren(svg(k),el('strong','',m[1]),el('p','',m[3]));};
+    const zones={base:el('div','mode-zone base'),track:el('div','mode-zone track')};
+    zones.base.append(el('span','zone-label','기본 모드'));zones.track.append(el('span','zone-label','성장 과정 · 수료하면 열립니다'));
+    const rows={base:el('div','mode-grid base'),track:el('div','mode-grid track')};zones.base.append(rows.base);zones.track.append(rows.track);
+    for(const [mode,title,tagline,about,zone]of MODES){
+      const c=el('section','mode-card-big');c.dataset.modeCard=mode;c.tabIndex=-1;
+      c.addEventListener('pointerenter',()=>select(mode));c.addEventListener('focusin',()=>select(mode));
+      const top=el('div','mode-top');top.append(svg(mode));const tt=el('div','mode-titles');tt.append(el('h3','',title),el('p','mode-tagline',tagline));top.append(tt);c.append(top);
+      if(zone==='base')c.append(el('p','mode-about',about));
       c.append(button('새로 시작',async()=>{if(await newGame(mode))hide();},'primary',{'data-new':mode,...(health.ok?{}:{disabled:''})}));
+      const savesBox=el('div','mode-saves');
       // Phase 7: the incident card lists its shift saves and its practice saves separately (practice never hides a shift save).
       const mine=mode==='linux'?[...saves.filter(s=>s.kind==='linux').slice(-2),...saves.filter(s=>s.kind==='linux_practice').slice(-2)].reverse():mode==='incident'?[...saves.filter(s=>s.kind==='incident').slice(-2),...saves.filter(s=>s.kind==='incident_practice').slice(-2)].reverse()
         :saves.filter(s=>s.kind===mode||(mode==='free'&&s.kind==='practice')||(mode==='global'&&s.kind==='global_free')).slice(-3).reverse();
-      for(const s of mine){c.append(button(`이어하기 · ${s.kind==='practice'?'장 연습 · ':''}${s.chapter?.heading&&s.kind!=='tutorial'?`${s.chapter.heading} · `:''}${s.describe||s.id}${s.clock?` · ${s.clock}`:''}`,async()=>{if(await openGame(s.id))hide();},'link',{'data-resume':s.id}));
-      }
+      for(const s of mine){savesBox.append(button(`이어하기 · ${s.kind==='practice'?'장 연습 · ':''}${s.chapter?.heading&&s.kind!=='tutorial'?`${s.chapter.heading} · `:''}${s.describe||s.id}${s.clock?` · ${s.clock}`:''}`,async()=>{if(await openGame(s.id))hide();},'link',{'data-resume':s.id}));}
       // Chapter select (like the Python chapter menu): pick a story record, then a chapter-start point. It always
       // opens as a NEW slot; the chosen record is never changed.
       const withCp=mode==='story'?saves.filter(s=>s.kind==='story'&&s.checkpoints?.length).reverse():[];
@@ -605,40 +632,46 @@ const menu=(()=>{
         for(const s of withCp){const o=el('option','',`${s.id.replace('aidc_story_slot_','기록 ')} · ${s.chapter?.heading??''}${s.clock?` · ${s.clock}`:''}`);o.value=s.id;sel.append(o);}
         const fill=()=>{const s=withCp.find(x=>x.id===sel.value);row.replaceChildren(el('small','','장 시작 지점부터 (새 슬롯):'));
           for(const k of s.checkpoints)row.append(button(`제${{1:1,2:2,3:3,'3b':4,lab:5}[k]}장`,async()=>{if(await startCheckpoint(s.id,k))hide();},'link',{'data-checkpoint':`${s.id}:${k}`}));};
-        sel.addEventListener('change',fill);fill();box.append(el('small','','장 선택 · 재연습'),sel,row);c.append(box);
+        sel.addEventListener('change',fill);fill();box.append(el('small','','장 선택 · 재연습'),sel,row);savesBox.append(box);
       }
+      const opts=el('div','mode-options');
+      const lockLine=(lock)=>{if(lock&&!lock.available){const s=el('small','menu-lock',lock.reason);c.classList.add('locked');return s;}return null;};
       if(mode==='linux'){
         c.querySelector('[data-new]')?.remove();
         const lock=lastUnlocks?.linux;
         const start=button('Linux 연수 시작 (근무 1부터)',async()=>{if(await newGame('linux'))hide();},'primary',{'data-new':'linux',...(health.ok&&lock?.available?{}:{disabled:''})});
-        c.querySelector('p').after(start);if(lock&&!lock.available)start.after(el('small','menu-warn',lock.reason));
-        const pick=el('div','chapter-picks'),sel=el('select');sel.dataset.linuxPractice='';sel.setAttribute('aria-label','Linux 연습 사건');
+        top.after(start);const l=lockLine(lock);if(l)start.after(l);
+        const pick=el('div','chapter-picks inline'),sel=el('select');sel.dataset.linuxPractice='';sel.setAttribute('aria-label','Linux 연습 사건');
         for(const [k,label]of [['dns','작업 정지 ①'],['tor_uplink','작업 정지 ②'],['crashloop','작업 정지 ③'],['gpu_health','작업 정지 ④'],['gpu_oom','반복 종료'],['storage_full','기록 실패'],['congestion','속도 저하 ①'],['storage_latency','속도 저하 ②'],['cooling','속도 저하 ③'],['ups','전원 이벤트']]){const o=el('option','',label);o.value=k;sel.append(o);}
-        pick.append(el('small','','Linux 사건 연습 · 별도 슬롯 · 승급 없음'),sel,button('Linux 연습 시작',async()=>{if(await newGame('linux_practice',sel.value))hide();},'link',{'data-new':'linux_practice',...(health.ok?{}:{disabled:''})}));c.append(pick);
+        pick.append(el('small','','사건 연습 · 승급 없음'),sel,button('Linux 연습 시작',async()=>{if(await newGame('linux_practice',sel.value))hide();},'link',{'data-new':'linux_practice',...(health.ok?{}:{disabled:''})}));opts.append(pick);
       }
       if(mode==='global'){
         c.querySelector('[data-new]')?.remove();
         const lock=lastUnlocks?.global;const start=button('교대 근무 시작 (교대 1부터)',async()=>{if(await newGame('global'))hide();},'primary',{'data-new':'global',...(health.ok&&lock?.available?{}:{disabled:''})});
-        c.querySelector('p').after(start);if(lock&&!lock.available)start.after(el('small','menu-warn',lock.reason));
-        const settings=el('div','free-settings'),seed=el('input'),difficulty=el('select');seed.type='number';seed.min='0';seed.max='2147483647';seed.placeholder='새 seed (자동)';seed.setAttribute('aria-label','자유 교대 seed');seed.dataset.freeSeed='';
+        top.after(start);const l=lockLine(lock);if(l)start.after(l);
+        const settings=el('div','free-settings'),seed=el('input'),difficulty=el('select');seed.type='number';seed.min='0';seed.max='2147483647';seed.placeholder='seed (자동)';seed.setAttribute('aria-label','자유 교대 seed');seed.dataset.freeSeed='';
         difficulty.setAttribute('aria-label','장애 빈도');difficulty.dataset.freeDifficulty='';
         for(const [v,t]of [['none','무사건 연습'],['relaxed','편안한 · 동시 1건'],['standard','표준 · 동시 2건'],['challenge','도전 · 잦은 사건']]){const o=el('option','',t);o.value=v;o.selected=v==='standard';difficulty.append(o);}
-        const free=button('글로벌 자유 운영 (연습 · 진급 기록 없음)',async()=>{const options={difficulty:difficulty.value,...(seed.value===''?{}:{seed:Number(seed.value)})};if(await newGame('global_free',undefined,options))hide();},'',{'data-new':'global_free',...(health.ok?{}:{disabled:''})});settings.append(seed,difficulty,free);c.append(settings);
+        const free=button('글로벌 자유 운영 (연습 · 진급 기록 없음)',async()=>{const options={difficulty:difficulty.value,...(seed.value===''?{}:{seed:Number(seed.value)})};if(await newGame('global_free',undefined,options))hide();},'',{'data-new':'global_free',...(health.ok?{}:{disabled:''})});settings.append(seed,difficulty,free);opts.append(settings);
       }
       if(mode==='incident'){
         c.querySelector('[data-new]')?.remove();
         const lock=lastUnlocks?.incident;const start=button('장애 대응 근무 시작 (근무 A부터)',async()=>{if(await newGame('incident'))hide();},'primary',{'data-new':'incident',...(health.ok&&lock?.available?{}:{disabled:''})});
-        c.querySelector('p').after(start);if(lock&&!lock.available)start.after(el('small','menu-warn',lock.reason));
-        const pick=el('div','chapter-picks');pick.append(el('small','','개별 사건 연습 (진급 기록 없음 · 원인은 직접 판단):'));
+        top.after(start);const l=lockLine(lock);if(l)start.after(l);
+        const pick=el('div','chapter-picks inline');pick.append(el('small','','개별 사건 연습 · 원인은 직접 판단'));
         const sel=el('select');sel.dataset.incidentPractice='';sel.setAttribute('aria-label','연습할 사건');
         for(const [k,label]of [['dns','작업 정지 ①'],['tor_uplink','작업 정지 ②'],['crashloop','작업 정지 ③'],['gpu_health','작업 정지 ④'],['gpu_oom','반복 종료'],['storage_full','기록 실패'],['congestion','속도 저하 ①'],['storage_latency','속도 저하 ②'],['cooling','속도 저하 ③'],['ups','전원 이벤트']]){const o=el('option','',label);o.value=k;sel.append(o);}
-        pick.append(sel,button('연습 시작',async()=>{if(await newGame('incident_practice',sel.value))hide();},'link',{'data-new':'incident_practice',...(health.ok?{}:{disabled:''})}));c.append(pick);
+        pick.append(sel,button('연습 시작',async()=>{if(await newGame('incident_practice',sel.value))hide();},'link',{'data-new':'incident_practice',...(health.ok?{}:{disabled:''})}));opts.append(pick);
       }
-      if(mode==='free'){const row=el('div','chapter-picks');row.append(el('small','','장 연습 (진급 기록 없음):'));for(const [k,label]of [['2','제2장'],['3','제3장'],['3b','제4장'],['lab','제5장 Lab']])row.append(button(label,async()=>{if(await newGame('practice',k))hide();},'link',{'data-practice':k,...(health.ok?{}:{disabled:''})}));c.append(row);}
-      grid.append(c);
+      if(mode==='free'){const row=el('div','chapter-picks');row.append(el('small','','장 연습 · 진급 기록 없음'));for(const [k,label]of [['2','제2장'],['3','제3장'],['3b','제4장'],['lab','제5장 Lab']])row.append(button(label,async()=>{if(await newGame('practice',k))hide();},'link',{'data-practice':k,...(health.ok?{}:{disabled:''})}));opts.append(row);}
+      if(opts.childNodes.length)c.append(opts);
+      if(savesBox.childNodes.length)c.append(savesBox);
+      rows[zone].append(c);
     }
-    card.append(grid);
-    const foot=el('div','menu-foot');if(gameId)foot.append(button('현재 게임으로 돌아가기',hide,'',{id:'menu-close'}));foot.append(el('small','','3D 저장은 prototypes/3d-datacenter-001/saves/ 에만 새 파일로 만듭니다. 기존 Python 게임 저장은 열지 않습니다.'));card.append(foot);
+    const body=el('div','menu-body');body.append(zones.base,zones.track);card.append(body);
+    const foot=el('div','menu-foot');foot.append(detail);
+    const tail=el('div','menu-tail');if(gameId)tail.append(button('현재 게임으로 돌아가기',hide,'',{id:'menu-close'}));tail.append(el('small','','저장: prototypes/3d-datacenter-001/saves/ · 모든 고객·장비·회선은 교육용 가상 데이터입니다.'));foot.append(tail);card.append(foot);
+    select(menuPick&&MODES.some(m=>m[0]===menuPick)?menuPick:pickDefault);
     if(shown)box.replaceChildren(card);
   }
   function hide(){shown=false;box.hidden=true;render();}
