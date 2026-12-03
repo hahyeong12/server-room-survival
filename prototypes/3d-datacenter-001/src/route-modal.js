@@ -52,10 +52,11 @@ export function createRouteModal({ el, button }) {
     map.append(svg('rect', { x: -180, y: -76, width: 360, height: 140, class: 'rm-sea' }), svg('path', { d: landD(), class: 'rm-land' }));
     for (const l of BACKGROUND_LINKS) map.append(svg('path', { d: pathD(l.path), class: 'rm-bg' }));
     for (const s of Object.values(SITES)) { const c = svg('circle', { cx: wrapLon(s.lon), cy: y(s.lat), r: 1.1, class: 'rm-site' }); map.append(c); }
-    const tone = transit === 'degraded' ? 'degraded' : 'ok';
+    // One state per segment from the engine world path; the map stroke and the list row use the same value.
+    const stateOf = s => s.id === 'backbone' ? (seg?.backbone ?? 'ok') : (s.kind === 'sea' || s.id === 'access') ? transit : 'ok';
     route.segments.forEach((s, i) => {
       const d = pathD(s.points);
-      map.append(svg('path', { d, class: `rm-route rm-${s.kind}`, stroke: TONE[s.id === 'backbone' ? 'ok' : tone] }));
+      map.append(svg('path', { d, class: `rm-route rm-${s.kind}`, stroke: TONE[stateOf(s)] ?? TONE.ok }));
       if (live) map.append(svg('path', { d, class: 'rm-flow', style: `animation-delay:${(i * .35).toFixed(2)}s` }));
     });
     const dot = (lonLat, cls, label, dy = -3) => { const [lon, lat] = lonLat, x = wrapLon(lon);
@@ -68,9 +69,9 @@ export function createRouteModal({ el, button }) {
     const side = el('div', 'rm-side');
     side.append(el('strong', '', live ? '경로 구간 · 엔진 상태' : '경로 구간 (기록 보기 · 지금은 점등하지 않음)'));
     const ol = el('ol', 'rm-segs');
-    const stateOf = s => s.id === 'backbone' ? (seg?.backbone ?? 'ok') : (s.kind === 'sea' || s.id === 'access') ? transit : 'ok';
-    for (const s of route.segments) { const li = el('li', `rm-seg rm-seg-${live ? stateOf(s) : 'idle'}`); li.dataset.segment = s.id; li.append(el('b', '', s.name), el('small', '', live ? (stateOf(s) === 'ok' ? '정상' : '이상 증상') : '—')); ol.append(li); }
-    if (route.landing) { const li = el('li', `rm-seg rm-seg-${live ? (seg?.landing ?? 'ok') : 'idle'}`); li.dataset.segment = 'landing'; li.append(el('b', '', route.landing.name), el('small', '', live ? '정상' : '—')); ol.insertBefore(li, ol.children[route.segments.length - 1]); }
+    const word = v => (v === 'ok' ? '정상' : '이상 증상');
+    for (const s of route.segments) { const li = el('li', `rm-seg rm-seg-${live ? stateOf(s) : 'idle'}`); li.dataset.segment = s.id; li.append(el('b', '', s.name), el('small', '', live ? word(stateOf(s)) : '—')); ol.append(li); }
+    if (route.landing) { const li = el('li', `rm-seg rm-seg-${live ? (seg?.landing ?? 'ok') : 'idle'}`); li.dataset.segment = 'landing'; li.append(el('b', '', route.landing.name), el('small', '', live ? word(seg?.landing ?? 'ok') : '—')); ol.insertBefore(li, ol.children[route.segments.length - 1]); }
     const last = el('li', `rm-seg rm-seg-${live ? aidc : 'idle'}`); last.dataset.segment = 'aidc'; last.append(el('b', '', '울산 AIDC · 서버동'), el('small', '', live ? ({ ok: '정상', fault: '서버 장애', repairing: '복구·이전 준비' })[aidc] ?? aidc : '—')); ol.append(last);
     side.append(ol);
     if (st?.message) side.append(el('p', 'rm-msg', st.message));

@@ -38,7 +38,8 @@ export function requestRecovery(g, r, diag = null) {
   if (r.stage === 'net_fault') {
     const kind = diag?.networkDiagnosis?.kind;
     const family = kind === 'path_down' ? 'path' : kind === 'bandwidth' ? 'bandwidth' : 'network';
-    return { family, phase: 'fault', progress: null, ...nums, rerouted: !!net.rerouted, diagnosed: !!kind,
+    // Bandwidth numbers only after the player opened a diagnosis: needed vs available would tell the cause apart.
+    return { family, phase: 'fault', progress: null, ...(kind ? nums : {}), rerouted: !!net.rerouted, diagnosed: !!kind,
       detail: kind ? diag.networkDiagnosis.summary : `증상: 작업 데이터 전송 중단 · 원인은 [장비 진단]으로 확인합니다` };
   }
   if (r.stage === 'recovering') {

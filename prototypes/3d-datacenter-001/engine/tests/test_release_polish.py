@@ -97,6 +97,25 @@ class FailureReviewTests(unittest.TestCase):
         b = {k: v for k, v in g.snapshot().items() if k != 'journey'}
         self.assertEqual(a, b)
 
+    def test_idle_expiry_says_servers_were_free_and_names_only_the_fastest_mode(self):
+        """Review finding: nothing blocked the request, so no job is blamed; the senior names one (the fastest) mode."""
+        g = self.host.new_game('practice', chapter='2')
+        g.act({'type': 'confirm_briefing'})
+        jp = next(r['id'] for r in g.snapshot()['requests'] if r['company'] == 'Sakura Robotics')
+        g.act({'type': 'read_request', 'rid': jp})
+        for _ in range(40):
+            jr = next(r for r in g.snapshot()['requests'] if r['id'] == jp)
+            if jr['stage'] == 'rejected':
+                break
+            g.act({'type': 'advance_time', 'minutes': 10})
+        rv = jr['review']
+        self.assertEqual(rv['kind'], 'expired')
+        self.assertTrue(any('서버 여유가 있었지만' in i for i in rv['influences']), rv['influences'])
+        self.assertFalse(any('자원을 차지한 작업' in i for i in rv['influences']), rv['influences'])
+        self.assertFalse(any('열람한 기록이 없습니다' in i for i in rv['influences']), 'the request was read')
+        last = next(t for t in rv['next'] if '늦어도' in t)
+        self.assertNotIn('·', last.split('기준')[0], last)
+
     def test_levels_follow_the_coaching_ladder(self):
         from engine import review
         g = self.host.new_game('tutorial')

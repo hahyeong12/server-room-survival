@@ -35,11 +35,14 @@ export function createAutoTime({ game, send, blocked, onChange, toast }) {
   }
   return {
     view, start, stop,
-    toggle() { if (st.on) stop('일시정지'); else { try { localStorage.removeItem(AUTO_KEY); } catch { /* private mode */ } start('재개'); } },
+    // A pause by the player sticks (no automatic restart on the next job start) until the player presses ▶ again.
+    toggle() { if (st.on) { try { localStorage.setItem(AUTO_KEY, 'off'); } catch { /* private mode */ } stop('일시정지'); } else { try { localStorage.removeItem(AUTO_KEY); } catch { /* private mode */ } start('재개'); } },
     speed() { st.speed = st.speed === 1 ? 2 : 1; changed(); if (st.on) schedule(STEP_MS[st.speed]); },
     // After a player action: a job that just became runnable starts automatic play in the beginner-facing modes.
     afterAction(prev, next, action, res) {
       if (action?.via === 'auto') return;
+      // A manual time step while automatic play runs: whatever it brought (new request, fault, incident) stops the loop too.
+      if (st.on && action?.type === 'advance_time' && res?.ok) { const why = autoPauseReason(prev, next); if (why) { stop(why, true); return; } }
       if (st.on && !next?.canAdvance) { stop('진행 중인 작업이 없습니다'); return; }
       const running = (next?.requests || []).some(r => ['running', 'recovering', 'hw_repair', 'migration'].includes(r.stage));
       if (!st.on && res?.ok && STARTERS.has(action?.type) && pref() && autoStartsIn(next) && next?.canAdvance && running) start('작업 시작');

@@ -85,8 +85,9 @@ def _others_holding(session, run, minute):
     return out
 
 
-def _blockers(session, run, minute, keys):
-    """Jobs whose real server positions at `minute` left no combination for any of `keys` (engine ServerPool)."""
+def _blockers(session, run, minute, keys, strict=False):
+    """Jobs whose real server positions at `minute` left no combination for any of `keys` (engine ServerPool).
+    strict=True returns None instead of [] when the positions could not be replayed (unknown, not "free")."""
     holding = _others_holding(session, run, minute)
     if not holding or not keys:
         return [], holding
@@ -95,10 +96,20 @@ def _blockers(session, run, minute, keys):
         try:
             pool.reserve(Allocation(other.server_allocations[0].playthrough_id, other.server_allocations[0].slices))
         except ValueError:
-            return [], holding
+            return (None if strict else []), holding
     if any(pool.plan(p['gpu'], p['power']) is not None for p in _plans(run, keys)):
         return [], holding
     return holding, holding
+
+
+def _first_fit(session, run, start, end, keys):
+    """First 10-minute point in [start, end] at which the engine's server search could place an agreed mode."""
+    if start is None or end is None or end < start:
+        return None
+    for minute in range(start, end + 1, 10):
+        if _blockers(session, run, minute, keys, strict=True)[0] == []:
+            return minute
+    return None
 
 
 def _job_line(other, end):
@@ -122,8 +133,12 @@ def review(session, run, level=None):
     started, completed = t.get('started'), t.get('completed')
     keys = _agreed_keys(session, run) or list((run.conditions or {}).get('allowed_modes') or run.state.plans)
     fresh = GameState(center=DataCenter(), country=run.mission['country'], scenario=s.scenario)
-    fastest = min((fresh.estimate_minutes(k) for k in keys), default=None)
+    fastest_key = min(keys, key=fresh.estimate_minutes, default=None)
+    fastest = fresh.estimate_minutes(fastest_key) if fastest_key else None
     latest = (due - fastest) if due is not None and fastest is not None else None
+    # The deadline could not be met even by starting the moment the request arrived.
+    unreachable = latest is not None and received is not None and latest < received
+    fastest_label = run.state.plans[fastest_key]['label'] if fastest_key else ''
 
     timeline, passed, influences, checks = [], [], [], []
     if received is not None:
@@ -158,22 +173,37 @@ def review(session, run, level=None):
     if kind == 'expired':
         why += f'. {game_time(expires)}까지 작업을 시작하지 않았습니다.'
         passed.append(f'최종 접수 기한 {game_time(expires)} — 지났으므로 이 요청은 더 이상 배정할 수 없습니다.')
-        if latest is not None:
-            passed.append(f'기한 안에 끝낼 수 있던 마지막 시작 시각 {game_time(max(received or 0, latest))} '
-                          f'(가장 빠른 허용 모드 {fastest}분 기준)')
-        probe = min(expires, latest) if latest is not None else expires
-        blockers, holding = _blockers(session, run, max(received or 0, probe), keys)
+        if unreachable:
+            passed.append(f'완료 기한 {game_time(due)} — 가장 빠른 허용 모드({fastest_label}, {fastest}분)로 접수 즉시 시작해도 '
+                          '기한을 넘기는 요청이었습니다.')
+        elif latest is not None:
+            passed.append(f'기한 안에 끝낼 수 있던 마지막 시작 시각 {game_time(latest)} ({fastest_label} {fastest}분 기준)')
+        # Look over the whole useful window, not one instant: was there a moment the servers could take it?
+        end = expires if latest is None or unreachable else min(expires, latest)
+        free_at = _first_fit(session, run, received, end, keys)
+        if free_at is not None:
+            influences.append(f'{game_time(free_at)}에는 고객이 허용한 모드를 배정할 서버 여유가 있었지만 작업을 시작하지 않았습니다 '
+                              '(엔진 배정 탐색 기준).')
+        else:
+            blockers, holding = _blockers(session, run, max(received or 0, end), keys)
         if waits:
             influences.append(f'요청 대기를 {waits}번 선택했습니다 (자원은 점유하지 않았지만 시간은 흘렀습니다).')
-        if not getattr(run, 'message_read_id', 0):   # set only by reading the request conversation
-            influences.append('요청서를 한 번도 열지 않았습니다.')
+        # Claimed only when both the read flag and the conversation marker say so (older saves may lack one of them).
+        if not getattr(run, 'message_read_id', 0) and not run.request.get('is_read'):
+            influences.append('요청서를 열람한 기록이 없습니다.')
     elif kind == 'late':
         late = t.get('late_minutes') or (completed - due)
         why += f' ({late}분 초과).'
         passed.append(f'완료 기한 {game_time(due)} — {game_time(completed)}에 끝나 {late}분 늦었습니다.')
-        if latest is not None and started is not None and started > latest:
+        if unreachable:
+            passed.append(f'가장 빠른 허용 모드({fastest_label}, {fastest}분)로 접수 즉시 시작해도 기한을 넘기는 요청이었습니다.')
+        elif latest is not None and started is not None and started > latest:
             passed.append(f'정상 속도 기준 마지막 시작 시각 {game_time(latest)}보다 {started - latest}분 늦게 시작했습니다.')
-            blockers, holding = _blockers(session, run, max(received or 0, latest), keys)
+            free_at = _first_fit(session, run, received, latest, keys)
+            if free_at is not None:
+                influences.append(f'{game_time(free_at)}에는 서버 여유가 있었지만 {game_time(started)}에 시작했습니다.')
+            else:
+                blockers, holding = _blockers(session, run, max(received or 0, latest), keys)
         if stops:
             influences.append('작업이 멈춘 시간: ' + ' · '.join(stops))
         if s.plan == 'economy':
@@ -197,11 +227,14 @@ def review(session, run, level=None):
         influences.append('이 시각에는 남은 서버 조합으로 고객이 허용한 어떤 모드도 배정할 수 없었습니다 (엔진 배정 탐색 기준).')
     for p in run.proposals:
         if p['status'] == 'rejected':
-            influences.append(f'대안 협의 거절: 제안 시점 예상 완료 {game_time(p.get("decision_finish", p["estimated_finish"]))} '
-                              f'> 완료 기한 {game_time(due) if due is not None else "—"}')
+            if due is None:
+                influences.append(f'대안 협의 거절: {p.get("reason") or "기한 정보 없음"}')
+            else:
+                influences.append(f'대안 협의 거절: 고객 답변 시점 예상 완료 {game_time(p.get("decision_finish", p["estimated_finish"]))} '
+                                  f'> 완료 기한 {game_time(due)}')
 
     if level == 'full':
-        checks += _senior_full(kind, run, blockers, latest, expires, fastest, keys)
+        checks += _senior_full(kind, run, blockers, latest, expires, fastest, fastest_label, unreachable)
     elif level == 'short':
         checks += _senior_short(kind, blockers)
     else:
@@ -210,11 +243,7 @@ def review(session, run, level=None):
             'why': why, 'timeline': timeline, 'passed': passed, 'influences': influences, 'next': checks}
 
 
-def _mode_names(run, keys):
-    return '·'.join(run.state.plans[k]['label'] for k in keys)
-
-
-def _senior_full(kind, run, blockers, latest, expires, fastest, keys):
+def _senior_full(kind, run, blockers, latest, expires, fastest, fastest_label, unreachable):
     out = []
     if kind == 'expired':
         out.append(f'요청함의 "최종 접수 종료" 시각({game_time(expires)})이 지나면 고객이 요청을 거둬 갑니다. '
@@ -225,8 +254,11 @@ def _senior_full(kind, run, blockers, latest, expires, fastest, keys):
         if run.conditions and run.conditions.get('type') == 'fixed' and not run.proposals:
             out.append('고성능만 허용하는 고객이라도 절약형 대안을 일찍 제안하면 동의를 받을 수 있습니다. 고객은 예상 완료가 '
                        '기한 안일 때만 동의하므로, 늦게 제안할수록 거절될 가능성이 커집니다.')
-        if latest is not None:
-            out.append(f'이번 요청은 {_mode_names(run, keys)} 기준 {fastest}분이 걸리므로 늦어도 {game_time(latest)}에는 시작해야 했습니다.')
+        if unreachable:
+            out.append(f'이번 요청은 가장 빠른 {fastest_label}로도 {fastest}분이 걸려 접수 즉시 시작해도 기한을 넘깁니다. '
+                       '이런 요청은 먼저 고객과 기한·조건을 협의하거나, 사유를 남기고 거절하는 판단도 필요합니다.')
+        elif latest is not None:
+            out.append(f'이번 요청은 {fastest_label} 기준 {fastest}분이 걸리므로 늦어도 {game_time(latest)}에는 시작해야 했습니다.')
     elif kind == 'late':
         out.append('작업 시작 전에 [배정 계획]의 "지금 시작하면 … 완료 (기한 준수/초과)"를 꼭 보세요. 이 값은 엔진의 실제 계산입니다.')
         if blockers:

@@ -167,15 +167,23 @@ class Children:
             return None
 
     def start(self, name, args, **kw):
+        if not self.job:
+            p = subprocess.Popen(args, **kw)
+            self.procs.append((name, p))
+            return p
+        # Start suspended, join the job, then resume: anything the child starts later (e.g. Vite's esbuild) is born
+        # inside the job too. Only these children join it — never the launcher itself, so a browser it opens stays free.
+        import ctypes
+        from ctypes import wintypes
+        k32, job = self.job
+        kw['creationflags'] = kw.get('creationflags', 0) | 0x00000004   # CREATE_SUSPENDED
         p = subprocess.Popen(args, **kw)
-        if self.job:
-            k32, job = self.job
-            import ctypes
-            from ctypes import wintypes
-            handle = k32.OpenProcess(0x0001 | 0x0100, False, p.pid)   # PROCESS_TERMINATE | PROCESS_SET_QUOTA
-            if handle:
-                k32.AssignProcessToJobObject(wintypes.HANDLE(job), wintypes.HANDLE(handle))
-                k32.CloseHandle(wintypes.HANDLE(handle))
+        handle = wintypes.HANDLE(int(p._handle))
+        joined = bool(k32.AssignProcessToJobObject(wintypes.HANDLE(job), handle))
+        ctypes.WinDLL('ntdll').NtResumeProcess(handle)
+        if not joined:
+            say(f'경고: {name} 프로세스를 정리 그룹(Job Object)에 넣지 못했습니다. 실행기를 강제로 닫으면 '
+                f'이 프로세스가 남을 수 있습니다 (PID {p.pid}). 평소처럼 Ctrl+C로 끝내면 정리됩니다.')
         self.procs.append((name, p))
         return p
 
@@ -194,6 +202,9 @@ class Children:
                 p.kill()
 
 
+NO_PROXY = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+
 def wait_http(url, children, timeout=90):
     end = time.time() + timeout
     while time.time() < end:
@@ -201,7 +212,8 @@ def wait_http(url, children, timeout=90):
         if gone:
             fail(f'{gone[0]} 프로세스가 시작 중에 종료되었습니다 (코드 {gone[1]}).', '위쪽 터미널의 오류 메시지를 확인하세요.')
         try:
-            with urllib.request.urlopen(url, timeout=2) as r:
+            # Loopback only: never through a system/corporate proxy (127.0.0.1 is not always in the bypass list).
+            with NO_PROXY.open(url, timeout=2) as r:
                 if r.status == 200:
                     return True
         except Exception:
@@ -237,6 +249,9 @@ def main(argv=None):
     if (engine_port, vite_port) != (8765, 5173):
         say(f'기본 포트를 다른 프로그램이 사용 중이라 엔진 {engine_port} · 화면 {vite_port} 포트를 씁니다 (다른 프로그램은 그대로 둡니다).')
     env = dict(os.environ, SRS3D_ENGINE_PORT=str(engine_port), PYTHONIOENCODING='utf-8', PYTHONUTF8='1')
+    if vite_port != 5173 and 'SRS3D_VITE_CACHE' not in os.environ:
+        # Another dev server (e.g. the player's own `npm run play`) may own the default dependency cache.
+        env['SRS3D_VITE_CACHE'] = f'node_modules/.vite-{vite_port}'
     children = Children()
     atexit.register(children.stop)
     if not WINDOWS:

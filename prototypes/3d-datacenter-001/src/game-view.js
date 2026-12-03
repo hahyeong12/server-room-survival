@@ -132,7 +132,8 @@ export function planKey(game, r) {
   const d = game.datacenter || {};
   return JSON.stringify([game.clock?.label ?? null, r.id, r.stage, r.proposal?.status ?? null, r.proposal?.mode ?? null,
     (r.modes || []).map(m => [m.key, !!m.agreed]), d.gpuUsed ?? null, d.powerUsed ?? null,
-    (game.servers || []).map(s => [s.key, s.state])]);
+    // Slot owners too: a migration moves positions without changing totals, clock or server states (review finding).
+    (game.servers || []).map(s => [s.key, s.state, s.slots ?? null])]);
 }
 export function plansFresh(cache, game, r) { return !!cache && cache.key === planKey(game, r); }
 

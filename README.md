@@ -1,10 +1,12 @@
 # 서버실 생존기 (Server Room Survival)
 
+> 정식 공개판 · 3D(Python 엔진 + Three.js) 기본 실행 · 같은 엔진의 2D Tkinter 관제실 v0.9-4b 포함
+
 **가상의 울산 AI 데이터센터에 입사한 신입 엔지니어가 되어, 고객의 AI 작업을 받아 GPU와 전력을 배정하고, 장애가 나면 증거를 모아 원인을 판단하고 복구하는 3D 교육 시뮬레이션입니다.**
 
 ![관제동 내 모니터: 요청함과 접수·기한 타임라인](docs/images/readme/02-monitor.jpg)
 
-> Python 엔진 + Three.js 3D 화면 · Windows 11에서 개발·검증 · MIT License
+> Windows 11에서 개발·검증 · MIT License
 > 고객사·장비·회선·수치는 모두 **교육용 가상 설정**입니다. 실제 기업의 내부 시스템이나 실제 해저 케이블·통신사 경로를 재현하지 않습니다.
 
 ---
