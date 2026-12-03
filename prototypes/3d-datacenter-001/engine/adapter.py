@@ -44,6 +44,7 @@ from .journey import Journey, ROUTES, BUILDINGS  # noqa: E402
 from . import campaign  # noqa: E402
 from . import global_view  # noqa: E402
 from . import incident_view  # noqa: E402
+from . import review  # noqa: E402
 
 # v2 (Phase 5): story.* covers chapters 1-5 (chapterKey, dialogue, campaign, next, retry, chapter2/3/3b/training,
 # graduation) and world paths carry an evidence-based `link`. Every v1 field is kept with the same meaning.
@@ -237,6 +238,8 @@ class Game:
             'selection': self.journey.selection(rid),
             'reported': rid in self.journey.data['reported'],
             'summary': job_summary(run) if st.phase == 'finished' or run.request['status'] == 'rejected' else None,
+            # Issue #11: why a request failed, from the engine's own records (read-only; level follows the coaching).
+            'review': review.request_review(s, run) if st.phase == 'finished' or run.request['status'] == 'rejected' else None,
             **global_view.request_extra(s, run),
             **incident_view.request_incidents(s, rid),
         }

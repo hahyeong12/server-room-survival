@@ -53,3 +53,18 @@ test('a network incident never tints the server building as a hardware fault (re
   assert.equal(sceneRequest(g('net_fault')).phase,'degraded');assert.equal(sceneRequest(g('recovering')).phase,'recovering');
   assert.equal(sceneRequest(g('hw_fault')).phase,'fault');assert.equal(sceneRequest(g('hw_repair')).phase,'repairing');assert.equal(sceneRequest(g('migration')).phase,'repairing');
 });
+
+// Issue #11 P0: after a customer answers a proposal the cached plan options (read while the proposal was pending)
+// must not be reused; the key changes with the consent state, the clock and the occupancy.
+import {planKey,plansFresh} from '../src/game-view.js';
+test('plan options read during a pending proposal are stale once the customer answers',()=>{
+  const g=structuredClone(S.tutorial_new),r=focusRequest(g);
+  r.proposal={status:'pending',mode:'economy'};r.modes=[{key:'performance',agreed:false},{key:'economy',agreed:false}];
+  const cache={key:planKey(g,r),performance:{allowed:false,reason:'고객 동의 확인 필요',options:[]}};
+  assert.ok(plansFresh(cache,g,r));
+  const after=structuredClone(g),ra=focusRequest(after);ra.proposal={status:'rejected',mode:'economy'};ra.modes=[{key:'performance',agreed:true},{key:'economy',agreed:false}];
+  assert.ok(!plansFresh(cache,after,ra),'a rejected proposal re-reads the engine options');
+  const later=structuredClone(g);later.clock.label='D1 23:59';assert.ok(!plansFresh(cache,later,focusRequest(later)),'a new clock re-reads');
+  const busy=structuredClone(g);busy.datacenter.gpuUsed+=1;assert.ok(!plansFresh(cache,busy,focusRequest(busy)),'other jobs re-read');
+  assert.ok(!plansFresh(null,g,r));assert.equal(planKey(null,r),'');
+});

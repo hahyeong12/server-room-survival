@@ -6,7 +6,7 @@ import {readings,STATES} from './model.js';
 import {COOLING,coolingView,powerView,upsView,networkView,hallView} from './facility-ops.js';
 import {OPENING,OPENING_SECONDS,OPENING_STORAGE_KEY} from './opening.js';
 import {createEngineClient} from './api.js';
-import {focusRequest,requestById,isOpen,STAGE_LABEL,MODE_NAMES,COUNTRY_NAMES,serverOfRack,termsLine,allowedLine,engineTotals,storyGoal,freeGoal,planRacks,placeName,isGlobal,globalGoal,inboxRows,inboxCounts,INBOX_FILTERS,INBOX_SORTS} from './game-view.js';
+import {focusRequest,requestById,isOpen,STAGE_LABEL,MODE_NAMES,COUNTRY_NAMES,serverOfRack,termsLine,allowedLine,engineTotals,storyGoal,freeGoal,planRacks,placeName,isGlobal,globalGoal,inboxRows,inboxCounts,INBOX_FILTERS,INBOX_SORTS,planKey,plansFresh} from './game-view.js';
 import {focusPath,activePaths,litSites,pathName,SITE_PATHS} from './network-data.js';
 import {clusters as siteClusters,LEGACY,CATALOG} from './catalog.js';
 import {createCoach} from './coach.js';
@@ -16,6 +16,7 @@ import {createChapterPanes} from './chapter-panes.js';
 import {createIncidentPane,isIncident,incidentGoal,facilityRows,focusIncident} from './incident-pane.js';
 import {createLinuxPane} from './linux-pane.js';
 import {assessmentCard} from './career-view.js';
+import {reviewCard} from './review-card.js';
 
 document.querySelector('#app').innerHTML=`
 <header class="topbar"><a class="brand" href="#noc"><span class="brand-icon">▤</span><span>SERVER ROOM<span class="brand-sub">SURVIVAL / ULSAN AIDC</span></span></a>
@@ -59,7 +60,7 @@ const GAME_KEY='srs3d.game.v1';
 let scene,lastViewKey=null,frame=0,lastTime=performance.now(),lastPerf=0,perfOpen=false,reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let openingActive=false,openingStart=0,openingResult=null,openingLocation=null,transitTimer=0,toastTimer=0;
 let gameId=null,engine={online:null,message:''},pending=0;
-const ui={tab:'inbox',plans:{},diagnosis:{},conversation:{},talkPage:0,talkKey:'',talkClosed:'',filter:'open',sort:'arrival'};
+const ui={tab:'inbox',plans:{},planLoading:{},diagnosis:{},conversation:{},talkPage:0,talkKey:'',talkClosed:'',filter:'open',sort:'arrival'};
 const actionLog=[];
 const frameTimes=[],gpuTimes=[];let stats={fps:0,p95FrameMs:0,gpuMs:null};
 const descriptions={world:'한국을 중심으로 본 가상 국제망. 실제로 도착한 요청의 경로만 빛납니다.',campus:'건물을 한 번 누르면 정보, 두 번 누르면 내부로 들어갑니다.',noc:'요청을 받고, 배정을 계획하고, 장애를 진단하고, 결과를 확인하는 내 자리.',hall:'배정한 엔진 서버(1번 열 A-01~D-01)를 직접 찾아 작업을 시작하는 현장.',room:'시설의 기능을 보는 작은 작업 공간 (교육용 모식).'};
@@ -93,7 +94,7 @@ async function openGame(snapshotOrId){
   // Switching modes saves and releases the previous engine file (it stays on disk for 이어하기).
   if(gameId&&gameId!==res.game.id)api.close(gameId);
   gameId=res.game.id;try{sessionStorage.setItem(GAME_KEY,gameId);}catch{/* reload resume is a convenience only */}
-  ui.plans={};ui.diagnosis={};ui.conversation={};ui.tab='inbox';ui.talkPage=0;ui.talkClosed='';ui.forecast={};ui.handoffOpen=false;
+  ui.plans={};ui.planLoading={};ui.diagnosis={};ui.conversation={};ui.tab='inbox';ui.talkPage=0;ui.talkClosed='';ui.forecast={};ui.handoffOpen=false;
   screens.reset(res.game);store.setGame(res.game);
   // Restore the place the engine journey last recorded; restoring is not a new navigation.
   const route=res.game.journey?.route||'noc';store.state.navigation.nocView='desk';store.navigate(route);history.replaceState(null,'',`#${route}`);
@@ -334,9 +335,16 @@ const tabsFor=g=>{if(g?.linux)return [['inbox','요청함'],['incident','사건'
   const base=[['inbox','요청함'],['plan','배정 계획'],['diagnosis',diagLabel(g)]];return g?.story?.training?[...base,['lab','연수 · Lab'],['result','결과']]:[...base,['result','결과']];};
 function openTab(tab){
   ui.tab=tab;const r=focusRequest(game());
-  if(tab==='plan'&&r&&r.stage==='incoming')send({type:'view_plans',rid:r.id},{quiet:true}).then(res=>{if(res?.ok){ui.plans[r.id]={...res.result.plans,briefing:res.result.briefing,clock:res.game.clock.label};render();}});
+  if(tab==='plan'&&r&&r.stage==='incoming')refreshPlans(r.id);
   else if(tab==='diagnosis'&&r&&r.allocation.length)send({type:'diagnose',rid:r.id},{quiet:true}).then(res=>{if(res?.ok){ui.diagnosis[r.id]={...res.result.diagnosis,clock:res.game.clock.label,stage:requestById(res.game,r.id)?.stage};render();}});
   render();
+}
+// Read the engine's allocation options for one request. The cache remembers the engine state it was read in
+// (planKey) so a consent answer, a clock step or another job never leaves stale options on screen (Issue #11 P0).
+function refreshPlans(rid){
+  const want=planKey(game(),requestById(game(),rid));if(ui.planLoading[rid]===want)return;ui.planLoading[rid]=want;
+  send({type:'view_plans',rid},{quiet:true}).then(res=>{if(ui.planLoading[rid]===want)delete ui.planLoading[rid];
+    if(res?.ok&&!res.stale){ui.plans[rid]={...res.result.plans,briefing:res.result.briefing,clock:res.game.clock.label,key:planKey(res.game,requestById(res.game,rid))};render();}});
 }
 function renderWorkstation(){
   const state=store.state,ws=$('workstation'),g=game();
@@ -416,9 +424,10 @@ function modeRow(r,row,res){
 function panePlan(body,g,r){
   if(!r){body.append(el('p','ws-note','요청이 없습니다.'));return;}
   if(r.stage!=='incoming'){body.append(el('p','ws-note',r.allocation.length?`요청 #${r.id}은 이미 배정되었습니다: ${r.planLabel} · ${r.allocation.map(p=>`${p.server}(${p.rack})`).join(' · ')}`:`요청 #${r.id}: ${STAGE_LABEL[r.stage]}`));return;}
-  const res=ui.plans[r.id];
+  let res=ui.plans[r.id];
+  if(!plansFresh(res,g,r)){refreshPlans(r.id);res=null;}
   const head=el('div','ws-label',`요청 #${r.id} 배정 계획 · ${allowedLine(r)}${res?` · 조회 ${res.clock}`:''}`);body.append(head);
-  if(!res){body.append(el('p','ws-note','엔진에 배정안을 조회하는 중…'));return;}
+  if(!res){body.append(el('p','ws-note',ui.plans[r.id]?'고객 답변·시간·자원 상태가 바뀌어 엔진에 배정안을 다시 조회하는 중…':'엔진에 배정안을 조회하는 중…'));return;}
   const brief=panes.planBriefing(res);if(brief)body.append(brief);
   const list=el('div','mode-list');list.dataset.planList='';
   for(const row of r.modes)list.append(modeRow(r,row,res[row.key]));
@@ -477,6 +486,7 @@ function paneResult(body,g,r){
     ['기한',s.due?`완료 ${s.completed} / 기한 ${s.due} · ${s.deadline}`:'—'],['자원',target.stage==='done'?`GPU ${target.gpu} · 전력 ${target.power} 반환됨`:'—'],['운영 점수',target.score!=null?`${target.score}점`:'—']]));
   const conv=ui.conversation[target.id];
   if(conv){const box=el('div','ws-message');for(const [who,text]of conv)box.append(el('strong','',who),el('p','',text.replace(/^\[[^\]]+\]\s*/,'')));card.append(box);}
+  if(target.review)card.append(reviewCard(target.review,el,{open:false}));
   card.append(button(target.reported?'고객 회신 다시 읽기':'결과 확인 · 고객 회신 읽기',async()=>{const res=await send({type:'report',rid:target.id},{quiet:true});if(res?.ok){ui.conversation[target.id]=res.result.conversation;render();}},'primary',{'data-report':String(target.id)}));
   body.append(card);
 }

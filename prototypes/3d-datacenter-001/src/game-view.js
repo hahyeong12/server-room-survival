@@ -120,3 +120,18 @@ export function globalGoal(game) {
   return { label: `교대 ${g.shift}/${g.shiftCount} · ${g.title} · ${g.coachingLabel}`, title: `도착 ${g.arrived}/${g.total} · 종료 ${g.closed} · 정상 완료 ${g.success}`,
     what: '요청함에서 도시·업무·원래 조건을 비교하고, 배정 계획 → 서버동 시작 → 시간 진행으로 처리하세요.', goal };
 }
+
+// ---------- Release polish (Issue #11) ----------
+// The allocation options the monitor shows were read from the engine at one moment. They stay valid only while
+// nothing that the engine's option search depends on has changed: the virtual clock, the customer's consent state
+// (a proposal sent / answered), the request's own mode rows, the server health and the datacenter's occupancy.
+// A rejected proposal used to keep the "consultation in progress" options (none) on screen, so the original,
+// still-allowed mode looked selectable but had no plan. The key makes the monitor read the engine again instead.
+export function planKey(game, r) {
+  if (!game || !r) return '';
+  const d = game.datacenter || {};
+  return JSON.stringify([game.clock?.label ?? null, r.id, r.stage, r.proposal?.status ?? null, r.proposal?.mode ?? null,
+    (r.modes || []).map(m => [m.key, !!m.agreed]), d.gpuUsed ?? null, d.powerUsed ?? null,
+    (game.servers || []).map(s => [s.key, s.state])]);
+}
+export function plansFresh(cache, game, r) { return !!cache && cache.key === planKey(game, r); }

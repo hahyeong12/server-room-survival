@@ -3,6 +3,7 @@
 import {isOpen,STAGE_LABEL,COUNTRY_NAMES,placeName,isGlobal} from './game-view.js';
 import {resultRows,resultNotes,missionOf,cardRows} from './campaign-view.js';
 import {assessmentCard} from './career-view.js';
+import {reviewCard} from './review-card.js';
 
 export function createScreens({ $, el, button, store, game, send, newGame, openGame, retryChapter, showMenu, toast, ui, render }) {
   const dlg = $('screen-dialog'), slot = $('screen-slot');
@@ -91,6 +92,7 @@ export function createScreens({ $, el, button, store, game, send, newGame, openG
     box.append(el('span', 'eyebrow', `STORY · ${st.chapter.heading}`), el('h2', '', st.chapterKey === 1 ? '요청이 정상 완료되지 않았습니다' : `${st.chapter.label} 미션 실패`),
       el('p', 'screen-sub', st.chapter.text || '엔진이 이 장의 실패를 확정했습니다.'));
     resultBlock(box, st);
+    for (const r of g.requests.filter(x => x.review).slice(-2)) box.append(reviewCard(r.review, el, { open: false }));
     box.append(el('p', 'screen-sub', '재도전은 이 장의 시작 지점을 새 슬롯으로 복사해 시작합니다. 지금 저장과 이전 장 기록은 그대로 남습니다.'),
       chapterActions(st, false));
     show('chapter-failed', [box]);
@@ -143,6 +145,7 @@ export function createScreens({ $, el, button, store, game, send, newGame, openG
     box.append(el('span', 'eyebrow', `${g.modeLabel}${g.story ? ` · ${g.story.chapter.label} 업무 ${g.story.jobsDone}/${g.story.jobsTotal}` : ''}`),
       el('h2', '', `요청 #${r.id} ${r.company} · ${s.label || STAGE_LABEL[r.stage]}`),
       rows([['실행', s.mode ? `${s.mode} · GPU ${s.gpu} / 전력 ${s.power}` : '—'], ['완료 / 기한', s.due ? `${s.completed} / ${s.due} · ${s.deadline}` : '—'], ['운영 점수', r.score != null ? `${r.score}점` : '—'], ['자원', r.stage === 'done' ? 'GPU·전력 반환됨' : '—']]));
+    if (r.review) { box.classList.add('with-review'); box.append(reviewCard(r.review, el)); }
     if (next) box.append(el('p', 'screen-sub', `다음 업무: ${placeName(next)} · ${next.company} (요청 #${next.id}). 내 모니터 요청함에서 확인하세요.`));
     box.append(nextButtons(['result', 'stay']));
     show('job-done', [box]);
@@ -168,6 +171,7 @@ export function createScreens({ $, el, button, store, game, send, newGame, openG
     const ul = el('ul', 'screen-notes'); for (const t of res.feedback) ul.append(el('li', '', t));
     box.append(el('strong', '', gl.coaching === 'none' ? '스스로 돌아보기' : '선배의 짧은 피드백'), ul);
     if(res.linux){const l=res.linux;box.append(el('p','linux-promotion',`교육용 승급: ${l.rank} · 명령 ${l.commands}종 / 관측 ${l.observations}회 · 올바른 해석 ${l.interpreted}회 / 추측 수정 ${l.misinterpretations}회 · 요청한 도움 ${l.help}회${l.practice?' · 진급 기록 없음':''}`));}
+    reviewList(box, g, null);
     const pm = el('ul', 'screen-notes postmortem'); for (const r of res.incidents) pm.append(el('li', '', `${r.id} · ${r.postmortem.field}`));
     box.append(el('strong', '', '실제 현장이라면 누구에게 알리고 무엇을 더 확인했을까?'), pm);
     if (final) { const hist = el('ul', 'screen-notes'); for (const h of [...gl.history, res]) hist.append(el('li', '', `${h.title}: 사건 해결 ${h.resolved}/${h.incidents.length} · 정상 완료 ${h.success}/${h.total}`));
@@ -202,6 +206,7 @@ export function createScreens({ $, el, button, store, game, send, newGame, openG
     table.append(tb); box.append(table);
     const ul = el('ul', 'screen-notes'); for (const t of res.feedback) ul.append(el('li', '', t));
     box.append(el('strong', '', gl.coaching === 'none' ? '스스로 돌아보기' : '선배의 짧은 피드백'), ul);
+    reviewList(box, g, res.rows.map(x => x.rid));
     if (final) { const hist = el('ul', 'screen-notes'); for (const h of [...gl.history, res]) hist.append(el('li', '', `교대 ${h.shift} ${h.title}: 정상 완료 ${h.success}/${h.total} · 평균 ${h.average}점`));
       box.append(el('strong', '', '글로벌 근무 기록 (교육용 가상 기록 · 실제 자격 아님)'), hist); }
     const kinds = [];
@@ -213,6 +218,13 @@ export function createScreens({ $, el, button, store, game, send, newGame, openG
     box.append(nextButtons(kinds));
     show(final ? 'global-complete' : res.cleared ? 'shift-clear' : 'shift-failed', [box],
       gl.seen.includes(key) ? null : () => send({ type: 'mark_shift_seen', key }, { quiet: true }));
+  }
+  // Failed requests of a finished shift, one folded card each (the engine decided the level and the visibility).
+  function reviewList(box, g, rids) {
+    const list = g.requests.filter(r => r.review && (!rids || rids.includes(r.id))); if (!list.length) return;
+    const d = el('details', 'review-list'); d.append(el('summary', '', `실패한 요청 회고 ${list.length}건 · 엔진 기록 기준`));
+    for (const r of list) d.append(reviewCard(r.review, el, { open: false }));
+    box.append(d);
   }
   // Decide which screen a new snapshot calls for. Each screen appears once per save (the engine state stays).
   function check(prev, g) {

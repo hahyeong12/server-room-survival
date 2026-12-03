@@ -292,3 +292,16 @@ body[data-mode] #workstation.ws-expanded .ws-titlebar{display:none}
 .select-line select{min-width:0;max-width:100%;flex:1 1 160px;white-space:normal;text-overflow:ellipsis}
 /* Phase 10: always-visible education role (who am I in this save) */
 .goal-role{margin:2px 0 0;font-size:11px;letter-spacing:.02em;color:#8fd3c4}
+/* Issue #11: failure review card (engine/review.py) */
+.review-card{margin:12px 0;padding:12px 14px;border:1px solid #6b4a2a;border-left:4px solid #e0a24a;border-radius:6px;background:#1a1712}
+.review-card .review-title{display:block;color:#ffd79a;font-size:14px}
+.review-card .review-why{margin:6px 0 10px;font-size:14px;color:#f0e3cf;line-height:1.5}
+.review-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.review-col{background:#11161d;border:1px solid #263241;border-radius:5px;padding:8px 10px}
+.review-col .review-head{display:block;font-size:11px;letter-spacing:.04em;color:#8fb2c9;text-transform:uppercase;margin-bottom:4px}
+.review-col ul{margin:0;padding-left:16px}.review-col li{font-size:13px;line-height:1.5;color:#d6e2ec;margin:2px 0}
+.review-col.next{border-color:#2f5a4a}.review-col.next .review-head{color:#8fe0b8}
+.review-timeline{margin-top:8px;font-size:12px;color:#a9bccd}.review-timeline summary{cursor:pointer}
+.review-timeline ol{margin:6px 0 0;padding-left:18px}.review-timeline time{color:#ffd79a;margin-right:8px;font-variant-numeric:tabular-nums}
+.review-list{margin:10px 0}.review-list>summary{cursor:pointer;color:#ffd79a;font-size:13px}
+.screen.with-review{max-width:min(900px,94vw)}
