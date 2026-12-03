@@ -17,6 +17,7 @@ import {createIncidentPane,isIncident,incidentGoal,facilityRows,focusIncident} f
 import {createLinuxPane} from './linux-pane.js';
 import {assessmentCard} from './career-view.js';
 import {reviewCard} from './review-card.js';
+import {createRackPreview} from './rack-preview.js';
 
 document.querySelector('#app').innerHTML=`
 <header class="topbar"><a class="brand" href="#noc"><span class="brand-icon">▤</span><span>SERVER ROOM<span class="brand-sub">SURVIVAL / ULSAN AIDC</span></span></a>
@@ -348,7 +349,8 @@ function refreshPlans(rid){
 }
 function renderWorkstation(){
   const state=store.state,ws=$('workstation'),g=game();
-  ws.hidden=!(state.navigation.route==='noc'&&state.navigation.nocView==='desk')||openingActive||!g;if(ws.hidden)return;
+  ws.hidden=!(state.navigation.route==='noc'&&state.navigation.nocView==='desk')||openingActive||!g;
+  document.body.classList.toggle('desk-view',!ws.hidden);if(ws.hidden)return;
   const active=document.activeElement,focusKey=active?.dataset?.focusKey;ws.replaceChildren();
   const bar=el('div','ws-titlebar');bar.append(el('span','','SRS-OPS · 운영석 03 · 내 모니터'),el('span','ws-shift',`${g.modeLabel} · ${g.clock.label}`));
   const tabs=el('div','ws-tabs');tabs.setAttribute('role','tablist');
@@ -379,6 +381,8 @@ function inboxTools(body,g){
 }
 function paneInbox(body,g,r){
   const compare=panes.compareCard(g);if(compare)body.append(compare);
+  // Release polish: request list on the left, the selected request's conditions on the right (one screen).
+  const outer=body,cols=el('div','inbox-cols'),left=el('div','inbox-left'),right=el('div','inbox-right');cols.append(left,right);outer.append(cols);body=left;
   const global=isGlobal(g);if(global)inboxTools(body,g);
   const list=el('div','ws-list');
   const rows=global?inboxRows(g,ui.filter,ui.sort):[...g.requests].reverse();
@@ -386,9 +390,11 @@ function paneInbox(body,g,r){
   for(const x of rows){const row=button('',()=>{if(x.id!==g.focus)send({type:'select_request',rid:x.id},{quiet:true});},x.id===r?.id?'ws-row active':'ws-row',{'data-request-row':String(x.id)});row.append(el('span','flag',x.code),el('strong','',`#${x.id} ${x.company}`),el('span','',x.job?`${x.site.city} · ${x.job.short} · 기한 ${x.terms.due}`:x.title),chip(STAGE_LABEL[x.stage],STAGE_TONE[x.stage]));if(x.unread)row.append(el('i','dot'));list.append(row);}
   if(!rows.length)list.append(el('p','ws-note',`${INBOX_FILTERS[ui.filter]} 없음`));
   body.append(list);
-  if(!r)return;
-  const card=el('div','ws-card');
+  if(!r){right.append(el('p','ws-note','왼쪽 목록에서 요청을 고르세요.'));return;}
+  body=right;
+  const card=el('div','ws-card req-detail');
   card.append(el('div','ws-label',`요청 #${r.id} · ${placeName(r)} · ${r.terms.priority||''}`));
+  const tl=deadlineBar(g,r);if(tl)card.append(tl);
   if(r.job){const who=el('p','ws-note job-line');who.dataset.job=r.job.type;who.textContent=`${r.client.industry} · ${r.job.label}: ${r.job.what}`;card.append(who);}
   if(r.hint){const h=el('p','ws-tip mentor-hint',`선배: ${r.hint}`);h.dataset.hint=String(r.id);card.append(h);}
   const plans=r.conditions?.plans||{},table=el('table','terms-table');table.innerHTML='<thead><tr><th>모드</th><th>GPU</th><th>전력</th><th>네트워크</th><th>고객 허용</th></tr></thead>';
@@ -402,7 +408,17 @@ function paneInbox(body,g,r){
   if(r.stage==='incoming'&&!isLaterChapter(g)&&!(isGlobal(g)&&g.global.coaching==='none'))card.append(el('p','ws-tip','다음: [배정 계획] 탭에서 모드와 배정안을 비교하세요. 조회는 자원을 쓰지 않습니다.'));
   body.append(card);
 }
-function modeRow(r,row,res){
+// Received -> final assignment -> completion deadline on one bar with the current virtual time (engine minutes).
+function deadlineBar(g,r){
+  const t=r.terms,a=t.receivedMinute,e=t.expiresMinute,d=t.dueMinute,now=g.clock?.minute;if(a==null||d==null||now==null)return null;
+  const end=Math.max(d,e??d,now)+10,span=Math.max(10,end-a),pos=m=>`${Math.max(0,Math.min(100,(m-a)/span*100))}%`;
+  const box=el('div','deadline-bar');box.dataset.deadlineBar=String(r.id);const track=el('div','dl-track');
+  const fill=el('i','dl-now-fill');fill.style.width=pos(now);track.append(fill);
+  for(const [m,label,cls]of [[a,`접수 ${t.received}`,'recv'],[e,`최종 접수 ${t.expires}`,'exp'],[d,`완료 기한 ${t.due}`,'due']]){if(m==null)continue;const k=el('span',`dl-mark ${cls}`);k.style.left=pos(m);k.append(el('b'),el('small','',label));track.append(k);}
+  const n=el('span','dl-mark now');n.style.left=pos(now);n.append(el('b'),el('small','',`지금 ${g.clock.label}`));track.append(n);
+  box.append(track);return box;
+}
+function modeRow(r,row,res,pv,g){
   const box=el('div',`mode-card${row.agreed?'':' blocked'}`);box.dataset.mode=row.key;
   const head=el('div','mode-head');head.append(el('strong','',row.label),chip(row.status,row.agreed?'ok':'warn'));box.append(head);
   box.append(el('p','ws-note',`GPU ${row.gpu} · 전력 ${row.power} · 지금 시작하면 ${row.minutes}분 → ${row.finish_label} 완료 (기한 ${row.due_label} ${row.on_time?'준수':'초과'})`));
@@ -416,21 +432,29 @@ function modeRow(r,row,res){
     const list=el('div','plan-options');
     options.forEach((parts,i)=>{const sel=r.selection&&r.selection.mode===row.key&&r.selection.index===i;
       const b=button('',()=>send({type:'select_plan',rid:r.id,mode:row.key,index:i,slices:parts}),`plan-option${sel?' selected':''}`,{'data-plan-option':`${row.key}:${i}`,'aria-pressed':String(!!sel)});
+      // Hover / keyboard focus previews this engine option on the rack schematic (read-only, nothing is sent).
+      if(pv){const show=()=>pv.draw(g,r,parts,`${row.label} · 배정안 ${i+1} 미리보기`);b.addEventListener('pointerenter',show);b.addEventListener('focus',show);
+        b.addEventListener('pointerleave',()=>pv.draw(g,r,r.selection?.slices??null,r.selection?`선택한 배정안 · ${r.selection.label} ${r.selection.index+1}`:null));}
       b.append(el('strong','',`배정안 ${i+1}${sel?' · 선택됨':''}`));for(const p of parts)b.append(el('span','',`Server ${p.server} (${p.rack}) · GPU ${p.gpu} / 전력 ${p.power}`));b.append(...panes.impactLines(ui.plans[r.id],row.key,i));list.append(b);});
     box.append(list);
   }else if(!row.agreed&&res){box.append(el('small','ws-note',`엔진 판정: ${res.reason}`));}
   return box;
 }
-function panePlan(body,g,r){
-  if(!r){body.append(el('p','ws-note','요청이 없습니다.'));return;}
-  if(r.stage!=='incoming'){body.append(el('p','ws-note',r.allocation.length?`요청 #${r.id}은 이미 배정되었습니다: ${r.planLabel} · ${r.allocation.map(p=>`${p.server}(${p.rack})`).join(' · ')}`:`요청 #${r.id}: ${STAGE_LABEL[r.stage]}`));return;}
+function panePlan(outer,g,r){
+  if(!r){outer.append(el('p','ws-note','요청이 없습니다.'));return;}
+  // Release polish: conditions and engine options on the left, the engine's server ledger with the chosen /
+  // hovered option on the right. Both halves read the same snapshot; nothing here reserves anything.
+  const split=el('div','plan-split'),body=el('div','plan-left'),right=el('div','plan-right'),pv=createRackPreview(el);split.append(body,right);outer.append(split);right.append(pv.root);
+  if(r.stage!=='incoming'){body.append(el('p','ws-note',r.allocation.length?`요청 #${r.id}은 이미 배정되었습니다: ${r.planLabel} · ${r.allocation.map(p=>`${p.server}(${p.rack})`).join(' · ')}`:`요청 #${r.id}: ${STAGE_LABEL[r.stage]}`));
+    pv.draw(g,r,null,r.allocation.length?`현재 배정 · 요청 #${r.id} (서버동 01의 같은 랙·슬롯)`:null);return;}
+  pv.draw(g,r,r.selection?.slices??null,r.selection?`선택한 배정안 · ${r.selection.label} ${r.selection.index+1}`:null);
   let res=ui.plans[r.id];
   if(!plansFresh(res,g,r)){refreshPlans(r.id);res=null;}
   const head=el('div','ws-label',`요청 #${r.id} 배정 계획 · ${allowedLine(r)}${res?` · 조회 ${res.clock}`:''}`);body.append(head);
   if(!res){body.append(el('p','ws-note',ui.plans[r.id]?'고객 답변·시간·자원 상태가 바뀌어 엔진에 배정안을 다시 조회하는 중…':'엔진에 배정안을 조회하는 중…'));return;}
   const brief=panes.planBriefing(res);if(brief)body.append(brief);
   const list=el('div','mode-list');list.dataset.planList='';
-  for(const row of r.modes)list.append(modeRow(r,row,res[row.key]));
+  for(const row of r.modes)list.append(modeRow(r,row,res[row.key],pv,g));
   body.append(list);
   const foot=el('div','ws-foot');foot.append(button('다시 조회',()=>openTab('plan'),'link'));
   foot.append(el('span','ws-tip',r.selection?`선택: ${r.selection.label} 배정안 ${r.selection.index+1} → [서버동 01]에서 ${r.selection.slices.map(p=>p.rack).join('·')} 중 한 랙을 골라 시작`:'카드를 고르면 선택만 기억합니다. GPU·전력은 현장에서 시작할 때 점유됩니다.'));
@@ -716,7 +740,7 @@ try{
     if(!openingSeen())startOpening();else if(!gameId)menu.show();
     render();
   })();
-  window.worldQA=Object.freeze({snapshot:()=>({state:store.snapshot(),game:store.snapshot().game,gameId,engine:{...engine},pending,ui:{tab:ui.tab,talkPage:ui.talkPage,menu:!menu.hidden()},renderer:scene.snapshot(),stats:{...stats},heap:performance.memory?{used:performance.memory.usedJSHeapSize,total:performance.memory.totalJSHeapSize}:null,visuals:scene.visuals(),worldMarkers:{SG:scene.worldMarker('SG'),JP:scene.worldMarker('JP'),US:scene.worldMarker('US'),KR:scene.worldMarker('KR')},ui2:{filter:ui.filter,sort:ui.sort},cooling:scene.coolingVisual(),deskScreen:scene.deskScreenKey(),network:scene.networkVisual?.()??null,interior:scene.interiorVisual?.()??null,rack:scene.rackVisual?.()??null,opening:{active:openingActive,state:scene.cinematicState(),result:openingResult,seconds:OPENING_SECONDS},coach:coach.state(),screens:screens.state()}),
+  window.worldQA=Object.freeze({snapshot:()=>({state:store.snapshot(),game:store.snapshot().game,gameId,engine:{...engine},pending,ui:{tab:ui.tab,talkPage:ui.talkPage,menu:!menu.hidden()},renderer:scene.snapshot(),stats:{...stats},heap:performance.memory?{used:performance.memory.usedJSHeapSize,total:performance.memory.totalJSHeapSize}:null,visuals:scene.visuals(),worldMarkers:{SG:scene.worldMarker('SG'),JP:scene.worldMarker('JP'),US:scene.worldMarker('US'),KR:scene.worldMarker('KR')},ui2:{filter:ui.filter,sort:ui.sort},cooling:scene.coolingVisual(),deskScreen:scene.deskScreenKey(),network:scene.networkVisual?.()??null,interior:scene.interiorVisual?.()??null,rack:scene.rackVisual?.()??null,slots:scene?.slotVisual?.()??null,opening:{active:openingActive,state:scene.cinematicState(),result:openingResult,seconds:OPENING_SECONDS},coach:coach.state(),screens:screens.state()}),
     actions:()=>actionLog.map(x=>({...x})),idle:()=>api.idle().then(()=>pending),projectAsset:id=>scene.projectAsset(id),projectWorld:id=>scene.projectWorld(id),projectPoint:p=>scene.projectPoint?.(p)??null,cameraState:()=>scene.cameraState()});
   function animate(now){const dt=Math.min((now-lastTime)/1000,.1),raw=now-lastTime;lastTime=now;
     if(!document.hidden){scene.pollGpuTimer();const timed=frame%30===0;if(timed)scene.beginGpuTimer();scene.animate(dt);if(timed)scene.endGpuTimer();const gpu=scene.pollGpuTimer();if(timed&&gpu!==null){gpuTimes.push(gpu);if(gpuTimes.length>60)gpuTimes.shift();}frameTimes.push(raw);if(frameTimes.length>300)frameTimes.shift();frame++;

@@ -12,6 +12,7 @@ import { readings, totals } from './model.js';
 import { DESK_POSE, NOC_OVERVIEW_POSE, WORLD_POSE } from './opening.js';
 import { createWorldGeometry } from './world-geometry.js';
 import { createInteriors } from './interiors.js';
+import { slotView, ownerColor } from './game-view.js';
 
 const C = { normal: 0x63e4c1, fault: 0xff455c, repairing: 0xffbd59, awaiting: 0x76b7ff, verified: 0x83f5d2 };
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -314,6 +315,7 @@ export function createScene(container, facility, onSelect, options = {}) {
   const NO_CLIP = new THREE.Plane(V(0, 1, 0), 1e6), NO_CLIP_2 = new THREE.Plane(V(0, 1, 0), 1e6);
   const CLIP = { hall: [HALL_WALL, CEILING], noc: [new THREE.Plane(V(1, 0, 0), -4.12), NO_CLIP], none: [NO_CLIP, NO_CLIP_2] };
   let interiors = null, targetHighlight = null, selectHighlight = null, targetPin = null, drawPin = null, pinKey = '';
+  const extraHighlights = [];
   const campusFog = new THREE.Fog(0x0b111b, 85, 230);
   if (options.worldMode) {
     for (const child of [...scene.children]) if (!child.isDirectionalLight && !child.isHemisphereLight) originalRoom.add(child);
@@ -357,6 +359,8 @@ export function createScene(container, facility, onSelect, options = {}) {
     // a floating pin above the request rack, and larger invisible pick volumes for every rack.
     const xray = color => { const m = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.42, 3.2, 1.55)), new THREE.LineBasicMaterial({ color, depthTest: false, transparent: true, opacity: .95 })); m.renderOrder = 20; originalRoom.add(m); return m; };
     targetHighlight = xray(0xf3c37b); selectHighlight = xray(0x83ffe4);
+    // Release polish: a job split over several servers outlines every rack of its plan / allocation, not only the first.
+    for (let i = 0; i < 3; i++) { const m = xray(0xf3c37b); m.material.opacity = .7; m.visible = false; extraHighlights.push(m); }
     const pinCanvas = document.createElement('canvas'); pinCanvas.width = 512; pinCanvas.height = 160;
     const pinTex = new THREE.CanvasTexture(pinCanvas); pinTex.colorSpace = THREE.SRGBColorSpace;
     // The pin shows where the engine plans or runs the focused job (redrawn only when that changes).
@@ -508,10 +512,14 @@ export function createScene(container, facility, onSelect, options = {}) {
     }
     if (options.worldMode) {
       drawDeskScreens();
+      updateEngineSlots(options.getState().game);
       const st = options.getState(), tgt = facility.assets.find(a => a.id === st.request.rackId), sel = facility.assets.find(a => a.id === facility.selectedId), inHall = location === 'hall', active = !!tgt && !['done', 'failed', 'rejected', 'idle'].includes(st.request.stage);
       if (active) { const planned = st.request.stage === 'incoming', key = `${tgt.id}:${planned}`; if (key !== pinKey) { pinKey = key; drawPin(`${tgt.id} · ${planned ? '배정 예정' : '실행 위치'}`, planned ? '#f3c37b' : '#8af0d4'); targetHighlight.material.color.setHex(planned ? 0xf3c37b : 0x8af0d4); } }
       targetHighlight.visible = targetPin.visible = inHall && active; if (tgt) { targetHighlight.position.set(tgt.x, 1.75, tgt.z); targetPin.position.set(tgt.x, 3.55 + Math.sin(visualElapsed * 2.4) * (options.reducedMotion?.() ? 0 : .06), tgt.z); }
       selectHighlight.visible = inHall && !!sel && sel.id !== tgt?.id; if (sel) selectHighlight.position.set(sel.x, 1.75, sel.z);
+      { const g = st.game, f = g?.requests?.find(r => r.id === g.focus), parts = active && f ? (f.allocation?.length ? f.allocation : f.selection?.slices ?? []) : [];
+        const others = parts.map(p => p.rack).filter(id => id !== tgt?.id).map(id => facility.assets.find(a => a.id === id)).filter(Boolean);
+        extraHighlights.forEach((m, i) => { const a = others[i]; m.visible = inHall && !!a; if (a) { m.position.set(a.x, 1.75, a.z); m.material.color.copy(targetHighlight.material.color); } }); }
       if (location === 'room') interiors.update(visualElapsed, st, dt);
     }
     if (transition) {
@@ -623,9 +631,43 @@ export function createScene(container, facility, onSelect, options = {}) {
     camera.position.set(...k.from.eye); controls.target.set(...k.from.target); camera.lookAt(controls.target);
     c.onSegment?.(c.index, k);
   }
+  // Release polish (Issue #11): one light plate per engine GPU slot on racks A-01..D-01, colored from the engine's
+  // server ledger exactly like the monitor's allocation preview (same slotView / ownerColor). The plan the player
+  // chose (not yet started) blinks gold; slots of a running job pulse; a FAULT server shows red. Display only.
+  const slotPlates = new Map(), slotGeo = new THREE.BoxGeometry(.5, .13, .025), SLOT_HEX = { free: 0x1d4a40, fault: 0xff455c, planned: 0xffcf6e };
+  let slotStates = {};
+  function ensureSlots(servers) {
+    for (const s of servers) {
+      if (slotPlates.has(s.rack)) continue;
+      const a = facility.assets.find(x => x.id === s.rack); if (!a) continue;
+      const plates = [];
+      for (let i = 0; i < s.gpu; i++) {
+        const m = new THREE.Mesh(slotGeo, new THREE.MeshBasicMaterial({ color: SLOT_HEX.free, toneMapped: false }));
+        m.position.set(a.x + .2, .74 + i * .47, a.z + .735); m.userData.assetId = a.id; scene.add(m); plates.push(m);
+      }
+      slotPlates.set(s.rack, plates);
+    }
+  }
+  function updateEngineSlots(game) {
+    if (!game?.servers?.length) { for (const plates of slotPlates.values()) for (const m of plates) m.visible = false; slotStates = {}; return; }
+    ensureSlots(game.servers);
+    const focus = game.requests?.find(r => r.id === game.focus) ?? null, planned = focus?.stage === 'incoming' ? focus.selection?.slices ?? null : null;
+    const running = new Set((game.requests || []).filter(r => ['running', 'recovering'].includes(r.stage)).map(r => r.id));
+    const view = slotView(game, focus?.id, planned), pulse = options.reducedMotion?.() ? 1 : .72 + .28 * Math.sin(visualElapsed * 3.2), blink = options.reducedMotion?.() ? 1 : (Math.sin(visualElapsed * 5) > 0 ? 1 : .35);
+    slotStates = {};
+    for (const s of view) {
+      const plates = slotPlates.get(s.rack) || []; slotStates[s.rack] = s.slots.map(x => x.state);
+      s.slots.forEach((slot, i) => { const m = plates[i]; if (!m) return; m.visible = true;
+        const hex = slot.state in SLOT_HEX ? SLOT_HEX[slot.state] : new THREE.Color(ownerColor(slot.owner) || '#4fc3f7').getHex();
+        m.material.color.setHex(hex);
+        const k = slot.state === 'planned' ? blink : running.has(slot.owner) && slot.state !== 'fault' ? pulse : slot.state === 'free' ? .8 : 1;
+        m.material.color.multiplyScalar(k); });
+    }
+  }
   function stopCinematic() { if (!cinematic) return false; cinematic = null; controls.enabled = true; return true; }
   return { renderer, animate, view, focus, snapshot, beginGpuTimer, endGpuTimer, pollGpuTimer, projectAsset, setLocation, playCinematic, stopCinematic,
     cinematicState: () => cinematic && { index: cinematic.index, t: cinematic.t, location },
+    slotVisual: () => JSON.parse(JSON.stringify(slotStates)),
     coolingVisual: () => worldGeometry?.coolingVisual() ?? null,
     networkVisual: () => worldGeometry?.networkVisual() ?? null,
     interiorVisual: () => (location === 'room' ? interiors?.visual() : null) ?? null,

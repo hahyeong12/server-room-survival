@@ -33,7 +33,8 @@ try{
       const g=await U.G(page);const rid=g.requests[0]?.id;
       if(scenes.includes('inbox')){await U.read(page,rid);await shot('inbox');}
       if(scenes.includes('plan')){await U.planTab(page,rid);await U.click(page,'[data-plan-option="performance:1"]').catch(()=>{});await shot('plan');}
-      if(scenes.includes('hall')){await U.places(page,'hall');await shot('hall');}
+      if(scenes.includes('hall')){await U.places(page,'hall');await U.click(page,'#hall-tools [data-camera=aisle]').catch(()=>{});await page.waitForTimeout(1200);await shot('hall');
+        const v=await page.evaluate(()=>(()=>{const s=window.worldQA.snapshot();return s.slots??null;})());const sel=(await U.G(page)).requests[0].selection;console.log('slots',JSON.stringify(v),'selection',JSON.stringify(sel?.slices?.map(p=>[p.server,p.gpuSlots])));}
     }
     await ctx.close();
   }

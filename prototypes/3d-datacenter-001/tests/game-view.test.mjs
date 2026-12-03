@@ -68,3 +68,20 @@ test('plan options read during a pending proposal are stale once the customer an
   const busy=structuredClone(g);busy.datacenter.gpuUsed+=1;assert.ok(!plansFresh(cache,busy,focusRequest(busy)),'other jobs re-read');
   assert.ok(!plansFresh(null,g,r));assert.equal(planKey(null,r),'');
 });
+
+// Issue #11 P1-4: the allocation preview and the 3D rack lights read the engine ledger + one engine plan option.
+import {slotView,ownerColor} from '../src/game-view.js';
+test('slot view lays one engine option over the ledger without inventing servers',()=>{
+  const g=structuredClone(S.tutorial_new),r=focusRequest(g);
+  const free=slotView(g,r.id);assert.deepEqual(free.map(s=>[s.key,s.slots.length]),[['A',4],['B',3],['C',2],['D',1]]);
+  assert.ok(free.every(s=>s.slots.every(x=>x.state==='free')));
+  const plan=[{server:'A',rack:'A-01',gpuSlots:[0,1],gpu:2,power:2},{server:'C',rack:'C-01',gpuSlots:[1],gpu:1,power:1}];
+  const v=slotView(g,r.id,plan);
+  assert.deepEqual(v.find(s=>s.key==='A').slots.map(x=>x.state),['planned','planned','free','free']);
+  assert.deepEqual(v.find(s=>s.key==='C').slots.map(x=>x.state),['free','planned']);
+  assert.equal(v.find(s=>s.key==='A').planPower,2);assert.equal(v.find(s=>s.key==='B').planGpu,0);
+  const run=slotView(S.tutorial_running,focusRequest(S.tutorial_running).id);
+  assert.ok(run.some(s=>s.slots.some(x=>x.state==='mine')),'a running job shows as the focus request');
+  const bad=slotView(S.tutorial_hw_fault,focusRequest(S.tutorial_hw_fault).id);assert.ok(bad.find(s=>s.key==='A').slots.every(x=>x.state==='fault'));
+  assert.equal(ownerColor(1),ownerColor(9));assert.notEqual(ownerColor(1),ownerColor(2));assert.equal(ownerColor(null),null);
+});

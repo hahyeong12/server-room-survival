@@ -135,3 +135,19 @@ export function planKey(game, r) {
     (game.servers || []).map(s => [s.key, s.state])]);
 }
 export function plansFresh(cache, game, r) { return !!cache && cache.key === planKey(game, r); }
+
+// One color per customer request, shared by the monitor's allocation preview and the 3D rack GPU lights.
+export const OWNER_COLORS = Object.freeze(['#4fc3f7', '#c38cf0', '#7fd68a', '#ffb45e', '#f2789f', '#4fd1c1', '#a99cf2', '#c3e07a']);
+export function ownerColor(rid) { return rid == null ? null : OWNER_COLORS[(Number(rid) - 1 + OWNER_COLORS.length * 64) % OWNER_COLORS.length]; }
+// Per-server GPU slot view of the engine ledger, optionally with one engine plan option laid over it (read-only).
+// Each slot: {owner, planned, state}. state: 'fault' | 'planned' | 'mine' (focus request) | 'other' | 'free'.
+export function slotView(game, focusRid, parts = null) {
+  const plan = new Map((parts || []).map(p => [p.server, p]));
+  return (game?.servers || []).map(s => {
+    const p = plan.get(s.key), planned = new Set(p?.gpuSlots || []);
+    const slots = (s.slots || []).map((owner, i) => ({ owner, planned: planned.has(i),
+      state: s.state !== 'HEALTHY' ? 'fault' : planned.has(i) ? 'planned' : owner == null ? 'free' : owner === focusRid ? 'mine' : 'other' }));
+    return { key: s.key, rack: s.rack, state: s.state, repairLeft: s.repairLeft, gpu: s.gpu, power: s.power, usedGpu: s.usedGpu, usedPower: s.usedPower,
+      planGpu: p?.gpu || 0, planPower: p?.power || 0, slots };
+  });
+}
