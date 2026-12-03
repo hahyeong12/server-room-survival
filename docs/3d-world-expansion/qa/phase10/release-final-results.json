@@ -1,0 +1,217 @@
+{
+  "startedAt": "2026-12-03T19:08:08.955Z",
+  "tag": "release-final",
+  "checks": [
+    {
+      "label": "phase10",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/phase10-qa.mjs",
+        "--out=C:\\Users\\hahye\\Desktop\\server-room-survival\\docs\\3d-world-expansion\\qa\\phase10\\release-final-phase10"
+      ],
+      "code": 0,
+      "pass": true,
+      "summary": {
+        "pass": 6,
+        "total": 6
+      },
+      "ms": 154937
+    },
+    {
+      "label": "phase9",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/phase9-qa.mjs",
+        "--out=C:\\Users\\hahye\\Desktop\\server-room-survival\\docs\\3d-world-expansion\\qa\\phase10\\release-final-phase9"
+      ],
+      "code": 0,
+      "pass": true,
+      "summary": {
+        "pass": 9,
+        "total": 9
+      },
+      "ms": 1969083
+    },
+    {
+      "label": "phase9-seed",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/phase9-seed-qa.mjs",
+        "--out=C:\\Users\\hahye\\Desktop\\server-room-survival\\docs\\3d-world-expansion\\qa\\phase10\\release-final-phase9-seed"
+      ],
+      "code": 0,
+      "pass": true,
+      "summary": {
+        "pass": 4,
+        "total": 4
+      },
+      "ms": 958214
+    },
+    {
+      "label": "phase9-ux",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/phase9-ux-qa.mjs",
+        "--out=C:\\Users\\hahye\\Desktop\\server-room-survival\\docs\\3d-world-expansion\\qa\\phase10\\release-final-phase9-ux"
+      ],
+      "code": 0,
+      "pass": true,
+      "summary": {
+        "pass": 9,
+        "total": 9
+      },
+      "ms": 1803194
+    },
+    {
+      "label": "phase8",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/phase8-qa.mjs",
+        "--out=C:\\Users\\hahye\\Desktop\\server-room-survival\\docs\\3d-world-expansion\\qa\\phase10\\release-final-phase8"
+      ],
+      "code": 0,
+      "pass": true,
+      "summary": {
+        "pass": 13,
+        "total": 13
+      },
+      "ms": 596732
+    },
+    {
+      "label": "phase7",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/phase7-qa.mjs",
+        "--out=C:\\Users\\hahye\\Desktop\\server-room-survival\\docs\\3d-world-expansion\\qa\\phase10\\release-final-phase7"
+      ],
+      "code": 0,
+      "pass": true,
+      "summary": {
+        "pass": 12,
+        "total": 12
+      },
+      "ms": 871386
+    },
+    {
+      "label": "phase6",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/phase6-qa.mjs",
+        "--out=C:\\Users\\hahye\\Desktop\\server-room-survival\\docs\\3d-world-expansion\\qa\\phase10\\release-final-phase6"
+      ],
+      "code": 0,
+      "pass": true,
+      "summary": {
+        "pass": 16,
+        "total": 16
+      },
+      "ms": 691766
+    },
+    {
+      "label": "phase5",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/phase5-qa.mjs",
+        "--out=C:\\Users\\hahye\\Desktop\\server-room-survival\\docs\\3d-world-expansion\\qa\\phase10\\release-final-phase5"
+      ],
+      "code": 0,
+      "pass": true,
+      "summary": {
+        "pass": 9,
+        "total": 9
+      },
+      "ms": 327824
+    },
+    {
+      "label": "phase4",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/phase4-qa.mjs",
+        "--out=C:\\Users\\hahye\\Desktop\\server-room-survival\\docs\\3d-world-expansion\\qa\\phase10\\release-final-phase4"
+      ],
+      "code": 0,
+      "pass": true,
+      "summary": {
+        "pass": 13,
+        "total": 13
+      },
+      "ms": 318563
+    },
+    {
+      "label": "lab",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "scripts/browser-qa.mjs",
+        "--url=http://127.0.0.1:5199/lab.html",
+        "--output=C:\\Users\\hahye\\Desktop\\server-room-survival\\docs\\3d-world-expansion\\qa\\phase10\\release-final-lab"
+      ],
+      "code": 0,
+      "pass": true,
+      "summary": null,
+      "ms": 87165
+    },
+    {
+      "label": "python-headless",
+      "command": [
+        "C:/Users/hahye/anaconda3/python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "tests.run_headless"
+      ],
+      "code": 0,
+      "pass": true,
+      "summary": null,
+      "ms": 107008
+    },
+    {
+      "label": "python-adapter",
+      "command": [
+        "C:/Users/hahye/anaconda3/python.exe",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "engine/tests",
+        "-t",
+        ".",
+        "-q"
+      ],
+      "code": 0,
+      "pass": true,
+      "summary": null,
+      "ms": 14678
+    },
+    {
+      "label": "javascript",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "--test",
+        "tests/*.test.mjs"
+      ],
+      "code": 0,
+      "pass": true,
+      "summary": null,
+      "ms": 211
+    },
+    {
+      "label": "build",
+      "command": [
+        "C:\\Program Files\\nodejs\\node.exe",
+        "node_modules/vite/bin/vite.js",
+        "build"
+      ],
+      "code": 0,
+      "pass": true,
+      "summary": null,
+      "ms": 1057
+    }
+  ],
+  "finishedAt": "2026-12-03T21:19:51.035Z",
+  "summary": {
+    "pass": 14,
+    "total": 14
+  }
+}

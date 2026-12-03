@@ -1,0 +1,5137 @@
+{
+  "mode": "Chrome headless",
+  "startedAt": "2026-12-03T21:16:21.129Z",
+  "url": "http://127.0.0.1:5199/lab.html",
+  "checks": [
+    {
+      "name": "RTX 5070 hardware WebGL renderer",
+      "pass": true
+    },
+    {
+      "name": "initial scene: 24 racks, four utility devices, normal state",
+      "pass": true
+    },
+    {
+      "name": "raycast selection with real canvas mouse input",
+      "pass": true
+    },
+    {
+      "name": "orbit / wheel zoom / right drag pan / keyboard move / focus",
+      "pass": true
+    },
+    {
+      "name": "layer toggles affect scene; restored after test",
+      "pass": true
+    },
+    {
+      "name": "network: UI fault / repair / explicit post-check; consistent visuals and telemetry",
+      "pass": true
+    },
+    {
+      "name": "power: UI fault / repair / explicit post-check; consistent visuals and telemetry",
+      "pass": true
+    },
+    {
+      "name": "cooling: UI fault / repair / explicit post-check; consistent visuals and telemetry",
+      "pass": true
+    },
+    {
+      "name": "utility equipment selection and independent state change",
+      "pass": true
+    },
+    {
+      "name": "geometry and textures stay bounded after state cycles",
+      "pass": true
+    },
+    {
+      "name": "layout 1440x900 no horizontal overflow or canvas zero size",
+      "pass": true
+    },
+    {
+      "name": "layout 1280x800 no horizontal overflow or canvas zero size",
+      "pass": true
+    },
+    {
+      "name": "layout 720x900 no horizontal overflow or canvas zero size",
+      "pass": true
+    },
+    {
+      "name": "reload resets only memory demo; no persistence or external requests",
+      "pass": true
+    },
+    {
+      "name": "no browser runtime / console errors / failed requests",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "networkFailures": [],
+  "performance": [
+    {
+      "label": "normal-overview",
+      "samples": [
+        {
+          "fps": 171.79178835251682,
+          "p95FrameMs": 6.100000000000364,
+          "averageFrameMs": 5.820999999999998,
+          "gpuMs": 39.62655786666667,
+          "frameCount": 1369,
+          "heap": {
+            "used": 18618183,
+            "total": 32780275,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 736,
+            "triangles": 126794,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              0,
+              0
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        },
+        {
+          "fps": 171.6639963378347,
+          "p95FrameMs": 6.100000000000364,
+          "averageFrameMs": 5.825333333333335,
+          "gpuMs": 35.50666227450981,
+          "frameCount": 1542,
+          "heap": {
+            "used": 24733003,
+            "total": 33304563,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 736,
+            "triangles": 126794,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              0,
+              0
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        },
+        {
+          "fps": 171.9394773039891,
+          "p95FrameMs": 6.100000000000364,
+          "averageFrameMs": 5.815999999999997,
+          "gpuMs": 32.3497858245614,
+          "frameCount": 1714,
+          "heap": {
+            "used": 21080347,
+            "total": 34090995,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 736,
+            "triangles": 126794,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              0,
+              0
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        },
+        {
+          "fps": 169.79850577314926,
+          "p95FrameMs": 6.100000000000364,
+          "averageFrameMs": 5.889333333333331,
+          "gpuMs": 4.9437328,
+          "frameCount": 1884,
+          "heap": {
+            "used": 24928371,
+            "total": 34615283,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 736,
+            "triangles": 126794,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              0,
+              0
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        },
+        {
+          "fps": 169.5681664028939,
+          "p95FrameMs": 6.100000000000364,
+          "averageFrameMs": 5.897333333333336,
+          "gpuMs": 5.0839856,
+          "frameCount": 2054,
+          "heap": {
+            "used": 22751911,
+            "total": 35139571,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 736,
+            "triangles": 126794,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              0,
+              0
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        },
+        {
+          "fps": 171.7229536348025,
+          "p95FrameMs": 6.100000000000364,
+          "averageFrameMs": 5.823333333333333,
+          "gpuMs": 5.070648,
+          "frameCount": 2227,
+          "heap": {
+            "used": 20985083,
+            "total": 35663859,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 736,
+            "triangles": 126794,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              0,
+              0
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        },
+        {
+          "fps": 172.13679137020893,
+          "p95FrameMs": 6.100000000000364,
+          "averageFrameMs": 5.809333333333331,
+          "gpuMs": 5.054144,
+          "frameCount": 2399,
+          "heap": {
+            "used": 20545391,
+            "total": 36188147,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 736,
+            "triangles": 126794,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              0,
+              0
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        },
+        {
+          "fps": 172.20595832615805,
+          "p95FrameMs": 6.100000000000364,
+          "averageFrameMs": 5.807000000000001,
+          "gpuMs": 5.130989333333334,
+          "frameCount": 2571,
+          "heap": {
+            "used": 25242763,
+            "total": 36712435,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 736,
+            "triangles": 126794,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              0,
+              0
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        },
+        {
+          "fps": 172.63206352859945,
+          "p95FrameMs": 6.100000000002183,
+          "averageFrameMs": 5.792666666666665,
+          "gpuMs": 5.095838399999999,
+          "frameCount": 2746,
+          "heap": {
+            "used": 25801907,
+            "total": 37236723,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 736,
+            "triangles": 126794,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              0,
+              0
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        },
+        {
+          "fps": 172.7513532189337,
+          "p95FrameMs": 6.100000000002183,
+          "averageFrameMs": 5.7886666666666615,
+          "gpuMs": 5.087308799999998,
+          "frameCount": 2917,
+          "heap": {
+            "used": 23536035,
+            "total": 37761011,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 736,
+            "triangles": 126794,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              0,
+              0
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        }
+      ]
+    },
+    {
+      "label": "network-fault",
+      "samples": [
+        {
+          "fps": 170.5126747754915,
+          "p95FrameMs": 6.100000000002183,
+          "averageFrameMs": 5.864666666666672,
+          "gpuMs": 3.5064586666666675,
+          "frameCount": 5328,
+          "heap": {
+            "used": 17961705,
+            "total": 37500229,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 732,
+            "triangles": 126602,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              2.7554740987891435e-57,
+              -1.5234352302756728e-57
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        },
+        {
+          "fps": 171.67381974248926,
+          "p95FrameMs": 6.099999999998545,
+          "averageFrameMs": 5.825,
+          "gpuMs": 3.5946469333333346,
+          "frameCount": 5499,
+          "heap": {
+            "used": 23639345,
+            "total": 37500229,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 732,
+            "triangles": 126602,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              2.7554740987891526e-57,
+              -1.5234352302756785e-57
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        },
+        {
+          "fps": 172.04794402706918,
+          "p95FrameMs": 6.099999999998545,
+          "averageFrameMs": 5.812333333333323,
+          "gpuMs": 3.2773872,
+          "frameCount": 5673,
+          "heap": {
+            "used": 21383697,
+            "total": 37500229,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 732,
+            "triangles": 126602,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              2.7554740987891526e-57,
+              -1.5234352302756785e-57
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        },
+        {
+          "fps": 172.85088730122163,
+          "p95FrameMs": 6.099999999998545,
+          "averageFrameMs": 5.7853333333333286,
+          "gpuMs": 3.245300266666667,
+          "frameCount": 5846,
+          "heap": {
+            "used": 21480797,
+            "total": 37500229,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 732,
+            "triangles": 126602,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              2.7554740987891526e-57,
+              -1.5234352302756785e-57
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        },
+        {
+          "fps": 173.7619461337967,
+          "p95FrameMs": 6.100000000005821,
+          "averageFrameMs": 5.755,
+          "gpuMs": 3.2367328000000004,
+          "frameCount": 6020,
+          "heap": {
+            "used": 18770241,
+            "total": 37500229,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 732,
+            "triangles": 126602,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              2.7554740987891526e-57,
+              -1.5234352302756785e-57
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        },
+        {
+          "fps": 171.88037126160177,
+          "p95FrameMs": 6.100000000005821,
+          "averageFrameMs": 5.818000000000005,
+          "gpuMs": 3.383742933333333,
+          "frameCount": 6192,
+          "heap": {
+            "used": 25297169,
+            "total": 37500229,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 732,
+            "triangles": 126602,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              2.7554740987891526e-57,
+              -1.5234352302756785e-57
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        }
+      ]
+    },
+    {
+      "label": "after-four-repair-cycles",
+      "samples": [
+        {
+          "fps": 172.67180844940629,
+          "p95FrameMs": 6.100000000005821,
+          "averageFrameMs": 5.7913333333333625,
+          "gpuMs": 1.583408,
+          "frameCount": 11337,
+          "heap": {
+            "used": 23680026,
+            "total": 47199402,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 736,
+            "triangles": 126794,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              2.7554740987891526e-57,
+              -1.5234352302756785e-57
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        },
+        {
+          "fps": 173.19016279875333,
+          "p95FrameMs": 6.100000000005821,
+          "averageFrameMs": 5.77399999999999,
+          "gpuMs": 1.8383440000000002,
+          "frameCount": 11510,
+          "heap": {
+            "used": 25643906,
+            "total": 47199402,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 736,
+            "triangles": 126794,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              2.7554740987891526e-57,
+              -1.5234352302756785e-57
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        },
+        {
+          "fps": 172.06767995411528,
+          "p95FrameMs": 6.100000000005821,
+          "averageFrameMs": 5.8116666666666665,
+          "gpuMs": 2.0996837333333334,
+          "frameCount": 11682,
+          "heap": {
+            "used": 27072557,
+            "total": 47461549,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 736,
+            "triangles": 126794,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              2.7554740987891526e-57,
+              -1.5234352302756785e-57
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        },
+        {
+          "fps": 173.04031839418613,
+          "p95FrameMs": 6.100000000005821,
+          "averageFrameMs": 5.77899999999999,
+          "gpuMs": 2.2176837333333337,
+          "frameCount": 11857,
+          "heap": {
+            "used": 28122017,
+            "total": 47461549,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 736,
+            "triangles": 126794,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              2.7554740987891526e-57,
+              -1.5234352302756785e-57
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        },
+        {
+          "fps": 172.45343757185648,
+          "p95FrameMs": 6.100000000005821,
+          "averageFrameMs": 5.798666666666637,
+          "gpuMs": 2.204847466666666,
+          "frameCount": 12029,
+          "heap": {
+            "used": 28164093,
+            "total": 47461549,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 736,
+            "triangles": 126794,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              2.7554740987891526e-57,
+              -1.5234352302756785e-57
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        },
+        {
+          "fps": 171.3796058269066,
+          "p95FrameMs": 6.100000000005821,
+          "averageFrameMs": 5.835,
+          "gpuMs": 2.3767402666666664,
+          "frameCount": 12201,
+          "heap": {
+            "used": 26818661,
+            "total": 47985837,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 736,
+            "triangles": 126794,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              2.7554740987891526e-57,
+              -1.5234352302756785e-57
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        },
+        {
+          "fps": 170.48360515997072,
+          "p95FrameMs": 6.100000000005821,
+          "averageFrameMs": 5.865666666666657,
+          "gpuMs": 2.614554133333333,
+          "frameCount": 12371,
+          "heap": {
+            "used": 27349933,
+            "total": 48510125,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 736,
+            "triangles": 126794,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              2.7554740987891526e-57,
+              -1.5234352302756785e-57
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        },
+        {
+          "fps": 172.46335153779822,
+          "p95FrameMs": 6.100000000005821,
+          "averageFrameMs": 5.798333333333333,
+          "gpuMs": 2.8522602666666663,
+          "frameCount": 12545,
+          "heap": {
+            "used": 26923845,
+            "total": 49034413,
+            "limit": 4395630592
+          },
+          "renderer": {
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+            "width": 1560,
+            "height": 839,
+            "dpr": 1,
+            "calls": 736,
+            "triangles": 126794,
+            "geometries": 157,
+            "textures": 56,
+            "camera": [
+              26.999999999999993,
+              25.000000000000007,
+              29.999999999999996
+            ],
+            "target": [
+              -0.5,
+              2.7554740987891526e-57,
+              -1.5234352302756785e-57
+            ],
+            "contextLost": false,
+            "location": "hall",
+            "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+            "layers": {
+              "network": true,
+              "cooling": true,
+              "power": true
+            },
+            "nocView": "desk",
+            "clip": [],
+            "clipSlots": 0,
+            "fog": false,
+            "cinematic": false
+          }
+        }
+      ]
+    }
+  ],
+  "gpu": [
+    {
+      "label": "baseline-before-browser",
+      "csv": "2026/12/04 06:16:21.195, NVIDIA GeForce RTX 5070, 0, 0, 1576, 12227, 34, 30.90",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:16:30.841, NVIDIA GeForce RTX 5070, 15, 2, 2084, 12227, 37, 56.06",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:16:32.765, NVIDIA GeForce RTX 5070, 15, 2, 2094, 12227, 37, 56.46",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:16:34.593, NVIDIA GeForce RTX 5070, 13, 2, 2093, 12227, 37, 55.87",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:16:36.422, NVIDIA GeForce RTX 5070, 14, 2, 2088, 12227, 37, 56.21",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:16:38.252, NVIDIA GeForce RTX 5070, 15, 2, 2087, 12227, 37, 56.11",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:16:40.070, NVIDIA GeForce RTX 5070, 14, 2, 2083, 12227, 37, 57.13",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "normal-overview",
+      "csv": "2026/12/04 06:16:40.977, NVIDIA GeForce RTX 5070, 15, 2, 2083, 12227, 37, 57.01",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:16:41.903, NVIDIA GeForce RTX 5070, 13, 2, 2129, 12227, 36, 55.50",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:16:43.734, NVIDIA GeForce RTX 5070, 13, 2, 2124, 12227, 37, 56.04",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:16:45.555, NVIDIA GeForce RTX 5070, 26, 2, 2125, 12227, 40, 79.71",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:16:47.396, NVIDIA GeForce RTX 5070, 18, 2, 2078, 12227, 38, 65.42",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:16:49.215, NVIDIA GeForce RTX 5070, 20, 2, 2092, 12227, 39, 70.13",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:16:51.156, NVIDIA GeForce RTX 5070, 22, 2, 2083, 12227, 39, 76.05",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:16:52.987, NVIDIA GeForce RTX 5070, 14, 2, 2083, 12227, 37, 61.28",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:16:54.812, NVIDIA GeForce RTX 5070, 15, 2, 2121, 12227, 37, 56.33",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:16:56.659, NVIDIA GeForce RTX 5070, 14, 2, 2121, 12227, 37, 57.17",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:16:58.489, NVIDIA GeForce RTX 5070, 15, 2, 2119, 12227, 37, 56.75",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "network-fault",
+      "csv": "2026/12/04 06:17:00.045, NVIDIA GeForce RTX 5070, 14, 2, 2084, 12227, 37, 56.48",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:00.317, NVIDIA GeForce RTX 5070, 14, 2, 2117, 12227, 37, 56.48",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:02.154, NVIDIA GeForce RTX 5070, 15, 2, 2139, 12227, 37, 56.72",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:03.971, NVIDIA GeForce RTX 5070, 15, 2, 2128, 12227, 37, 58.01",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:05.800, NVIDIA GeForce RTX 5070, 14, 2, 2098, 12227, 37, 56.97",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:07.616, NVIDIA GeForce RTX 5070, 17, 2, 2132, 12227, 37, 57.19",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:09.454, NVIDIA GeForce RTX 5070, 15, 2, 2127, 12227, 37, 56.61",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:11.284, NVIDIA GeForce RTX 5070, 14, 2, 2127, 12227, 37, 56.83",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:13.107, NVIDIA GeForce RTX 5070, 14, 2, 2124, 12227, 37, 57.09",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:14.934, NVIDIA GeForce RTX 5070, 13, 2, 2133, 12227, 37, 56.42",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:16.753, NVIDIA GeForce RTX 5070, 14, 2, 2133, 12227, 37, 56.91",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:18.583, NVIDIA GeForce RTX 5070, 14, 2, 2127, 12227, 37, 56.44",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:20.413, NVIDIA GeForce RTX 5070, 13, 2, 2127, 12227, 37, 56.33",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:22.247, NVIDIA GeForce RTX 5070, 18, 2, 2127, 12227, 37, 55.85",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:24.088, NVIDIA GeForce RTX 5070, 14, 2, 2128, 12227, 37, 56.28",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:25.932, NVIDIA GeForce RTX 5070, 14, 2, 2128, 12227, 37, 56.50",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:27.767, NVIDIA GeForce RTX 5070, 14, 2, 2128, 12227, 37, 56.92",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:29.585, NVIDIA GeForce RTX 5070, 15, 2, 2128, 12227, 37, 56.78",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:31.414, NVIDIA GeForce RTX 5070, 14, 2, 2124, 12227, 37, 56.32",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:33.233, NVIDIA GeForce RTX 5070, 14, 2, 2124, 12227, 37, 57.13",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:35.059, NVIDIA GeForce RTX 5070, 14, 2, 2074, 12227, 37, 56.60",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:36.878, NVIDIA GeForce RTX 5070, 14, 2, 2074, 12227, 37, 56.82",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "after-four-repair-cycles",
+      "csv": "2026/12/04 06:17:37.270, NVIDIA GeForce RTX 5070, 14, 2, 2074, 12227, 37, 56.82",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:38.695, NVIDIA GeForce RTX 5070, 11, 1, 2004, 12227, 36, 48.98",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:40.524, NVIDIA GeForce RTX 5070, 9, 1, 2019, 12227, 36, 45.73",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:42.357, NVIDIA GeForce RTX 5070, 15, 2, 2237, 12227, 37, 52.48",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:44.171, NVIDIA GeForce RTX 5070, 15, 2, 2285, 12227, 37, 51.17",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "sampling",
+      "csv": "2026/12/04 06:17:46.001, NVIDIA GeForce RTX 5070, 15, 2, 2267, 12227, 37, 56.18",
+      "scope": "whole GPU, includes all other applications"
+    },
+    {
+      "label": "after-browser-close",
+      "csv": "2026/12/04 06:17:48.060, NVIDIA GeForce RTX 5070, 10, 1, 1582, 12227, 36, 56.00",
+      "scope": "whole GPU, includes all other applications"
+    }
+  ],
+  "memory": [
+    {
+      "time": "2026-12-03T21:16:31.219Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21577728,
+          "PrivateMemorySize64": 8392704
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 181280768,
+          "PrivateMemorySize64": 764219392
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34299904,
+          "PrivateMemorySize64": 15491072
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 143855616,
+          "PrivateMemorySize64": 45350912
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 72409088,
+          "PrivateMemorySize64": 33767424
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 151957504,
+          "PrivateMemorySize64": 83918848
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 47968256,
+          "PrivateMemorySize64": 18542592
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:16:33.036Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21581824,
+          "PrivateMemorySize64": 8392704
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 178601984,
+          "PrivateMemorySize64": 700575744
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34308096,
+          "PrivateMemorySize64": 15491072
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 144478208,
+          "PrivateMemorySize64": 45576192
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 72421376,
+          "PrivateMemorySize64": 33767424
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 153915392,
+          "PrivateMemorySize64": 85852160
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48074752,
+          "PrivateMemorySize64": 18653184
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:16:34.868Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21581824,
+          "PrivateMemorySize64": 8392704
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 178212864,
+          "PrivateMemorySize64": 664993792
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34308096,
+          "PrivateMemorySize64": 15491072
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 152313856,
+          "PrivateMemorySize64": 48562176
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 72421376,
+          "PrivateMemorySize64": 33767424
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 154931200,
+          "PrivateMemorySize64": 86999040
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 54775808,
+          "PrivateMemorySize64": 23093248
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:16:36.696Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21581824,
+          "PrivateMemorySize64": 8392704
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 177856512,
+          "PrivateMemorySize64": 664629248
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34308096,
+          "PrivateMemorySize64": 15491072
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 150454272,
+          "PrivateMemorySize64": 48754688
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 72421376,
+          "PrivateMemorySize64": 33767424
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 156262400,
+          "PrivateMemorySize64": 88154112
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48328704,
+          "PrivateMemorySize64": 18735104
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:16:38.524Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21581824,
+          "PrivateMemorySize64": 8392704
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 177606656,
+          "PrivateMemorySize64": 664375296
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34308096,
+          "PrivateMemorySize64": 15491072
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 150454272,
+          "PrivateMemorySize64": 48754688
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 72421376,
+          "PrivateMemorySize64": 33767424
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 157511680,
+          "PrivateMemorySize64": 89395200
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48328704,
+          "PrivateMemorySize64": 18735104
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:16:40.346Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21581824,
+          "PrivateMemorySize64": 8392704
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 172118016,
+          "PrivateMemorySize64": 658948096
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34308096,
+          "PrivateMemorySize64": 15491072
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 150495232,
+          "PrivateMemorySize64": 48766976
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 72421376,
+          "PrivateMemorySize64": 33767424
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 158851072,
+          "PrivateMemorySize64": 90759168
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48328704,
+          "PrivateMemorySize64": 18735104
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:16:42.179Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21581824,
+          "PrivateMemorySize64": 8392704
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 180154368,
+          "PrivateMemorySize64": 708337664
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34308096,
+          "PrivateMemorySize64": 15491072
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 151031808,
+          "PrivateMemorySize64": 48783360
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 72421376,
+          "PrivateMemorySize64": 33767424
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 160477184,
+          "PrivateMemorySize64": 90914816
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48328704,
+          "PrivateMemorySize64": 18735104
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:16:44.006Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21581824,
+          "PrivateMemorySize64": 8392704
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 180809728,
+          "PrivateMemorySize64": 709206016
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34308096,
+          "PrivateMemorySize64": 15491072
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 151146496,
+          "PrivateMemorySize64": 48812032
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 72421376,
+          "PrivateMemorySize64": 33767424
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 161357824,
+          "PrivateMemorySize64": 91922432
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48328704,
+          "PrivateMemorySize64": 18735104
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:16:45.827Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21581824,
+          "PrivateMemorySize64": 8392704
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 186392576,
+          "PrivateMemorySize64": 707108864
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34308096,
+          "PrivateMemorySize64": 15491072
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 151175168,
+          "PrivateMemorySize64": 48824320
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 72425472,
+          "PrivateMemorySize64": 33767424
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 161968128,
+          "PrivateMemorySize64": 92491776
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48328704,
+          "PrivateMemorySize64": 18735104
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:16:47.667Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21581824,
+          "PrivateMemorySize64": 8392704
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 201641984,
+          "PrivateMemorySize64": 708395008
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34308096,
+          "PrivateMemorySize64": 15491072
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 152252416,
+          "PrivateMemorySize64": 49946624
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 72425472,
+          "PrivateMemorySize64": 33767424
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 162242560,
+          "PrivateMemorySize64": 92684288
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48328704,
+          "PrivateMemorySize64": 18735104
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:16:49.595Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21581824,
+          "PrivateMemorySize64": 8392704
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 198475776,
+          "PrivateMemorySize64": 687665152
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34308096,
+          "PrivateMemorySize64": 15491072
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 152301568,
+          "PrivateMemorySize64": 49995776
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 72425472,
+          "PrivateMemorySize64": 33767424
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 162656256,
+          "PrivateMemorySize64": 93175808
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48332800,
+          "PrivateMemorySize64": 18735104
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:16:51.428Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21528576,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 198529024,
+          "PrivateMemorySize64": 679149568
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34308096,
+          "PrivateMemorySize64": 15491072
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 151506944,
+          "PrivateMemorySize64": 47480832
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 72372224,
+          "PrivateMemorySize64": 33665024
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 163180544,
+          "PrivateMemorySize64": 93655040
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48398336,
+          "PrivateMemorySize64": 18636800
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:16:53.259Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21528576,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 196141056,
+          "PrivateMemorySize64": 676687872
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34250752,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 163106816,
+          "PrivateMemorySize64": 51355648
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 72491008,
+          "PrivateMemorySize64": 30769152
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 161828864,
+          "PrivateMemorySize64": 91906048
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48500736,
+          "PrivateMemorySize64": 18640896
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:16:55.085Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21528576,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 197181440,
+          "PrivateMemorySize64": 701853696
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34250752,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 155299840,
+          "PrivateMemorySize64": 51331072
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 72491008,
+          "PrivateMemorySize64": 30769152
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 162619392,
+          "PrivateMemorySize64": 92110848
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48500736,
+          "PrivateMemorySize64": 18640896
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:16:56.928Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21528576,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 197484544,
+          "PrivateMemorySize64": 700186624
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34250752,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 155299840,
+          "PrivateMemorySize64": 51331072
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 72491008,
+          "PrivateMemorySize64": 30769152
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 162836480,
+          "PrivateMemorySize64": 92291072
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48500736,
+          "PrivateMemorySize64": 18640896
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:16:58.761Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21528576,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 197488640,
+          "PrivateMemorySize64": 696782848
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34250752,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 155299840,
+          "PrivateMemorySize64": 51331072
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 72491008,
+          "PrivateMemorySize64": 30769152
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 162586624,
+          "PrivateMemorySize64": 92041216
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48500736,
+          "PrivateMemorySize64": 18640896
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:00.588Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21528576,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 197599232,
+          "PrivateMemorySize64": 720531456
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34250752,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 155332608,
+          "PrivateMemorySize64": 51286016
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71884800,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 163893248,
+          "PrivateMemorySize64": 93458432
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48500736,
+          "PrivateMemorySize64": 18640896
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:02.425Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21528576,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 205557760,
+          "PrivateMemorySize64": 731062272
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34250752,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 155336704,
+          "PrivateMemorySize64": 51281920
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71884800,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 165507072,
+          "PrivateMemorySize64": 95105024
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48500736,
+          "PrivateMemorySize64": 18640896
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:04.244Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21528576,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 204259328,
+          "PrivateMemorySize64": 730812416
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34250752,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 155303936,
+          "PrivateMemorySize64": 51224576
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71884800,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 167886848,
+          "PrivateMemorySize64": 97390592
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48500736,
+          "PrivateMemorySize64": 18640896
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:06.062Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21528576,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 201777152,
+          "PrivateMemorySize64": 721620992
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34250752,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 155308032,
+          "PrivateMemorySize64": 51228672
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71884800,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 170254336,
+          "PrivateMemorySize64": 99893248
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48500736,
+          "PrivateMemorySize64": 18640896
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:07.891Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21528576,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 210214912,
+          "PrivateMemorySize64": 736993280
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34250752,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 162271232,
+          "PrivateMemorySize64": 49819648
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71884800,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 165212160,
+          "PrivateMemorySize64": 94396416
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48500736,
+          "PrivateMemorySize64": 18640896
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:09.724Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21528576,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 212783104,
+          "PrivateMemorySize64": 727150592
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34250752,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 153604096,
+          "PrivateMemorySize64": 49405952
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71884800,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 174698496,
+          "PrivateMemorySize64": 104189952
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48500736,
+          "PrivateMemorySize64": 18640896
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:11.555Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21528576,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 212783104,
+          "PrivateMemorySize64": 727150592
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34250752,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 153604096,
+          "PrivateMemorySize64": 49405952
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71884800,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 176799744,
+          "PrivateMemorySize64": 106213376
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48500736,
+          "PrivateMemorySize64": 18640896
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:13.382Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21528576,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 212692992,
+          "PrivateMemorySize64": 713883648
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34250752,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 153604096,
+          "PrivateMemorySize64": 49405952
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71884800,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 175427584,
+          "PrivateMemorySize64": 105005056
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48500736,
+          "PrivateMemorySize64": 18640896
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:15.206Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21528576,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 219013120,
+          "PrivateMemorySize64": 724574208
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34250752,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 163258368,
+          "PrivateMemorySize64": 51249152
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71884800,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 175636480,
+          "PrivateMemorySize64": 105213952
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48500736,
+          "PrivateMemorySize64": 18640896
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:17.024Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21528576,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 230887424,
+          "PrivateMemorySize64": 737611776
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34250752,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 153772032,
+          "PrivateMemorySize64": 49565696
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71884800,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 177410048,
+          "PrivateMemorySize64": 107155456
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48500736,
+          "PrivateMemorySize64": 18640896
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:18.852Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21528576,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 225837056,
+          "PrivateMemorySize64": 730554368
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34250752,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 153874432,
+          "PrivateMemorySize64": 49651712
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71884800,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 179298304,
+          "PrivateMemorySize64": 109707264
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48500736,
+          "PrivateMemorySize64": 18640896
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:20.685Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21528576,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 222437376,
+          "PrivateMemorySize64": 716906496
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34250752,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 153874432,
+          "PrivateMemorySize64": 49651712
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71884800,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 183447552,
+          "PrivateMemorySize64": 114933760
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 48500736,
+          "PrivateMemorySize64": 18640896
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:22.517Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21610496,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 220450816,
+          "PrivateMemorySize64": 724680704
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34287616,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 153473024,
+          "PrivateMemorySize64": 49205248
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71888896,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 174084096,
+          "PrivateMemorySize64": 103612416
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 47423488,
+          "PrivateMemorySize64": 17555456
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:24.372Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21610496,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 219717632,
+          "PrivateMemorySize64": 732540928
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34287616,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 153550848,
+          "PrivateMemorySize64": 49283072
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71888896,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 175996928,
+          "PrivateMemorySize64": 106147840
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 47423488,
+          "PrivateMemorySize64": 17555456
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:26.200Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21610496,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 213278720,
+          "PrivateMemorySize64": 714592256
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34287616,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 151379968,
+          "PrivateMemorySize64": 47046656
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71888896,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 172109824,
+          "PrivateMemorySize64": 101728256
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 47423488,
+          "PrivateMemorySize64": 17555456
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:28.038Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21610496,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 208953344,
+          "PrivateMemorySize64": 710266880
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34287616,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 151384064,
+          "PrivateMemorySize64": 47046656
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71888896,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 175939584,
+          "PrivateMemorySize64": 106708992
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 47423488,
+          "PrivateMemorySize64": 17555456
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:29.856Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21610496,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 208744448,
+          "PrivateMemorySize64": 715579392
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34287616,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 152018944,
+          "PrivateMemorySize64": 47345664
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71888896,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 172208128,
+          "PrivateMemorySize64": 101150720
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 47423488,
+          "PrivateMemorySize64": 17555456
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:31.684Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21610496,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 196313088,
+          "PrivateMemorySize64": 706277376
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34287616,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 152166400,
+          "PrivateMemorySize64": 47484928
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71888896,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 172163072,
+          "PrivateMemorySize64": 101109760
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 47595520,
+          "PrivateMemorySize64": 17616896
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:33.505Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21610496,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 199000064,
+          "PrivateMemorySize64": 709279744
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34287616,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 151715840,
+          "PrivateMemorySize64": 47063040
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71888896,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 171397120,
+          "PrivateMemorySize64": 100548608
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 47595520,
+          "PrivateMemorySize64": 17616896
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:35.331Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21610496,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 198955008,
+          "PrivateMemorySize64": 709230592
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34287616,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 151863296,
+          "PrivateMemorySize64": 47202304
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71888896,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 172171264,
+          "PrivateMemorySize64": 101384192
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 47595520,
+          "PrivateMemorySize64": 17616896
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:37.149Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21610496,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 198955008,
+          "PrivateMemorySize64": 709230592
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34287616,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 151863296,
+          "PrivateMemorySize64": 47202304
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71888896,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 173244416,
+          "PrivateMemorySize64": 102514688
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 47595520,
+          "PrivateMemorySize64": 17616896
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:38.967Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21610496,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 199024640,
+          "PrivateMemorySize64": 829833216
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34287616,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 153669632,
+          "PrivateMemorySize64": 49074176
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71888896,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 174739456,
+          "PrivateMemorySize64": 105066496
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 47595520,
+          "PrivateMemorySize64": 17616896
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:40.796Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21610496,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 216674304,
+          "PrivateMemorySize64": 830504960
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34287616,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 153866240,
+          "PrivateMemorySize64": 49651712
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71888896,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 176267264,
+          "PrivateMemorySize64": 105648128
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 47595520,
+          "PrivateMemorySize64": 17616896
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:42.624Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21610496,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 231170048,
+          "PrivateMemorySize64": 1012756480
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34287616,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 151777280,
+          "PrivateMemorySize64": 47120384
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 71888896,
+          "PrivateMemorySize64": 29966336
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 176340992,
+          "PrivateMemorySize64": 105377792
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 47595520,
+          "PrivateMemorySize64": 17616896
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:44.441Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21639168,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 270254080,
+          "PrivateMemorySize64": 967639040
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34287616,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 153817088,
+          "PrivateMemorySize64": 49262592
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 72028160,
+          "PrivateMemorySize64": 30306304
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 194899968,
+          "PrivateMemorySize64": 123596800
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 47808512,
+          "PrivateMemorySize64": 17657856
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    },
+    {
+      "time": "2026-12-03T21:17:46.270Z",
+      "processes": [
+        {
+          "Id": 300,
+          "ProcessName": "chrome",
+          "WorkingSet64": 21639168,
+          "PrivateMemorySize64": 8290304
+        },
+        {
+          "Id": 2020,
+          "ProcessName": "chrome",
+          "WorkingSet64": 266084352,
+          "PrivateMemorySize64": 964288512
+        },
+        {
+          "Id": 10572,
+          "ProcessName": "chrome",
+          "WorkingSet64": 34287616,
+          "PrivateMemorySize64": 15384576
+        },
+        {
+          "Id": 23788,
+          "ProcessName": "chrome",
+          "WorkingSet64": 152076288,
+          "PrivateMemorySize64": 47177728
+        },
+        {
+          "Id": 24992,
+          "ProcessName": "chrome",
+          "WorkingSet64": 72028160,
+          "PrivateMemorySize64": 30306304
+        },
+        {
+          "Id": 27376,
+          "ProcessName": "chrome",
+          "WorkingSet64": 190099456,
+          "PrivateMemorySize64": 118681600
+        },
+        {
+          "Id": 28084,
+          "ProcessName": "chrome",
+          "WorkingSet64": 47726592,
+          "PrivateMemorySize64": 17571840
+        }
+      ],
+      "scope": "owned QA Chrome process tree, working set / private bytes"
+    }
+  ],
+  "screenshots": [
+    "13-production-overview.png",
+    "02-server-hall.png",
+    "03-control-room.png",
+    "04-cold-aisle.png",
+    "05-overview-selected.png",
+    "06-network-fault.png",
+    "07-network-repairing.png",
+    "08-network-awaiting.png",
+    "09-network-verified.png",
+    "06-power-fault.png",
+    "07-power-repairing.png",
+    "08-power-awaiting.png",
+    "09-power-verified.png",
+    "06-cooling-fault.png",
+    "07-cooling-repairing.png",
+    "08-cooling-awaiting.png",
+    "09-cooling-verified.png",
+    "10-layout-1440.png",
+    "10-layout-1280.png",
+    "10-layout-720.png",
+    "11-performance.png",
+    "12-final-overview.png"
+  ],
+  "browserVersion": "158.0.8127.89",
+  "initial": {
+    "facility": {
+      "assets": [
+        {
+          "id": "A-01",
+          "kind": "rack",
+          "name": "RACK A-01",
+          "location": "서버홀 · A열 · 1번",
+          "x": -10.7,
+          "z": -5.8,
+          "base": {
+            "gpu": 58,
+            "power": 16.4,
+            "temp": 21.4,
+            "network": 68
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "A-02",
+          "kind": "rack",
+          "name": "RACK A-02",
+          "location": "서버홀 · A열 · 2번",
+          "x": -8.979999999999999,
+          "z": -5.8,
+          "base": {
+            "gpu": 61,
+            "power": 17.5,
+            "temp": 22,
+            "network": 75
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "A-03",
+          "kind": "rack",
+          "name": "RACK A-03",
+          "location": "서버홀 · A열 · 3번",
+          "x": -7.26,
+          "z": -5.8,
+          "base": {
+            "gpu": 64,
+            "power": 18.599999999999998,
+            "temp": 22.599999999999998,
+            "network": 82
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "A-04",
+          "kind": "rack",
+          "name": "RACK A-04",
+          "location": "서버홀 · A열 · 4번",
+          "x": -5.539999999999999,
+          "z": -5.8,
+          "base": {
+            "gpu": 67,
+            "power": 19.7,
+            "temp": 23.2,
+            "network": 89
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "A-05",
+          "kind": "rack",
+          "name": "RACK A-05",
+          "location": "서버홀 · A열 · 5번",
+          "x": -3.8199999999999994,
+          "z": -5.8,
+          "base": {
+            "gpu": 70,
+            "power": 20.799999999999997,
+            "temp": 21.4,
+            "network": 96
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "A-06",
+          "kind": "rack",
+          "name": "RACK A-06",
+          "location": "서버홀 · A열 · 6번",
+          "x": -2.0999999999999996,
+          "z": -5.8,
+          "base": {
+            "gpu": 73,
+            "power": 16.4,
+            "temp": 22,
+            "network": 73
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "B-01",
+          "kind": "rack",
+          "name": "RACK B-01",
+          "location": "서버홀 · B열 · 1번",
+          "x": -10.7,
+          "z": -2.55,
+          "base": {
+            "gpu": 65,
+            "power": 17.5,
+            "temp": 22,
+            "network": 71
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "B-02",
+          "kind": "rack",
+          "name": "RACK B-02",
+          "location": "서버홀 · B열 · 2번",
+          "x": -8.979999999999999,
+          "z": -2.55,
+          "base": {
+            "gpu": 68,
+            "power": 18.599999999999998,
+            "temp": 22.599999999999998,
+            "network": 78
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "B-03",
+          "kind": "rack",
+          "name": "RACK B-03",
+          "location": "서버홀 · B열 · 3번",
+          "x": -7.26,
+          "z": -2.55,
+          "base": {
+            "gpu": 71,
+            "power": 19.7,
+            "temp": 23.2,
+            "network": 85
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "B-04",
+          "kind": "rack",
+          "name": "RACK B-04",
+          "location": "서버홀 · B열 · 4번",
+          "x": -5.539999999999999,
+          "z": -2.55,
+          "base": {
+            "gpu": 74,
+            "power": 20.799999999999997,
+            "temp": 21.4,
+            "network": 92
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "B-05",
+          "kind": "rack",
+          "name": "RACK B-05",
+          "location": "서버홀 · B열 · 5번",
+          "x": -3.8199999999999994,
+          "z": -2.55,
+          "base": {
+            "gpu": 77,
+            "power": 16.4,
+            "temp": 22,
+            "network": 69
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "B-06",
+          "kind": "rack",
+          "name": "RACK B-06",
+          "location": "서버홀 · B열 · 6번",
+          "x": -2.0999999999999996,
+          "z": -2.55,
+          "base": {
+            "gpu": 80,
+            "power": 17.5,
+            "temp": 22.599999999999998,
+            "network": 76
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "C-01",
+          "kind": "rack",
+          "name": "RACK C-01",
+          "location": "서버홀 · C열 · 1번",
+          "x": -10.7,
+          "z": 0.7000000000000002,
+          "base": {
+            "gpu": 72,
+            "power": 18.599999999999998,
+            "temp": 22.599999999999998,
+            "network": 74
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "C-02",
+          "kind": "rack",
+          "name": "RACK C-02",
+          "location": "서버홀 · C열 · 2번",
+          "x": -8.979999999999999,
+          "z": 0.7000000000000002,
+          "base": {
+            "gpu": 75,
+            "power": 19.7,
+            "temp": 23.2,
+            "network": 81
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "C-03",
+          "kind": "rack",
+          "name": "RACK C-03",
+          "location": "서버홀 · C열 · 3번",
+          "x": -7.26,
+          "z": 0.7000000000000002,
+          "base": {
+            "gpu": 78,
+            "power": 20.799999999999997,
+            "temp": 21.4,
+            "network": 88
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "C-04",
+          "kind": "rack",
+          "name": "RACK C-04",
+          "location": "서버홀 · C열 · 4번",
+          "x": -5.539999999999999,
+          "z": 0.7000000000000002,
+          "base": {
+            "gpu": 81,
+            "power": 16.4,
+            "temp": 22,
+            "network": 95
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "C-05",
+          "kind": "rack",
+          "name": "RACK C-05",
+          "location": "서버홀 · C열 · 5번",
+          "x": -3.8199999999999994,
+          "z": 0.7000000000000002,
+          "base": {
+            "gpu": 84,
+            "power": 17.5,
+            "temp": 22.599999999999998,
+            "network": 72
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "C-06",
+          "kind": "rack",
+          "name": "RACK C-06",
+          "location": "서버홀 · C열 · 6번",
+          "x": -2.0999999999999996,
+          "z": 0.7000000000000002,
+          "base": {
+            "gpu": 87,
+            "power": 18.599999999999998,
+            "temp": 23.2,
+            "network": 79
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "D-01",
+          "kind": "rack",
+          "name": "RACK D-01",
+          "location": "서버홀 · D열 · 1번",
+          "x": -10.7,
+          "z": 3.95,
+          "base": {
+            "gpu": 79,
+            "power": 19.7,
+            "temp": 23.2,
+            "network": 77
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "D-02",
+          "kind": "rack",
+          "name": "RACK D-02",
+          "location": "서버홀 · D열 · 2번",
+          "x": -8.979999999999999,
+          "z": 3.95,
+          "base": {
+            "gpu": 82,
+            "power": 20.799999999999997,
+            "temp": 21.4,
+            "network": 84
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "D-03",
+          "kind": "rack",
+          "name": "RACK D-03",
+          "location": "서버홀 · D열 · 3번",
+          "x": -7.26,
+          "z": 3.95,
+          "base": {
+            "gpu": 85,
+            "power": 16.4,
+            "temp": 22,
+            "network": 91
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "D-04",
+          "kind": "rack",
+          "name": "RACK D-04",
+          "location": "서버홀 · D열 · 4번",
+          "x": -5.539999999999999,
+          "z": 3.95,
+          "base": {
+            "gpu": 58,
+            "power": 17.5,
+            "temp": 22.599999999999998,
+            "network": 68
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "D-05",
+          "kind": "rack",
+          "name": "RACK D-05",
+          "location": "서버홀 · D열 · 5번",
+          "x": -3.8199999999999994,
+          "z": 3.95,
+          "base": {
+            "gpu": 61,
+            "power": 18.599999999999998,
+            "temp": 23.2,
+            "network": 75
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "D-06",
+          "kind": "rack",
+          "name": "RACK D-06",
+          "location": "서버홀 · D열 · 6번",
+          "x": -2.0999999999999996,
+          "z": 3.95,
+          "base": {
+            "gpu": 64,
+            "power": 19.7,
+            "temp": 21.4,
+            "network": 82
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "UPS-01",
+          "name": "UPS / PDU 01",
+          "kind": "power",
+          "x": -13.7,
+          "z": -5.3,
+          "location": "전력 설비 · A/B 이중 급전 (모식)",
+          "base": {
+            "gpu": 0,
+            "power": 8.2,
+            "temp": 22.1,
+            "network": 96
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "CRAC-01",
+          "name": "COOLING 01",
+          "kind": "cooling",
+          "x": -13.7,
+          "z": -0.6,
+          "location": "냉각 설비 · 저온 공기 공급 (모식)",
+          "base": {
+            "gpu": 0,
+            "power": 8.2,
+            "temp": 22.1,
+            "network": 96
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "CRAC-02",
+          "name": "COOLING 02",
+          "kind": "cooling",
+          "x": -13.7,
+          "z": 4.4,
+          "location": "냉각 설비 · 저온 공기 공급 (모식)",
+          "base": {
+            "gpu": 0,
+            "power": 8.2,
+            "temp": 22.1,
+            "network": 96
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "NET-01",
+          "name": "NETWORK CORE",
+          "kind": "network",
+          "x": 1.6,
+          "z": -6.6,
+          "location": "네트워크 설비 · 가상 코어 스위치",
+          "base": {
+            "gpu": 0,
+            "power": 8.2,
+            "temp": 22.1,
+            "network": 96
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        }
+      ],
+      "selectedId": "A-01",
+      "elapsed": 7.310399999999984,
+      "events": [
+        {
+          "time": 0,
+          "text": "가상 시설 초기화 완료. 장비를 선택하여 상태를 확인하세요."
+        }
+      ]
+    },
+    "renderer": {
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "width": 1560,
+      "height": 839,
+      "dpr": 1,
+      "calls": 736,
+      "triangles": 126794,
+      "geometries": 157,
+      "textures": 56,
+      "camera": [
+        26.999999999999993,
+        25.000000000000007,
+        29.999999999999996
+      ],
+      "target": [
+        -0.5,
+        0,
+        0
+      ],
+      "contextLost": false,
+      "location": "hall",
+      "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+      "layers": {
+        "network": true,
+        "cooling": true,
+        "power": true
+      },
+      "nocView": "desk",
+      "clip": [],
+      "clipSlots": 0,
+      "fog": false,
+      "cinematic": false
+    },
+    "stats": {
+      "fps": 172.26528854435833,
+      "p95FrameMs": 6.100000000000364,
+      "averageFrameMs": 5.805,
+      "gpuMs": 44.86306297435898,
+      "frameCount": 1198
+    },
+    "heap": {
+      "used": 21528604,
+      "total": 31694772,
+      "limit": 4395630592
+    },
+    "visuals": {
+      "A-01": {
+        "color": "63e4c1",
+        "selected": true,
+        "networkFlow": true
+      },
+      "A-02": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "A-03": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "A-04": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "A-05": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "A-06": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "B-01": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "B-02": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "B-03": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "B-04": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "B-05": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "B-06": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "C-01": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "C-02": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "C-03": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "C-04": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "C-05": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "C-06": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "D-01": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "D-02": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "D-03": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "D-04": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "D-05": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "D-06": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "UPS-01": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "CRAC-01": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "CRAC-02": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "NET-01": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      }
+    }
+  },
+  "systemGPU": {
+    "devices": [
+      {
+        "vendorId": 4318,
+        "deviceId": 12036,
+        "subSysId": 1098126424,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 5070",
+        "driverVendor": "NVIDIA",
+        "driverVersion": "32.0.16.1088"
+      },
+      {
+        "vendorId": 5140,
+        "deviceId": 140,
+        "subSysId": 0,
+        "revision": 0,
+        "vendorString": "",
+        "deviceString": "Microsoft Basic Render Driver",
+        "driverVendor": "",
+        "driverVersion": "10.0.26100.9818"
+      }
+    ],
+    "auxAttributes": {
+      "amdSwitchable": false,
+      "bgra8OverlaySupport": "SOFTWARE",
+      "canSupportThreadedTextureMailbox": false,
+      "directComposition": true,
+      "directMLFeatureLevel": "Not supported",
+      "directRenderingVersion": "",
+      "displayType": "ANGLE_D3D11",
+      "dx12FeatureLevel": "Not supported",
+      "glExtensions": "GL_AMD_performance_monitor GL_ANGLE_base_vertex_base_instance_shader_builtin GL_ANGLE_blob_cache GL_ANGLE_client_arrays GL_ANGLE_clip_cull_distance GL_ANGLE_copy_texture_3d GL_ANGLE_depth_texture GL_ANGLE_framebuffer_blit GL_ANGLE_framebuffer_multisample GL_ANGLE_get_serialized_context_string GL_ANGLE_get_tex_level_parameter GL_ANGLE_instanced_arrays GL_ANGLE_memory_size GL_ANGLE_multiview_multisample GL_ANGLE_pack_reverse_row_order GL_ANGLE_polygon_mode GL_ANGLE_program_binary_readiness_query GL_ANGLE_program_cache_control GL_ANGLE_provoking_vertex GL_ANGLE_renderability_validation GL_ANGLE_request_extension GL_ANGLE_robust_client_memory GL_ANGLE_shader_pixel_local_storage GL_ANGLE_shader_pixel_local_storage_coherent GL_ANGLE_stencil_texturing GL_ANGLE_texture_compression_dxt3 GL_ANGLE_texture_compression_dxt5 GL_ANGLE_texture_multisample GL_ANGLE_texture_usage GL_ANGLE_translated_shader_source GL_APPLE_clip_distance GL_ARM_rgba8 GL_CHROMIUM_bind_generates_resource GL_CHROMIUM_bind_uniform_location GL_CHROMIUM_copy_compressed_texture GL_CHROMIUM_copy_texture GL_CHROMIUM_lose_context GL_EXT_EGL_image_external_wrap_modes GL_EXT_base_instance GL_EXT_blend_func_extended GL_EXT_blend_minmax GL_EXT_clip_control GL_EXT_clip_cull_distance GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_conservative_depth GL_EXT_debug_label GL_EXT_debug_marker GL_EXT_depth_clamp GL_EXT_discard_framebuffer GL_EXT_disjoint_timer_query GL_EXT_draw_buffers GL_EXT_draw_buffers_indexed GL_EXT_draw_elements_base_vertex GL_EXT_float_blend GL_EXT_frag_depth GL_EXT_instanced_arrays GL_EXT_map_buffer_range GL_EXT_occlusion_query_boolean GL_EXT_polygon_offset_clamp GL_EXT_read_format_bgra GL_EXT_render_snorm GL_EXT_robustness GL_EXT_sRGB GL_EXT_shader_texture_lod GL_EXT_texture_border_clamp GL_EXT_texture_compression_bptc GL_EXT_texture_compression_dxt1 GL_EXT_texture_compression_rgtc GL_EXT_texture_compression_s3tc_srgb GL_EXT_texture_filter_anisotropic GL_EXT_texture_format_BGRA8888 GL_EXT_texture_mirror_clamp_to_edge GL_EXT_texture_norm16 GL_EXT_texture_rg GL_EXT_texture_storage GL_EXT_texture_type_2_10_10_10_REV GL_EXT_unpack_subimage GL_KHR_debug GL_KHR_parallel_shader_compile GL_KHR_robustness GL_NV_EGL_stream_consumer_external GL_NV_fence GL_NV_framebuffer_blit GL_NV_pack_subimage GL_NV_pixel_buffer_object GL_NV_shader_noperspective_interpolation GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_EGL_image_external_essl3 GL_OES_depth24 GL_OES_depth32 GL_OES_draw_buffers_indexed GL_OES_draw_elements_base_vertex GL_OES_element_index_uint GL_OES_fbo_render_mipmap GL_OES_get_program_binary GL_OES_mapbuffer GL_OES_packed_depth_stencil GL_OES_required_internalformat GL_OES_rgb8_rgba8 GL_OES_sample_variables GL_OES_shader_multisample_interpolation GL_OES_standard_derivatives GL_OES_surfaceless_context GL_OES_texture_border_clamp GL_OES_texture_float GL_OES_texture_float_linear GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_texture_npot GL_OES_texture_stencil8 GL_OES_texture_storage_multisample_2d_array GL_OES_vertex_array_object GL_OVR_multiview GL_OVR_multiview2 ",
+      "glImplementationParts": "(gl=egl-angle,angle=d3d11)",
+      "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1088)",
+      "glResetNotificationStrategy": 33362,
+      "glVendor": "Google Inc. (NVIDIA)",
+      "glVersion": "OpenGL ES 3.0 (ANGLE 2.1.29257 git hash: 1f6526a566c2)",
+      "glWsExtensions": "EGL_EXT_create_context_robustness EGL_ANGLE_d3d_share_handle_client_buffer EGL_ANGLE_d3d_texture_client_buffer EGL_ANGLE_surface_d3d_texture_2d_share_handle EGL_ANGLE_query_surface_pointer EGL_ANGLE_window_fixed_size EGL_ANGLE_keyed_mutex EGL_ANGLE_surface_orientation EGL_ANGLE_direct_composition EGL_NV_post_sub_buffer EGL_KHR_create_context EGL_KHR_image EGL_KHR_image_base EGL_KHR_gl_texture_2D_image EGL_KHR_gl_texture_cubemap_image EGL_KHR_gl_renderbuffer_image EGL_KHR_get_all_proc_addresses EGL_KHR_stream EGL_KHR_stream_consumer_gltexture EGL_NV_stream_consumer_gltexture_yuv EGL_ANGLE_stream_producer_d3d_texture EGL_ANGLE_create_context_webgl_compatibility EGL_CHROMIUM_create_context_bind_generates_resource EGL_CHROMIUM_sync_control EGL_EXT_pixel_format_float EGL_KHR_surfaceless_context EGL_ANGLE_display_texture_share_group EGL_ANGLE_display_semaphore_share_group EGL_ANGLE_create_context_client_arrays EGL_ANGLE_program_cache_control EGL_ANGLE_robust_resource_initialization EGL_ANGLE_create_context_extensions_enabled EGL_ANDROID_blob_cache EGL_ANDROID_recordable EGL_ANGLE_image_d3d11_texture EGL_ANGLE_create_context_backwards_compatible EGL_KHR_no_config_context EGL_KHR_create_context_no_error EGL_KHR_reusable_sync EGL_ANGLE_memory_usage_report ",
+      "glWsVendor": "Google Inc. (NVIDIA)",
+      "glWsVersion": "1.5 (ANGLE 2.1.29257 git hash: 1f6526a566c2)",
+      "inProcessGpu": false,
+      "initializationTime": 0.157416,
+      "isAsan": false,
+      "isClangCoverage": false,
+      "jpegDecodeAcceleratorSupported": false,
+      "maxMsaaSamples": "8",
+      "nv12OverlaySupport": "SOFTWARE",
+      "optimus": false,
+      "p010OverlaySupport": "SOFTWARE",
+      "passthroughCmdDecoder": true,
+      "pixelShaderVersion": "5.0",
+      "processCrashCount": 0,
+      "rgb10a2OverlaySupport": "SOFTWARE",
+      "sandboxed": false,
+      "skiaBackendType": "GraphiteDawnD3D11",
+      "subpixelFontRendering": true,
+      "supportsD3dSharedImages": true,
+      "supportsDirectML": false,
+      "supportsDx12": false,
+      "supportsOverlays": true,
+      "supportsVulkan": false,
+      "targetCpuBits": 64,
+      "vertexShaderVersion": "5.0",
+      "visibilityCallbackCallCount": 0,
+      "vulkanVersion": "Not supported",
+      "yuy2OverlaySupport": "SOFTWARE"
+    },
+    "featureStatus": {
+      "2d_canvas": "enabled",
+      "direct_rendering_display_compositor": "disabled_off_ok",
+      "gpu_compositing": "enabled",
+      "multiple_raster_threads": "enabled_on",
+      "opengl": "enabled_on",
+      "rasterization": "enabled",
+      "skia_graphite": "enabled_on",
+      "trees_in_viz": "disabled_off",
+      "video_decode": "enabled",
+      "video_encode": "enabled",
+      "webgl": "enabled",
+      "webgpu": "enabled",
+      "webnn": "disabled_off"
+    },
+    "driverBugWorkarounds": [
+      "disable_d3d11_vp9_ksvc_decoding",
+      "disable_graphite_d3d11_delay_flush",
+      "enable_webgl_timer_query_extensions",
+      "exit_on_context_lost",
+      "use_g22_topleft_color_space_for_yuv_vp",
+      "disabled_extension_GL_KHR_blend_equation_advanced",
+      "disabled_extension_GL_KHR_blend_equation_advanced_coherent"
+    ],
+    "videoDecoding": [],
+    "videoEncoding": []
+  },
+  "screen": {
+    "screen": {
+      "width": 1920,
+      "height": 1080
+    },
+    "innerWidth": 1920,
+    "innerHeight": 1080,
+    "devicePixelRatio": 1,
+    "visibility": "visible"
+  },
+  "final": {
+    "facility": {
+      "assets": [
+        {
+          "id": "A-01",
+          "kind": "rack",
+          "name": "RACK A-01",
+          "location": "서버홀 · A열 · 1번",
+          "x": -10.7,
+          "z": -5.8,
+          "base": {
+            "gpu": 58,
+            "power": 16.4,
+            "temp": 21.4,
+            "network": 68
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "A-02",
+          "kind": "rack",
+          "name": "RACK A-02",
+          "location": "서버홀 · A열 · 2번",
+          "x": -8.979999999999999,
+          "z": -5.8,
+          "base": {
+            "gpu": 61,
+            "power": 17.5,
+            "temp": 22,
+            "network": 75
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "A-03",
+          "kind": "rack",
+          "name": "RACK A-03",
+          "location": "서버홀 · A열 · 3번",
+          "x": -7.26,
+          "z": -5.8,
+          "base": {
+            "gpu": 64,
+            "power": 18.599999999999998,
+            "temp": 22.599999999999998,
+            "network": 82
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "A-04",
+          "kind": "rack",
+          "name": "RACK A-04",
+          "location": "서버홀 · A열 · 4번",
+          "x": -5.539999999999999,
+          "z": -5.8,
+          "base": {
+            "gpu": 67,
+            "power": 19.7,
+            "temp": 23.2,
+            "network": 89
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "A-05",
+          "kind": "rack",
+          "name": "RACK A-05",
+          "location": "서버홀 · A열 · 5번",
+          "x": -3.8199999999999994,
+          "z": -5.8,
+          "base": {
+            "gpu": 70,
+            "power": 20.799999999999997,
+            "temp": 21.4,
+            "network": 96
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "A-06",
+          "kind": "rack",
+          "name": "RACK A-06",
+          "location": "서버홀 · A열 · 6번",
+          "x": -2.0999999999999996,
+          "z": -5.8,
+          "base": {
+            "gpu": 73,
+            "power": 16.4,
+            "temp": 22,
+            "network": 73
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "B-01",
+          "kind": "rack",
+          "name": "RACK B-01",
+          "location": "서버홀 · B열 · 1번",
+          "x": -10.7,
+          "z": -2.55,
+          "base": {
+            "gpu": 65,
+            "power": 17.5,
+            "temp": 22,
+            "network": 71
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "B-02",
+          "kind": "rack",
+          "name": "RACK B-02",
+          "location": "서버홀 · B열 · 2번",
+          "x": -8.979999999999999,
+          "z": -2.55,
+          "base": {
+            "gpu": 68,
+            "power": 18.599999999999998,
+            "temp": 22.599999999999998,
+            "network": 78
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "B-03",
+          "kind": "rack",
+          "name": "RACK B-03",
+          "location": "서버홀 · B열 · 3번",
+          "x": -7.26,
+          "z": -2.55,
+          "base": {
+            "gpu": 71,
+            "power": 19.7,
+            "temp": 23.2,
+            "network": 85
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "B-04",
+          "kind": "rack",
+          "name": "RACK B-04",
+          "location": "서버홀 · B열 · 4번",
+          "x": -5.539999999999999,
+          "z": -2.55,
+          "base": {
+            "gpu": 74,
+            "power": 20.799999999999997,
+            "temp": 21.4,
+            "network": 92
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "B-05",
+          "kind": "rack",
+          "name": "RACK B-05",
+          "location": "서버홀 · B열 · 5번",
+          "x": -3.8199999999999994,
+          "z": -2.55,
+          "base": {
+            "gpu": 77,
+            "power": 16.4,
+            "temp": 22,
+            "network": 69
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "B-06",
+          "kind": "rack",
+          "name": "RACK B-06",
+          "location": "서버홀 · B열 · 6번",
+          "x": -2.0999999999999996,
+          "z": -2.55,
+          "base": {
+            "gpu": 80,
+            "power": 17.5,
+            "temp": 22.599999999999998,
+            "network": 76
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "C-01",
+          "kind": "rack",
+          "name": "RACK C-01",
+          "location": "서버홀 · C열 · 1번",
+          "x": -10.7,
+          "z": 0.7000000000000002,
+          "base": {
+            "gpu": 72,
+            "power": 18.599999999999998,
+            "temp": 22.599999999999998,
+            "network": 74
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "C-02",
+          "kind": "rack",
+          "name": "RACK C-02",
+          "location": "서버홀 · C열 · 2번",
+          "x": -8.979999999999999,
+          "z": 0.7000000000000002,
+          "base": {
+            "gpu": 75,
+            "power": 19.7,
+            "temp": 23.2,
+            "network": 81
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "C-03",
+          "kind": "rack",
+          "name": "RACK C-03",
+          "location": "서버홀 · C열 · 3번",
+          "x": -7.26,
+          "z": 0.7000000000000002,
+          "base": {
+            "gpu": 78,
+            "power": 20.799999999999997,
+            "temp": 21.4,
+            "network": 88
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "C-04",
+          "kind": "rack",
+          "name": "RACK C-04",
+          "location": "서버홀 · C열 · 4번",
+          "x": -5.539999999999999,
+          "z": 0.7000000000000002,
+          "base": {
+            "gpu": 81,
+            "power": 16.4,
+            "temp": 22,
+            "network": 95
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "C-05",
+          "kind": "rack",
+          "name": "RACK C-05",
+          "location": "서버홀 · C열 · 5번",
+          "x": -3.8199999999999994,
+          "z": 0.7000000000000002,
+          "base": {
+            "gpu": 84,
+            "power": 17.5,
+            "temp": 22.599999999999998,
+            "network": 72
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "C-06",
+          "kind": "rack",
+          "name": "RACK C-06",
+          "location": "서버홀 · C열 · 6번",
+          "x": -2.0999999999999996,
+          "z": 0.7000000000000002,
+          "base": {
+            "gpu": 87,
+            "power": 18.599999999999998,
+            "temp": 23.2,
+            "network": 79
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "D-01",
+          "kind": "rack",
+          "name": "RACK D-01",
+          "location": "서버홀 · D열 · 1번",
+          "x": -10.7,
+          "z": 3.95,
+          "base": {
+            "gpu": 79,
+            "power": 19.7,
+            "temp": 23.2,
+            "network": 77
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "D-02",
+          "kind": "rack",
+          "name": "RACK D-02",
+          "location": "서버홀 · D열 · 2번",
+          "x": -8.979999999999999,
+          "z": 3.95,
+          "base": {
+            "gpu": 82,
+            "power": 20.799999999999997,
+            "temp": 21.4,
+            "network": 84
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "D-03",
+          "kind": "rack",
+          "name": "RACK D-03",
+          "location": "서버홀 · D열 · 3번",
+          "x": -7.26,
+          "z": 3.95,
+          "base": {
+            "gpu": 85,
+            "power": 16.4,
+            "temp": 22,
+            "network": 91
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "D-04",
+          "kind": "rack",
+          "name": "RACK D-04",
+          "location": "서버홀 · D열 · 4번",
+          "x": -5.539999999999999,
+          "z": 3.95,
+          "base": {
+            "gpu": 58,
+            "power": 17.5,
+            "temp": 22.599999999999998,
+            "network": 68
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "D-05",
+          "kind": "rack",
+          "name": "RACK D-05",
+          "location": "서버홀 · D열 · 5번",
+          "x": -3.8199999999999994,
+          "z": 3.95,
+          "base": {
+            "gpu": 61,
+            "power": 18.599999999999998,
+            "temp": 23.2,
+            "network": 75
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "D-06",
+          "kind": "rack",
+          "name": "RACK D-06",
+          "location": "서버홀 · D열 · 6번",
+          "x": -2.0999999999999996,
+          "z": 3.95,
+          "base": {
+            "gpu": 64,
+            "power": 19.7,
+            "temp": 21.4,
+            "network": 82
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "UPS-01",
+          "name": "UPS / PDU 01",
+          "kind": "power",
+          "x": -13.7,
+          "z": -5.3,
+          "location": "전력 설비 · A/B 이중 급전 (모식)",
+          "base": {
+            "gpu": 0,
+            "power": 8.2,
+            "temp": 22.1,
+            "network": 96
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "CRAC-01",
+          "name": "COOLING 01",
+          "kind": "cooling",
+          "x": -13.7,
+          "z": -0.6,
+          "location": "냉각 설비 · 저온 공기 공급 (모식)",
+          "base": {
+            "gpu": 0,
+            "power": 8.2,
+            "temp": 22.1,
+            "network": 96
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "CRAC-02",
+          "name": "COOLING 02",
+          "kind": "cooling",
+          "x": -13.7,
+          "z": 4.4,
+          "location": "냉각 설비 · 저온 공기 공급 (모식)",
+          "base": {
+            "gpu": 0,
+            "power": 8.2,
+            "temp": 22.1,
+            "network": 96
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        },
+        {
+          "id": "NET-01",
+          "name": "NETWORK CORE",
+          "kind": "network",
+          "x": 1.6,
+          "z": -6.6,
+          "location": "네트워크 설비 · 가상 코어 스위치",
+          "base": {
+            "gpu": 0,
+            "power": 8.2,
+            "temp": 22.1,
+            "network": 96
+          },
+          "state": "normal",
+          "fault": null,
+          "repairElapsed": 0,
+          "verifiedAt": null
+        }
+      ],
+      "selectedId": "A-01",
+      "elapsed": 3.8982979999969958,
+      "events": [
+        {
+          "time": 0,
+          "text": "가상 시설 초기화 완료. 장비를 선택하여 상태를 확인하세요."
+        }
+      ]
+    },
+    "renderer": {
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "width": 1560,
+      "height": 839,
+      "dpr": 1,
+      "calls": 736,
+      "triangles": 126794,
+      "geometries": 157,
+      "textures": 56,
+      "camera": [
+        26.999999999999993,
+        25.000000000000007,
+        29.999999999999996
+      ],
+      "target": [
+        -0.5,
+        0,
+        0
+      ],
+      "contextLost": false,
+      "location": "hall",
+      "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+      "layers": {
+        "network": true,
+        "cooling": true,
+        "power": true
+      },
+      "nocView": "desk",
+      "clip": [],
+      "clipSlots": 0,
+      "fog": false,
+      "cinematic": false
+    },
+    "stats": {
+      "fps": 171.5069746169678,
+      "p95FrameMs": 6.099999999999909,
+      "averageFrameMs": 5.830666666666666,
+      "gpuMs": 14.89672685714286,
+      "frameCount": 645
+    },
+    "heap": {
+      "used": 19142614,
+      "total": 55681978,
+      "limit": 4395630592
+    },
+    "visuals": {
+      "A-01": {
+        "color": "63e4c1",
+        "selected": true,
+        "networkFlow": true
+      },
+      "A-02": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "A-03": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "A-04": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "A-05": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "A-06": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "B-01": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "B-02": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "B-03": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "B-04": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "B-05": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "B-06": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "C-01": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "C-02": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "C-03": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "C-04": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "C-05": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "C-06": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "D-01": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "D-02": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "D-03": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "D-04": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "D-05": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "D-06": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "UPS-01": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "CRAC-01": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "CRAC-02": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      },
+      "NET-01": {
+        "color": "63e4c1",
+        "selected": false,
+        "networkFlow": true
+      }
+    }
+  },
+  "cdpMetrics": {
+    "metrics": [
+      {
+        "name": "Timestamp",
+        "value": 61492.90548
+      },
+      {
+        "name": "AudioHandlers",
+        "value": 0
+      },
+      {
+        "name": "AudioWorkletProcessors",
+        "value": 0
+      },
+      {
+        "name": "Documents",
+        "value": 1
+      },
+      {
+        "name": "Frames",
+        "value": 1
+      },
+      {
+        "name": "JSEventListeners",
+        "value": 70
+      },
+      {
+        "name": "LayoutObjects",
+        "value": 326
+      },
+      {
+        "name": "MediaKeySessions",
+        "value": 0
+      },
+      {
+        "name": "MediaKeys",
+        "value": 0
+      },
+      {
+        "name": "Nodes",
+        "value": 629
+      },
+      {
+        "name": "Resources",
+        "value": 14
+      },
+      {
+        "name": "ContextLifecycleStateObservers",
+        "value": 6
+      },
+      {
+        "name": "V8PerContextDatas",
+        "value": 2
+      },
+      {
+        "name": "WorkerGlobalScopes",
+        "value": 0
+      },
+      {
+        "name": "UACSSResources",
+        "value": 0
+      },
+      {
+        "name": "RTCPeerConnections",
+        "value": 0
+      },
+      {
+        "name": "ResourceFetchers",
+        "value": 1
+      },
+      {
+        "name": "AdSubframes",
+        "value": 0
+      },
+      {
+        "name": "DetachedScriptStates",
+        "value": 0
+      },
+      {
+        "name": "ArrayBufferContents",
+        "value": 656
+      },
+      {
+        "name": "LayoutCount",
+        "value": 1272
+      },
+      {
+        "name": "RecalcStyleCount",
+        "value": 1741
+      },
+      {
+        "name": "LayoutDuration",
+        "value": 0.2161
+      },
+      {
+        "name": "RecalcStyleDuration",
+        "value": 0.078579
+      },
+      {
+        "name": "DevToolsCommandDuration",
+        "value": 0.200625
+      },
+      {
+        "name": "ScriptDuration",
+        "value": 24.462965
+      },
+      {
+        "name": "V8CompileDuration",
+        "value": 0
+      },
+      {
+        "name": "TaskDuration",
+        "value": 27.082347
+      },
+      {
+        "name": "TaskOtherDuration",
+        "value": 2.124078
+      },
+      {
+        "name": "ThreadTime",
+        "value": 22.873633
+      },
+      {
+        "name": "ProcessTime",
+        "value": 28.268897
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 16617752
+      },
+      {
+        "name": "JSHeapTotalSize",
+        "value": 51331072
+      },
+      {
+        "name": "FirstMeaningfulPaint",
+        "value": 61489.143921
+      },
+      {
+        "name": "DomContentLoaded",
+        "value": 61488.918005
+      },
+      {
+        "name": "NavigationStart",
+        "value": 61488.838857
+      }
+    ]
+  },
+  "finishedAt": "2026-12-03T21:17:48.067Z"
+}

@@ -1,0 +1,7 @@
+PASS shared UPS incident: both customers in scope, one notice reaches both, forecast shows the battery risk, both protected and reported
+PASS forecast: quick workaround vs root fix shown per job; the chosen path finishes at the forecast time
+PASS responsible handoff: ends the shift, not a resolution, fixed after engine restart; retry keeps the source bytes
+PASS neglect handoff: no scope check and no customer notice is recorded as neglect with the reason
+PASS repeated movement through every space keeps WebGL resources and the JS heap flat
+PASS no page or console errors
+phase10 QA: 6/6 passed
