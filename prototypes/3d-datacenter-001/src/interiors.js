@@ -38,6 +38,15 @@ export function createInteriors() {
   const box = (g, m, x, y, z, w, h, d) => { const mesh = new THREE.Mesh(boxGeo, m); mesh.position.set(x, y, z); mesh.scale.set(w, h, d); mesh.castShadow = mesh.receiveShadow = true; g.add(mesh); return mesh; };
   const sign = (g, text, sub, x, y, z, w = 2.4, rotY = 0, color) => { const s = new THREE.Mesh(new THREE.PlaneGeometry(w, w / 4), new THREE.MeshBasicMaterial({ map: signTexture(text, sub, color), toneMapped: false })); s.position.set(x, y, z); s.rotation.y = rotY; g.add(s); return s; };
   const tube = (g, pts, m, r = .14) => { const curve = new THREE.CurvePath(); for (let i = 1; i < pts.length; i++) curve.add(new THREE.LineCurve3(V(...pts[i - 1]), V(...pts[i]))); g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 64, r, 10, false), m)); return curve; };
+  // Issue #11 P4: shared geometries + instancing for the denser facility detail (one draw call per kind).
+  const cylGeo = new THREE.CylinderGeometry(.5, .5, 1, 16), torusGeo = new THREE.TorusGeometry(.22, .035, 8, 20), discGeo = new THREE.CylinderGeometry(.5, .5, .06, 20);
+  const faceMat = new THREE.MeshBasicMaterial({ color: 0xe8eef2, toneMapped: false }), redMat = new THREE.MeshStandardMaterial({ color: 0xb0423f, metalness: .4, roughness: .5 });
+  const Q = new THREE.Quaternion(), E = new THREE.Euler();
+  function inst(g, geo, m, list) { // list: [x, y, z, sx, sy, sz, rx = 0, ry = 0, rz = 0]
+    const mesh = new THREE.InstancedMesh(geo, m, list.length);
+    list.forEach(([x, y, z, sx, sy, sz, rx = 0, ry = 0, rz = 0], i) => mesh.setMatrixAt(i, new THREE.Matrix4().compose(V(x, y, z), Q.clone().setFromEuler(E.set(rx, ry, rz)), V(sx, sy, sz))));
+    mesh.castShadow = mesh.receiveShadow = true; g.add(mesh); return mesh;
+  }
   function shell(g) {
     box(g, mat.slab, 0, -.3, 0, 15, .5, 11); box(g, mat.floor, 0, -.02, 0, 14.6, .06, 10.6);
     for (let x = -7; x <= 7; x += 1) box(g, mat.slab, x, .015, 0, .012, .01, 10.6);
@@ -51,14 +60,37 @@ export function createInteriors() {
 
   // ---- Cooling pump room ----
   { const g = new THREE.Group(); shell(g); rooms.COOLING = g;
-    for (const [i, z] of [[0, 1.4], [1, -1.4]]) {
+    for (const [i, z] of [[0, 1.4], [1, -1.4], [2, 3.9]]) {
       box(g, mat.dark, -3.5, .2, z, 3, .3, 1.4);
       const motor = new THREE.Mesh(new THREE.CylinderGeometry(.45, .45, 1.3, 24), mat.blue); motor.rotation.z = Math.PI / 2; motor.position.set(-4.3, .85, z); motor.castShadow = true; g.add(motor);
       const volute = new THREE.Mesh(new THREE.CylinderGeometry(.6, .6, .5, 24), mat.metal); volute.rotation.x = Math.PI / 2; volute.position.set(-2.8, .9, z); g.add(volute);
       const rotor = new THREE.Group(); rotor.position.set(-5.02, .85, z); g.add(rotor); anim.cooling.rotors.push(rotor);
       for (let b = 0; b < 4; b++) { const blade = new THREE.Mesh(boxGeo, mat.metal); blade.scale.set(.04, .7, .1); blade.rotation.x = b * Math.PI / 4; rotor.add(blade); }
-      sign(g, `PUMP P-${i + 1}`, '순환 펌프', -3.5, 1.9, z + .75, 1.8);
+      sign(g, `PUMP P-${i + 1}`, i === 2 ? '예비 펌프 (대기)' : '순환 펌프', -3.5, 1.9, z + .75, 1.8, 0, i === 2 ? '#e0b067' : undefined);
     }
+    // Pump discharge valves (red handwheels), pressure gauges and the standby branch tying P-3 into the header.
+    tube(g, [[-2.2, .9, 3.9], [-.6, .9, 3.9], [-.6, .9, 1.4]], mat.supply, .12);
+    inst(g, torusGeo, redMat, [[-1.7, 1.35, 1.4, 1, 1, 1, 0, Math.PI / 2], [-1.7, 1.35, -1.4, 1, 1, 1, 0, Math.PI / 2], [-1.2, 1.35, 3.9, 1, 1, 1, 0, Math.PI / 2], [1.4, 1.45, -.6, 1, 1, 1], [-1.4, 1.45, -3.1, 1, 1, 1]]);
+    inst(g, cylGeo, mat.metal, [[-1.7, 1.12, 1.4, .05, .45, .05], [-1.7, 1.12, -1.4, .05, .45, .05], [-1.2, 1.12, 3.9, .05, .45, .05], [1.4, 1.2, -.6, .05, .5, .05], [-1.4, 1.2, -3.1, .05, .5, .05]]);
+    const gauges = [[-2.5, 1.6, 1.4], [-2.5, 1.6, -1.4], [-2.5, 1.6, 3.9], [3.6, 1.8, -1.1], [3.6, 1.8, -2.6]];
+    inst(g, discGeo, mat.dark, gauges.map(([x, y, z]) => [x, y, z, .34, 1, .34, Math.PI / 2]));
+    inst(g, discGeo, faceMat, gauges.map(([x, y, z]) => [x, y, z + .035, .28, .4, .28, Math.PI / 2]));
+    inst(g, cylGeo, mat.metal, gauges.map(([x, y, z]) => [x, (y + .9) / 2, z, .03, y - .9, .03]));
+    // Temperature sensors (TT) on supply/return headers
+    inst(g, cylGeo, mat.fiber, [[0, 1.15, .4, .06, .3, .06], [3.5, 2.25, -1.8, .06, .3, .06], [3.5, 2.65, -3.6, .06, .3, .06], [-2.2, 1.15, -2.4, .06, .3, .06]]);
+    sign(g, 'TT-01 공급 / TT-02 환수', '온도 센서 (모식)', 3.5, 3.1, -1.5, 2, 0, '#c9a443');
+    // Pipe supports under the overhead headers
+    inst(g, boxGeo, mat.dark, [[2.5, 1, -1.8, .08, 2, .08], [4.5, 1, -1.8, .08, 2, .08], [2.5, 1.2, -3.6, .08, 2.4, .08], [4.5, 1.2, -3.6, .08, 2.4, .08], [0, .45, -.6, .08, .9, .08], [-1, .45, -3.1, .08, .9, .08]]);
+    // Two air-cooled chiller modules feeding the loop, with fan discs (rotate with the pumps' demo state)
+    for (const [k, z] of [[1, 1.7], [2, 3.8]]) { box(g, mat.cabinet, 4.6, .8, z, 3, 1.6, 1.6); box(g, mat.dark, 4.6, .8, z + .81, 2.6, 1.1, .02);
+      sign(g, `CHILLER CH-${k}`, '공랭 칠러 (모식)', 4.6, 2.35, z + .4, 1.9); }
+    inst(g, discGeo, mat.metal, [[3.7, 1.64, 1.7, .8, 1, .8], [5.5, 1.64, 1.7, .8, 1, .8], [3.7, 1.64, 3.8, .8, 1, .8], [5.5, 1.64, 3.8, .8, 1, .8]]);
+    tube(g, [[3.1, .6, 1.7], [1.4, .6, 1.7], [1.4, .6, -.6]], mat.supply, .1); tube(g, [[3.1, .6, 3.8], [.6, .6, 3.8], [.6, .6, 1.4], [0, .6, 1.4]], mat.ret, .1);
+    // Expansion tank and make-up water line
+    const tank = new THREE.Mesh(cylGeo, mat.blue); tank.position.set(-.4, 1.3, -4.4); tank.scale.set(.9, 2.6, .9); tank.castShadow = true; g.add(tank);
+    sign(g, 'EXPANSION TANK', '팽창 탱크', -.4, 2.95, -3.9, 1.6);
+    // Overhead cable tray along the back wall (instanced rungs)
+    inst(g, boxGeo, mat.metal, [[0, 3.55, -4.8, 13.6, .04, .04], [0, 3.55, -4.35, 13.6, .04, .04], ...Array.from({ length: 28 }, (_, k) => [-6.6 + k * .49, 3.55, -4.58, .03, .03, .45])]);
     // plate heat exchanger
     box(g, mat.metal, 2.4, 1.2, -2.6, 1.8, 2.4, .2); box(g, mat.metal, 2.4, 1.2, -1.1, 1.8, 2.4, .2);
     const plates = new THREE.InstancedMesh(boxGeo, mat.blue, 24); for (let k = 0; k < 24; k++) plates.setMatrixAt(k, new THREE.Matrix4().compose(V(2.4, 1.2, -2.45 + k * .055), new THREE.Quaternion(), V(1.6, 2.2, .03))); g.add(plates);
@@ -99,6 +131,23 @@ export function createInteriors() {
     tube(g, [[-6.8, 3.4, -3.2], [6.6, 3.4, -3.2]], mat.fiber, .12); tube(g, [[6.6, 3.4, -3.2], [6.6, 3.4, 3.5]], mat.fiber, .12);
     sign(g, '국제 가상 회선 →', '부산 권역 육양국 · 국내망 (가상)', 4.2, 3.75, -3.1, 2.6, 0, '#c9a443');
     box(g, mat.blue, 4, .9, 1.5, 1.6, 1.8, 1.2); sign(g, 'CORE ROUTER', '코어 라우터 (모식)', 4, 2.1, 2.15, 2);
+    // Issue #11 P4: patch panels (dark port jacks) above the uplink LEDs in every cabinet
+    const jacks = []; for (let k = 0; k < 5; k++) for (let row = 0; row < 2; row++) for (let p = 0; p < 12; p++) jacks.push([-4.6 + k * 1.4 - .42 + p * .077, 2.05 + row * .12, -2.69, .05, .07, .02]);
+    inst(g, boxGeo, mat.metal, Array.from({ length: 10 }, (_, i) => [-4.6 + Math.floor(i / 2) * 1.4, 2.05 + (i % 2) * .12, -2.7, .96, .11, .01]));
+    inst(g, boxGeo, new THREE.MeshStandardMaterial({ color: 0x0b1118, metalness: .2, roughness: .7 }), jacks);
+    // Optical distribution frame (ODF) on the left wall with yellow fiber jumpers
+    box(g, mat.cabinet, -6.7, 1.3, 1, .6, 2.6, 3); sign(g, 'ODF', '광 분배반 (모식)', -6.38, 2.85, 1, 1.4, Math.PI / 2, '#c9a443');
+    inst(g, cylGeo, mat.fiber, Array.from({ length: 36 }, (_, i) => [-6.38, .6 + (i % 12) * .16, -.25 + Math.floor(i / 12) * .9 + (i % 3) * .12, .018, .5, .018, 0, 0, Math.PI / 2 * .9]));
+    // Ladder tray from the ODF to the cabinets with fiber (yellow) and copper (blue) bundles
+    inst(g, boxGeo, mat.metal, [[-1, 3.05, -1.6, 12, .04, .04], [-1, 3.05, -1, 12, .04, .04], ...Array.from({ length: 30 }, (_, k) => [-6.8 + k * .4, 3.05, -1.3, .03, .03, .6])]);
+    tube(g, [[-6.4, 2.6, 1], [-6.4, 3.12, -1.2], [4.6, 3.12, -1.2], [4.6, 2.3, -2.4]], mat.fiber, .07);
+    tube(g, [[-6.4, 2.6, .8], [-6.4, 3.12, -1.42], [3.2, 3.12, -1.42], [3.2, 2.3, -2.4]], new THREE.MeshStandardMaterial({ color: 0x3a6fb0, metalness: .2, roughness: .6 }), .07);
+    // Spine / border switch row (front), activity LEDs as one instanced mesh with per-instance colour
+    for (let k = 0; k < 3; k++) box(g, mat.dark, -3.8 + k * 1.3, 1, 2.6, 1, 2, 1);
+    ['SPINE-1', 'SPINE-2', 'BORDER'].forEach((t, k) => sign(g, t, '스위치 (모식)', -3.8 + k * 1.3, 2.25, 3.12, 1.1));
+    const act = []; for (let k = 0; k < 3; k++) for (let p = 0; p < 32; p++) act.push([-3.8 + k * 1.3 - .4 + (p % 8) * .11, .55 + Math.floor(p / 8) * .32, 3.11, .045, .035, .02]);
+    anim.network.activity = inst(g, boxGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), act);
+    anim.network.activityColor = new THREE.Color();
     anim.network.display = display(g, 3.2, 1.9, -5.15, 4, 2);
   }
   for (const [id, g] of Object.entries(rooms)) { g.visible = false; g.userData.room = id; root.add(g); }
@@ -117,7 +166,7 @@ export function createInteriors() {
       const zones = Object.entries(f.cooling), bad = zones.find(([, z]) => z.state !== 'ok'), z = bad?.[1];
       const p2 = z?.pumps['P-2'] ?? 'ON', standby = z?.pumps['P-3'] === 'ON';
       rotorAngle += 5 * dt; anim.cooling.rotors[0].rotation.x = rotorAngle;
-      p2Angle += (p2 === 'WARN' ? 1.1 : 5) * dt; anim.cooling.rotors[1].rotation.x = p2Angle;
+      p2Angle += (p2 === 'WARN' ? 1.1 : 5) * dt; anim.cooling.rotors[1].rotation.x = p2Angle; if (standby) anim.cooling.rotors[2].rotation.x = rotorAngle;
       flowPhase += (z ? (standby ? .09 : .04) : .12) * dt;
       anim.cooling.dotMat.color.setHex(z && !standby ? 0xffad5c : 0x6fe7d2);
       for (const { d, c, offset } of anim.cooling.dots) { d.visible = true; d.position.copy(anim.cooling.curves[c].getPointAt((flowPhase + offset) % 1)); }
@@ -160,6 +209,10 @@ export function createInteriors() {
   }
   function update(time, state, dt) {
     if (!current) return;
+    // Decorative switch activity (spine/border row): steady dim teal flicker, never a fault colour (faults are the uplink LEDs).
+    if (current === 'NETWORK' && anim.network.activity) { const m = anim.network.activity, c = anim.network.activityColor;
+      for (let i = 0; i < m.count; i++) { const on = Math.sin(time * (3 + (i % 7)) + i * 1.7) > .2; m.setColorAt(i, c.setHex(on ? 0x6fe7d2 : 0x1d4a45)); }
+      m.instanceColor.needsUpdate = true; }
     const f = state.game?.incident?.facilities;
     if (f) {
       // Phase 7: the engine sends a building's instruments only while the player stands in it. Until the reply to the
@@ -170,7 +223,7 @@ export function createInteriors() {
     }
     const cv = coolingView(state), pv = powerView(state), uv = upsView(state), nv = networkView(state), checks = state.ops.checks;
     if (current === 'COOLING') {
-      const speed = cv.mode === 'on' ? 5 : cv.mode === 'warn' ? 12 : 0; rotorAngle += speed * dt; for (const r of anim.cooling.rotors) r.rotation.x = rotorAngle;
+      const speed = cv.mode === 'on' ? 5 : cv.mode === 'warn' ? 12 : 0; rotorAngle += speed * dt; anim.cooling.rotors.forEach((r, i) => { if (i < 2) r.rotation.x = rotorAngle; });
       flowPhase += (cv.mode === 'on' ? .12 : cv.mode === 'warn' ? .03 : 0) * dt;
       anim.cooling.dotMat.color.setHex(cv.mode === 'warn' ? 0xffad5c : 0x6fe7d2);
       for (const { d, c, offset } of anim.cooling.dots) { d.visible = cv.mode !== 'off'; d.position.copy(anim.cooling.curves[c].getPointAt((flowPhase + offset) % 1)); }

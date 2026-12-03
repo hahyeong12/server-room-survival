@@ -29,6 +29,10 @@ try{
       const m=await page.evaluate(()=>({scrollH:document.scrollingElement.scrollHeight,innerH:innerHeight,menuScroll:(()=>{const e=document.querySelector('#menu:not([hidden])');return e?e.scrollHeight-e.clientHeight:null;})()}));
       console.log(name,tag,JSON.stringify(m));};
     if(scenes.includes('menu'))await shot('menu');
+    if(scenes.includes('rooms')){await U.click(page,'[data-new=free]');await settle(page,600);await readAllTalk(page);
+      for(const id of ['COOLING','NETWORK']){await U.places(page,'campus');await U.click(page,`[data-facility="${id}"]`);await U.click(page,'#enter-building');await page.waitForTimeout(1800);await shot(`room-${id.toLowerCase()}`);
+        console.log(id,JSON.stringify(await page.evaluate(()=>{const s=window.worldQA.snapshot();return {route:s.state?.navigation?.route??s.navigation?.route,fps:s.perf?.fps??null,calls:s.perf?.calls??s.renderer?.calls??null};})));}
+    }
     if(scenes.includes('recovery')){
       // Incident practice: diagnose, start the fix, then capture the schematic while recovering and after (engine minutes only).
       const flows={cooling:{probe:'cooling',team:'escalate_facility',fix:'standby_pump'},tor_uplink:{probe:'tor_port',team:null,fix:'reroute_uplink'},ups:{probe:'ups',team:'escalate_facility',fix:null}};
@@ -46,7 +50,7 @@ try{
         await I.until(page,g=>g.incident.records[0].state!=='recovering',5);await I.incidentTab(page,id);await shot(`rv-${kind}-after`);
         console.log(kind,'after',(await I.inc(page,id)).state,JSON.stringify(await page.evaluate(()=>[...document.querySelectorAll('[data-recovery]')].map(e=>[e.dataset.recovery,e.dataset.recoveryPhase]))));}
     }
-    if(scenes.some(s=>!['menu','recovery'].includes(s))){
+    if(scenes.some(s=>!['menu','recovery','rooms'].includes(s))){
       await U.click(page,'[data-new=free]');await settle(page,600);await readAllTalk(page);
       const g=await U.G(page);const rid=g.requests[0]?.id;
       if(scenes.includes('inbox')){await U.read(page,rid);await shot('inbox');}
