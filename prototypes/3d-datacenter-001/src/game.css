@@ -368,13 +368,19 @@ body.desk-view #workstation{top:46px!important;bottom:10px!important;left:12px!i
 body.desk-view #workstation .ws-titlebar{padding:7px 14px}
 body.desk-view .ws-tabs{padding:8px 14px 0;gap:6px}
 body.desk-view .ws-tabs button{font-size:15px;padding:9px 18px}
-body.desk-view .ws-pane{padding:12px 16px;gap:10px;font-size:14px}
+body.desk-view .ws-pane:not(.linux-pane){padding:12px 16px;gap:10px;font-size:14px}
 body.desk-view .ws-note,body.desk-view .ws-tip,body.desk-view .ws-warn{font-size:13.5px}
 body.desk-view .ws-label{font-size:13px}
 body.desk-view .ws-card>strong{font-size:15px}
 body.desk-view .terms-table{font-size:13.5px}
 body.desk-view .ws-message{font-size:13.5px;max-height:none}body.desk-view .ws-message strong{font-size:13px}
 body.desk-view .ws-row{font-size:14px;padding:8px 12px}
+/* The Linux expanded terminal keeps the Phase 8 compact chrome: the larger desk tabs would take its rows. */
+body.desk-view #workstation.ws-expanded .ws-tabs{padding:8px 12px 0;gap:4px}
+body.desk-view #workstation.ws-expanded .ws-tabs button{padding:8px 14px;font-size:14px}
+/* Short screens: the operations modes keep their Phase 8-10 compact tabs (the terminal needs the rows). */
+@media (max-height:860px){body.desk-view #workstation.ws-expanded .ws-tabs,:is(body[data-mode=global],body[data-mode=incident],body[data-mode=linux]).desk-view .ws-tabs{padding:4px 8px 0;gap:4px}body.desk-view #workstation.ws-expanded .ws-tabs button,:is(body[data-mode=global],body[data-mode=incident],body[data-mode=linux]).desk-view .ws-tabs button{padding:4px 9px;font-size:12px}}
+@media (max-height:600px){:is(body[data-mode=global],body[data-mode=incident],body[data-mode=linux]).desk-view #workstation:not(.ws-expanded){top:36px!important;bottom:3px!important}:is(body[data-mode=global],body[data-mode=incident],body[data-mode=linux]).desk-view #places,:is(body[data-mode=global],body[data-mode=incident],body[data-mode=linux]).desk-view #noc-tools{top:4px!important}}
 /* inbox: list | detail */
 .inbox-cols{display:grid;grid-template-columns:minmax(250px,34%) minmax(0,1fr);gap:12px;flex:1;min-height:0}
 .inbox-left,.inbox-right{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto;scrollbar-width:thin}
