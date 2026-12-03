@@ -33,7 +33,7 @@ async function play(seed,difficulty,ticks=12){
 }
 try{
   stack=await startStack({enginePort:8792,vitePort:5192,log:s=>console.log(s.trim())});browser=await chromium.launch(qaLaunch(['--no-first-run']));report.browserVersion=browser.version();
-  ctx=await browser.newContext({viewport:{width:1920,height:1080},reducedMotion:'reduce'});await ctx.addInitScript(()=>localStorage.setItem('srs3d.opening.seen.v1','1'),localStorage.setItem('srs3d.autotime.v1','off'));page=await ctx.newPage();page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.consoleErrors.push(m.text());});page.on('dialog',d=>d.accept());await page.goto(stack.url);await page.waitForFunction(()=>!!window.worldQA);await page.waitForTimeout(1000);
+  ctx=await browser.newContext({viewport:{width:1920,height:1080},reducedMotion:'reduce'});await ctx.addInitScript(()=>{localStorage.setItem('srs3d.opening.seen.v1','1');localStorage.setItem('srs3d.autotime.v1','off');});page=await ctx.newPage();page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.consoleErrors.push(m.text());});page.on('dialog',d=>d.accept());await page.goto(stack.url);await page.waitForFunction(()=>!!window.worldQA);await page.waitForTimeout(1000);
   let base;
   await check('seed 91 challenge: incidents happen and are all closed through the UI',async()=>{base=await play(91,'challenge');assert.ok(base.length>0);});
   await check('other seeds at the same difficulty give a different non-empty incident layout',async()=>{

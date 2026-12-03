@@ -56,8 +56,12 @@ try{
     await U.startHall(page,r.id);const g=await G(),run=g.requests.find(x=>x.id===r.id);
     assert.equal(run.stage,'running');assert.equal(run.plan,'performance');
     const slots=(await page.evaluate(()=>window.worldQA.snapshot().slots));
-    for(const part of run.allocation){const sv=slots?.servers?.find?.(s=>s.key===part.server)??slots?.[part.server];
-      report.notes.push({check:1,server:part.server,gpuSlots:part.gpuSlots,visual:sv??null});}
+    // 3D rack plates (scene.slotVisual: rack -> per-slot state) light exactly the engine's GPU slots of this job.
+    for(const part of run.allocation){const sv=slots?.[part.rack];assert.ok(Array.isArray(sv),`3D plates for ${part.rack}`);
+      const lit=sv.map((st,i)=>['mine','other'].includes(st)?i:null).filter(i=>i!==null);
+      report.notes.push({check:1,server:part.server,rack:part.rack,gpuSlots:part.gpuSlots,visual:sv});
+      for(const i of part.gpuSlots)assert.ok(['mine','other'].includes(sv[i]),`3D slot ${part.rack}#${i} lit (${sv[i]})`);
+      assert.equal(lit.length,g.servers.find(s=>s.key===part.server).slots.filter(Boolean).length,`3D lit count = ledger on ${part.rack}`);}
     const mine=g.servers.flatMap(s=>(s.slots||[]).map((o,i)=>o===run.id?`${s.key}${i}`:null).filter(Boolean)).sort();
     const want=run.allocation.flatMap(p=>p.gpuSlots.map(i=>`${p.server}${i}`)).sort();
     assert.deepEqual(mine,want,'server ledger slots = allocation');
