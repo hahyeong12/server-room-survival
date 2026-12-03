@@ -75,6 +75,7 @@
 - 자동 시간 `auto-time.js`: 엔진에 `advance_time 10`(`via:'auto'`)만 보냅니다. 초급 모드에서 작업을 돌리는 행동 성공 뒤 시작, 읽는 중 대기, 새 사건에 정지, 저장·새로고침 이월 없음. **QA는 `localStorage['srs3d.autotime.v1']='off'`로 끄고 시작**하며 Phase 4~10 QA 스크립트에 이미 반영했습니다.
 - 엔진 스냅숏 추가 필드(저장 형식 불변): 요청 `review`·`network.recoveredBy/rerouted`, 사건 `recoveryKey/recoveryTotal`, 저장 목록 `updated`.
 - 검증: `engine/tests/test_release_polish.py`, JS `tests/*.test.mjs`, 브라우저 `scripts/release-qa.mjs`(8803/5203), 보호 해시 `scripts/protect_release.py`. 기록: `docs/3d-world-expansion/RELEASE_ARCHITECTURE.md`·`QA_REPORT_RELEASE.md`·`WORK_LOG_RELEASE.md`. README 이미지는 `scripts/readme-shots.mjs`(8805/5205)+`make_gifs.py`로 실제 화면만 캡처합니다.
+- '내 모니터' 확대 스타일(`body.desk-view`)은 Linux 창(`.linux-pane`)에 적용하지 않고, 확대 터미널과 짧은 화면(≤860px)의 글로벌·사건·Linux 모드에서는 Phase 8~10의 압축 탭·여백을 유지합니다(Phase 8 확대 터미널 검사가 기준). 최종 직렬 회귀 `--tag=release-final` 14/14.
 
 ## 프로젝트 정보
 
