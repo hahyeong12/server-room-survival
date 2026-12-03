@@ -58,5 +58,5 @@ try{
   id=(await G()).incident.records[0].id;await I.ack(page,id);await U.tab(page,'linux');
   if(await page.locator('[data-linux-incident]').count())await page.selectOption('[data-linux-incident]',id);
   const input=page.locator('[data-linux-input]');await input.fill('');await input.pressSequentially('ping -c 3 10.20.0.15',{delay:15});await input.press('Enter');await settle(page,500);
-  await still('08-linux.jpg');
+  await page.waitForFunction(()=>document.getElementById('toast')?.hidden!==false,null,{timeout:10000}).catch(()=>{});await still('08-linux.jpg');
 }finally{await ctx?.close().catch(()=>{});await browser.close();await stack.stop();console.log('frames',frames);}
