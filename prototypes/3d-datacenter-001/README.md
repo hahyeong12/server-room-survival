@@ -1,4 +1,4 @@
-# 3D 데이터센터 — 서버실 생존기 3D (Phase 8)
+# 3D 데이터센터 — 서버실 생존기 3D
 
 서버실 생존기의 3D 화면입니다. **Phase 4(Issue #5)부터 기존 Python 게임 엔진(`session.GameSession`)과 연결**되어, 가상 시간·GPU/전력 원장·서버 배정·고객 조건/동의·기한·점수·서버 장애/복구를 모두 Python 엔진이 계산합니다. 3D 화면은 규칙을 복제하지 않고 엔진 결과를 보여 주며, 플레이어의 실제 조작을 엔진 행동으로 보냅니다. 구조는 [Phase 4 아키텍처](../../docs/3d-world-expansion/PHASE4_ARCHITECTURE.md), **[Phase 5 아키텍처 — 스토리 1~5장](../../docs/3d-world-expansion/PHASE5_ARCHITECTURE.md)**, **[Phase 6 아키텍처 — 글로벌 고객·교대 근무](../../docs/3d-world-expansion/PHASE6_ARCHITECTURE.md)**를 보세요.
 
@@ -16,7 +16,9 @@ Linux 저장은 `aidc_3d_linux_NNN.db`로 분리됩니다. 새 시작·실패 �
 
 ## 실행 (엔진 + 3D)
 
-Node.js·npm과 Python 3.10 이상(표준 라이브러리만 사용)이 필요합니다. Windows PowerShell에서:
+**권장:** 저장소 루트에서 `python run_game.py` 또는 VS Code **F5**(설치 확인·`npm ci`·엔진·Vite·브라우저를 한 번에, 자세한 내용은 [루트 README](../../README.md)). 아래는 이 폴더에서 직접 실행하는 방법입니다.
+
+Node.js 20.19 이상(또는 22.12 이상)·npm과 Python 3.10 이상(표준 라이브러리만 사용)이 필요합니다. Windows PowerShell에서:
 
 ```powershell
 Set-Location C:\Users\hahye\Desktop\server-room-survival\prototypes\3d-datacenter-001

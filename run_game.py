@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent
 GAME = ROOT / 'prototypes' / '3d-datacenter-001'
 VITE = GAME / 'node_modules' / 'vite' / 'bin' / 'vite.js'
 WINDOWS = os.name == 'nt'
-NODE_MIN = 18
+# Vite 7 (package.json engines): Node.js ^20.19.0 || >=22.12.0
 
 
 for _stream in (sys.stdout, sys.stderr):
@@ -57,6 +57,15 @@ def check_python():
              'VS Code 오른쪽 아래(또는 Ctrl+Shift+P → "Python: Select Interpreter")에서 3.10 이상을 고르세요.')
 
 
+def node_supported(version):
+    """Vite 7 engines: ^20.19.0 || >=22.12.0 (21.x is not supported)."""
+    try:
+        major, minor = (int(x) for x in version.lstrip('v').split('.')[:2])
+    except ValueError:
+        return False
+    return (major == 20 and minor >= 19) or (major == 22 and minor >= 12) or major >= 23
+
+
 def find_node():
     node = shutil.which('node')
     if not node:
@@ -64,12 +73,8 @@ def find_node():
              'https://nodejs.org 에서 LTS 버전을 설치한 뒤 VS Code를 다시 시작하세요.\n'
              '(설치 후에는 새 터미널에서 `node --version`이 보여야 합니다.)')
     out = subprocess.run([node, '--version'], capture_output=True, text=True).stdout.strip()
-    try:
-        major = int(out.lstrip('v').split('.')[0])
-    except ValueError:
-        major = 0
-    if major < NODE_MIN:
-        fail(f'Node.js {NODE_MIN} 이상이 필요합니다 (지금: {out or "알 수 없음"}).', 'https://nodejs.org 에서 LTS 버전을 설치하세요.')
+    if not node_supported(out):
+        fail(f'Node.js 20.19 이상(또는 22.12 이상)이 필요합니다 (지금: {out or "알 수 없음"}).', 'https://nodejs.org 에서 LTS 버전을 설치하세요.')
     return node, out
 
 

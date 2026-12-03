@@ -4,18 +4,16 @@
 
 ## 1. 실행
 
-Windows PowerShell에서:
+VS Code에서 저장소 폴더를 열고 **F5**(실행 구성 `서버실 생존기 3D 실행`)를 누르거나, 터미널에서 다음을 실행합니다. 브랜치를 바꿀 필요는 없습니다.
 
 ```powershell
 Set-Location C:\Users\hahye\Desktop\server-room-survival
-git switch experiment/3d-final-integration-phase10
-Set-Location prototypes\3d-datacenter-001
-npm.cmd ci                      # 처음 한 번
-$env:SRS_PYTHON = 'C:\Users\hahye\anaconda3\python.exe'
-npm.cmd run play
+python run_game.py        # python이 없다면: & "$env:USERPROFILE\anaconda3\python.exe" run_game.py
 ```
 
-브라우저에서 **http://127.0.0.1:5173/** 을 엽니다. 끝낼 때는 같은 터미널에서 `Ctrl+C`(엔진과 Vite가 함께 종료)입니다. 5173·8765 포트를 다른 프로그램이 쓰고 있으면 실행기가 알려 주며, 다른 프로세스를 종료하지 않습니다.
+첫 실행은 3D 패키지를 `npm ci`로 설치합니다. 엔진과 Vite가 준비되면 브라우저가 자동으로 열립니다. 끝낼 때는 디버그 중지(Shift+F5) 또는 터미널에서 `Ctrl+C`이며, 이 실행이 띄운 엔진과 Vite만 함께 종료됩니다. 8765·5173 포트를 다른 프로그램이 쓰고 있으면 비어 있는 다음 포트를 쓰고, 다른 프로세스를 종료하지 않습니다. 이전 방식(`prototypes/3d-datacenter-001`에서 `npm.cmd run play`)도 그대로 동작합니다.
+
+- **이번 정식 공개 정리(Issue #11)에서 달라진 점:** 작업을 시작하면 가상 시간이 자동으로 흐릅니다(시계 옆 [▶ 자동 진행]/[❚❚ 일시정지], 새 요청·장애·결정이 생기면 스스로 멈춤, [+10분]도 그대로). 요청 상세의 [경로 보기 · 세계 지도], 배정 계획의 좌우 분할(오른쪽 랙 GPU 슬롯 미리보기), [장비 진단]·사건 카드의 복구 모식도, 결과 탭의 실패 회고 카드가 추가됐습니다.
 
 - 저장은 `prototypes/3d-datacenter-001/saves/`에 모드별 새 파일로 만들어집니다(Git 제외). 기존 Tk 게임 저장(`aidc_game.db`, `aidc_story_slot_*.db`)은 열지 않습니다.
 - 처음 접속하면 세계 통신망 오프닝이 한 번 재생되고 모드 메뉴가 열립니다. 위쪽 [오프닝 다시 보기]로 다시 볼 수 있습니다.
