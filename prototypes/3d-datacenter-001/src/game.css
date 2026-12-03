@@ -454,3 +454,29 @@ body.auto-on #clock{box-shadow:0 0 0 1px #5fd0b466,0 0 22px #5fd0b422}
 @keyframes rv-spin{to{transform:rotate(360deg);}}
 @keyframes rv-pulse{50%{opacity:.35;}}
 @media (prefers-reduced-motion: reduce){.rv-spin,.rv-pulse,.rv-x{animation:none;}.rv-packet{display:none;}}
+
+/* ---- Issue #11 P1-3: request route modal ---- */
+.route-dialog{width:min(1180px,94vw);max-height:90vh;padding:0;border:1px solid #2f4d61;border-radius:10px;background:#0c1622;color:#d9e8f2;box-shadow:0 20px 60px #000a;}
+.route-dialog::backdrop{background:#03080dcc;}
+.rm-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #213646;}
+.rm-title{font-size:16px;font-weight:600;}
+.rm-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px;padding:12px 16px 16px;}
+.rm-map{width:100%;height:auto;max-height:62vh;border-radius:8px;background:#0a1520;}
+.rm-sea{fill:#0b1723;}.rm-land{fill:#1b2e3c;stroke:#2b4656;stroke-width:.25;}
+.rm-bg{fill:none;stroke:#2a4253;stroke-width:.5;opacity:.7;}
+.rm-site{fill:#3b5566;}
+.rm-route{fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 1.5px currentColor);}
+.rm-flow{fill:none;stroke:#e9fffb;stroke-width:.9;stroke-dasharray:2 7;stroke-linecap:round;animation:rm-flow 1.4s linear infinite;}
+@keyframes rm-flow{to{stroke-dashoffset:-9;}}
+.rm-from{fill:#f3c37b;}.rm-landing{fill:#89baff;}.rm-aidc{fill:#5fe0c8;}.rm-aidc-fault{fill:#ff657d;}.rm-aidc-repairing{fill:#f8be68;}
+.rm-label{fill:#e2eef6;font-size:4.2px;paint-order:stroke;stroke:#0b1723;stroke-width:1px;}
+.rm-side{display:flex;flex-direction:column;gap:8px;font-size:13px;}
+.rm-segs{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;}
+.rm-seg b{display:block;font-weight:500;}.rm-seg small{color:#8fa6b7;}
+.rm-seg-ok::marker{color:#5fe0c8;}.rm-seg-degraded::marker,.rm-seg-fault::marker{color:#ff657d;}.rm-seg-repairing::marker{color:#f8be68;}.rm-seg-idle::marker{color:#4b6070;}
+.rm-seg-degraded small,.rm-seg-fault small{color:#ff9a8c;}
+.rm-msg{margin:0;padding:8px;border-radius:6px;background:#132332;}
+@media (max-width:1100px){.rm-body{grid-template-columns:1fr;}}
+@media (prefers-reduced-motion: reduce){.rm-flow{animation:none;}}
+.req-route-line{display:flex;justify-content:space-between;align-items:center;gap:10px;}
+.req-route-line .route-open{white-space:nowrap;}

@@ -50,6 +50,9 @@ try{
       await U.click(page,'[data-new=free]');await settle(page,600);await readAllTalk(page);
       const g=await U.G(page);const rid=g.requests[0]?.id;
       if(scenes.includes('inbox')){await U.read(page,rid);await shot('inbox');}
+      if(scenes.includes('route')){await U.selectRow(page,rid);const c0=(await U.G(page)).clock.label;await U.click(page,`[data-route-map="${rid}"]`);await page.waitForSelector('#route-dialog[open]');await shot('route');
+        const segs=await page.evaluate(()=>[...document.querySelectorAll('#route-dialog [data-segment]')].map(x=>x.dataset.segment+':'+x.className.split(' ').pop()));
+        await page.keyboard.press('Escape');await page.waitForTimeout(300);console.log('route',JSON.stringify(segs),'open after Esc',await page.locator('#route-dialog[open]').count(),'clock',c0,'->',(await U.G(page)).clock.label);}
       if(scenes.includes('plan')){await U.planTab(page,rid);await U.click(page,'[data-plan-option="performance:1"]').catch(()=>{});await shot('plan');}
       if(scenes.includes('hall')){await U.places(page,'hall');await U.click(page,'#hall-tools [data-camera=aisle]').catch(()=>{});await page.waitForTimeout(1200);await shot('hall');
         const v=await page.evaluate(()=>(()=>{const s=window.worldQA.snapshot();return s.slots??null;})());const sel=(await U.G(page)).requests[0].selection;console.log('slots',JSON.stringify(v),'selection',JSON.stringify(sel?.slices?.map(p=>[p.server,p.gpuSlots])));}

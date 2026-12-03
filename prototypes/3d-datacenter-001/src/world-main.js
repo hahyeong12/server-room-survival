@@ -19,6 +19,7 @@ import {assessmentCard} from './career-view.js';
 import {reviewCard} from './review-card.js';
 import {createRackPreview} from './rack-preview.js';
 import {recoveryCard,requestRecovery} from './recovery-view.js';
+import {createRouteModal} from './route-modal.js';
 import {createAutoTime} from './auto-time.js';
 
 document.querySelector('#app').innerHTML=`
@@ -71,6 +72,8 @@ const descriptions={world:'한국을 중심으로 본 가상 국제망. 실제�
 const notes={world:'Natural Earth 육지 + 직접 만든 가상 망 / 실제 케이블 데이터 아님',noc:'기존 관제실 재사용 / 내 모니터 = Python 엔진 상태',campus:'자체 제작 캠퍼스·산단 재구성 / 실제 부지·조감도 아님',hall:'엔진 서버 A~D = 랙 A-01~D-01 · 나머지 20개는 장식',room:'교육용 시설 내부 모식 / 게임 규칙 미연결 시연'};
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;};
 function button(text,handler,cls='',attrs={}){const b=el('button',cls,text);b.addEventListener('click',handler);for(const [k,v]of Object.entries(attrs))b.setAttribute(k,v);return b;}
+// Issue #11: request route modal (read-only; opening it never sends an engine action).
+const routeModal=createRouteModal({el,button});
 const game=()=>store.state.game;
 function routeTitle(route){return route==='room'?`${FACILITIES[store.state.navigation.room].name} 내부`:LOCATIONS[route].title;}
 
@@ -149,7 +152,7 @@ document.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',
 document.querySelectorAll('[data-advance]').forEach(b=>b.addEventListener('click',()=>send({type:'advance_time',minutes:Number(b.dataset.advance)})));
 // Automatic time: created here (send / game exist); holds while the player reads, stops on anything to look at.
 autoTime=createAutoTime({game:()=>game(),send:(a,o)=>send(a,o),toast:(t,tone)=>toast(t,tone),onChange:()=>renderAuto(),
-  blocked:()=>document.hidden?'탭이 숨겨져 있음':!menu.hidden()?'메뉴를 보는 중':$('screen-dialog').open?'결과 화면':$('help').open?'플레이 안내':!$('talk').hidden?'선배 대화':openingActive?'오프닝':pending>0?'엔진 응답 대기':document.activeElement?.matches?.('#workstation input,#workstation textarea,#workstation select,#panel input,#panel select')?'입력 중':''});
+  blocked:()=>document.hidden?'탭이 숨겨져 있음':!menu.hidden()?'메뉴를 보는 중':$('screen-dialog').open?'결과 화면':routeModal.isOpen()?'경로 지도':$('help').open?'플레이 안내':!$('talk').hidden?'선배 대화':openingActive?'오프닝':pending>0?'엔진 응답 대기':document.activeElement?.matches?.('#workstation input,#workstation textarea,#workstation select,#panel input,#panel select')?'입력 중':''});
 $('auto-toggle').addEventListener('click',()=>autoTime.toggle());$('auto-speed').addEventListener('click',()=>autoTime.speed());
 $('time-more').addEventListener('click',()=>{const box=$('time-more-box'),open=box.hidden;box.hidden=!open;$('time-more').setAttribute('aria-expanded',String(open));});
 $('opening-skip').addEventListener('click',()=>finishOpening('skipped'));$('opening-replay').addEventListener('click',()=>startOpening());
@@ -404,7 +407,7 @@ function paneInbox(body,g,r){
   if(!r){right.append(el('p','ws-note','왼쪽 목록에서 요청을 고르세요.'));return;}
   body=right;
   const card=el('div','ws-card req-detail');
-  card.append(el('div','ws-label',`요청 #${r.id} · ${placeName(r)} · ${r.terms.priority||''}`));
+  const lab=el('div','ws-label req-route-line');lab.append(el('span','',`요청 #${r.id} · ${placeName(r)} · ${r.terms.priority||''}`),button('경로 보기 · 세계 지도',()=>routeModal.open(g,r),'link route-open',{'data-route-map':String(r.id)}));card.append(lab);
   const tl=deadlineBar(g,r);if(tl)card.append(tl);
   if(r.job){const who=el('p','ws-note job-line');who.dataset.job=r.job.type;who.textContent=`${r.client.industry} · ${r.job.label}: ${r.job.what}`;card.append(who);}
   if(r.hint){const h=el('p','ws-tip mentor-hint',`선배: ${r.hint}`);h.dataset.hint=String(r.id);card.append(h);}

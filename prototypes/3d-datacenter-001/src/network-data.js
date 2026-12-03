@@ -88,3 +88,21 @@ export function focusPath(state) {
   const p = all.find(x => x.focus) || all[0];
   return p ? pathStatus(p) : null;
 }
+
+// Issue #11: one request's virtual route as ordered display segments, customer side first:
+// metro access (if any) -> sea corridors -> Korean landing station -> domestic backbone -> Ulsan AIDC.
+// Domestic sites: access -> domestic backbone -> AIDC. Pure data for the route modal; nothing here is a real cable.
+export function routeSegments(code) {
+  const site = siteOf(code), route = routeOf(code);
+  if (!site || !route) return null;
+  const aidc = [CATALOG.aidc.lon, CATALOG.aidc.lat], out = [];
+  const from = [site.lon, site.lat];
+  for (const leg of route.legs) {
+    if (leg.kind === 'land') out.push({ id: 'access', kind: 'land', name: `${site.city} 도시권 접속망 (가상)`, points: leg.points });
+    else out.push({ id: 'sea', kind: 'sea', name: leg.name || '가상 해저 구간', points: leg.points });
+  }
+  const landing = route.landing ? { id: route.landing, ...LANDING[route.landing] } : null;
+  const start = landing ? landing.lonLat : (out.at(-1)?.points.at(-1) ?? from);
+  out.push({ id: 'backbone', kind: 'land', name: landing ? `국내 지상망 (${landing.name.replace(/ \(가상\)$/, '')} → 울산)` : '국내 지상망 (→ 울산)', points: [start, aidc] });
+  return { code, site: { id: site.id, city: site.city, country: site.countryName ?? site.country, lonLat: from }, landing, aidc, domestic: route.domestic, segments: out };
+}
