@@ -17,6 +17,8 @@ let browser,stack;
 async function check(name,fn){if(only&&!name.includes(only))return;const t=Date.now();try{await fn();report.checks.push({name,pass:true,ms:Date.now()-t});console.log(`PASS ${name}`);}catch(e){report.checks.push({name,pass:false,error:e.message});console.log(`FAIL ${name}: ${e.message.split('\n')[0]}`);}}
 async function open({width=1920,height=1080,dpr=1,opening=false}={}){
   const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr});
+  // Release polish: these checks click each 10 minutes themselves, so automatic time stays off.
+  await ctx.addInitScript(()=>{try{localStorage.setItem('srs3d.autotime.v1','off');}catch{}});
   if(!opening)await ctx.addInitScript(()=>{try{localStorage.setItem('srs3d.opening.seen.v1','1');}catch{}});
   const page=await ctx.newPage();page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.consoleErrors.push(m.text());});
   page.on('dialog',d=>d.accept());
@@ -182,6 +184,7 @@ try{
 
   await check('free mode runs the existing free rules (time-based arrivals) from the menu',async()=>{
     const {ctx,page}=await open();await page.waitForSelector('[data-new=free]');await startMode(page,'free');let s=await S(page);assert.equal(s.game.mode,'free');
+    if(await page.locator('#time-more-box[hidden]').count())await clickSel(page,'#time-more');   // +30/+60 live behind the ⋯ button since release polish
     for(let i=0;i<3;i++)await clickSel(page,'[data-advance="30"]');s=await S(page);assert.equal(s.game.clock.label,'D1 10:30');assert.ok(s.game.requests.length>=2,'new requests arrived over time');
     await ctx.close();
   });

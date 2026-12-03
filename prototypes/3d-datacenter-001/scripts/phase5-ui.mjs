@@ -77,7 +77,7 @@ export async function startInHall(page, rid) {
   const after = await req(page, rid); assert.ok(after.allocation.length, `request #${rid} started on the engine`); return after;
 }
 export async function job(page, rid, mode, index = 0) { await drainScreens(page); await readAllTalk(page); await readRequest(page, rid); await choosePlan(page, rid, mode, index); return startInHall(page, rid); }
-export async function advance(page, minutes = 10) { await click(page, `[data-advance="${minutes}"]`); }
+export async function advance(page, minutes = 10) { if (minutes !== 10 && await page.locator("#time-more-box[hidden]").count()) await page.locator("#time-more").click(); await click(page, `[data-advance="${minutes}"]`); }
 export async function advanceUntil(page, test, { minutes = 10, limit = 40, onEach } = {}) {
   for (let i = 0; i < limit; i++) { if (await test(await S(page))) return true; await advance(page, minutes); if (onEach) await onEach(); }
   assert.ok(await test(await S(page)), 'virtual time reached the expected state'); return true;

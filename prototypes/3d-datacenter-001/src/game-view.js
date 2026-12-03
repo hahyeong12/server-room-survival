@@ -70,7 +70,7 @@ const STORY_ACTIONS = Object.freeze({
   request: ['요청 확인', '내 모니터 요청함에서 새 요청서를 열어 조건을 읽으세요.'],
   preview: ['배정 결정', '내 모니터 [배정 계획]에서 고객 조건에 맞는 배정안을 고르세요.'],
   allocation: ['현장 시작', '서버동 01에서 배정안의 서버 랙을 골라 작업을 시작하세요.'],
-  time: ['작업 진행', '위쪽 [⏩] 시간 버튼으로 작업을 끝까지 진행하세요.'],
+  time: ['작업 진행', '위쪽 [+10분 · ▶ 자동 진행] 시간 버튼으로 작업을 끝까지 진행하세요.'],
   complete: ['장 클리어', '이번 장의 업무를 모두 마쳤습니다. 결과를 확인하세요.'],
   closed: ['요청 종료', '요청이 정상 완료되지 않았습니다. 결과와 재도전 방법을 확인하세요.'],
 });
@@ -151,3 +151,28 @@ export function slotView(game, focusRid, parts = null) {
       planGpu: p?.gpu || 0, planPower: p?.power || 0, slots };
   });
 }
+
+// ---------- Release polish P2: automatic virtual time ----------
+// The engine alone moves time (advance_time 10). Automatic play only repeats that request on a timer and stops as
+// soon as the engine reports something the player must look at. This decides that from two engine snapshots.
+const STOP_STAGES = Object.freeze({ hw_fault: '서버 장애 경보', net_fault: '네트워크 경보', incident: '사건 경보', failed: '작업 실패', done: '작업 완료', rejected: '요청 종료' });
+export function autoPauseReason(prev, next) {
+  if (!next) return '게임이 열려 있지 않습니다';
+  if (prev && prev.id !== next.id) return '다른 저장을 열었습니다';
+  if (!next.canAdvance) return '진행 중인 작업이 없습니다';
+  const before = new Map((prev?.requests || []).map(r => [r.id, r]));
+  const arrived = (next.requests || []).filter(r => !before.has(r.id));
+  if (prev && arrived.length) return `새 고객 요청 도착 · #${arrived.map(r => r.id).join(', #')}`;
+  for (const r of next.requests || []) {
+    const b = before.get(r.id);
+    if (b && b.stage !== r.stage && STOP_STAGES[r.stage]) return `요청 #${r.id} · ${STOP_STAGES[r.stage]}`;
+  }
+  const recs = new Map((prev?.incident?.records || []).map(x => [x.id, x.state]));
+  for (const x of next.incident?.records || []) if (recs.get(x.id) !== x.state && ['alert', 'monitoring', 'failed'].includes(x.state)) return `${x.id} · ${x.state === 'alert' ? '새 경보' : x.state === 'monitoring' ? '복구 확인 필요' : '대응 종료'}`;
+  if (next.global?.done && !prev?.global?.done) return '근무 결과 확인';
+  if (next.story?.done && !prev?.story?.done) return '장 결과 확인';
+  return '';
+}
+// Modes where a started job runs on by itself. Incident, Linux and senior shifts keep manual time unless the player
+// turns automatic play on: diagnosing under the clock is part of those evaluations.
+export function autoStartsIn(game) { return !!game && !['incident', 'incident_practice', 'linux', 'linux_practice', 'senior'].includes(game.mode); }

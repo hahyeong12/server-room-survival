@@ -23,7 +23,7 @@ async function check(name,fn){if(only&&!name.includes(only))return;const t=Date.
   report.checks.push({name,pass:false,error:e.stack?.split('\n').slice(0,4).join(' | '),failShot:shotName,state});console.log(`FAIL ${name}: ${e.message.split('\n')[0]}`);}}
 async function open({width=1920,height=1080,dpr=1}={}){
   const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr});
-  await ctx.addInitScript(()=>{try{localStorage.setItem('srs3d.opening.seen.v1','1');}catch{}});
+  await ctx.addInitScript(()=>{try{localStorage.setItem('srs3d.opening.seen.v1','1'),localStorage.setItem('srs3d.autotime.v1','off');}catch{}});
   const page=await ctx.newPage();currentPage=page;page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.consoleErrors.push(m.text());});
   page.on('dialog',d=>d.accept());
   await page.goto(stack.url,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>!!window.worldQA);await page.waitForTimeout(1200);

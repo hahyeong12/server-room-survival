@@ -6,7 +6,7 @@ const out=process.argv.find(x=>x.startsWith('--out='))?.slice(6)||'.';const type
 const stack=await startStack({enginePort:8797,vitePort:5197});const browser=await chromium.launch({executablePath:CHROME,headless:false,args:['--window-size=1920,1080']});
 const errors=[];
 try{
-  const ctx=await browser.newContext({viewport:{width:1920,height:1080}});await ctx.addInitScript(()=>{try{localStorage.setItem('srs3d.opening.seen.v1','1');}catch{}});
+  const ctx=await browser.newContext({viewport:{width:1920,height:1080}});await ctx.addInitScript(()=>{try{localStorage.setItem('srs3d.opening.seen.v1','1'),localStorage.setItem('srs3d.autotime.v1','off');}catch{}});
   const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   await page.goto(stack.url);await page.waitForFunction(()=>!!window.worldQA);await page.waitForTimeout(1200);
   await page.waitForSelector('[data-incident-practice]');await page.selectOption('[data-incident-practice]',type);await U.click(page,'[data-new=incident_practice]');await page.waitForTimeout(800);

@@ -35,6 +35,12 @@ try{
       if(scenes.includes('plan')){await U.planTab(page,rid);await U.click(page,'[data-plan-option="performance:1"]').catch(()=>{});await shot('plan');}
       if(scenes.includes('hall')){await U.places(page,'hall');await U.click(page,'#hall-tools [data-camera=aisle]').catch(()=>{});await page.waitForTimeout(1200);await shot('hall');
         const v=await page.evaluate(()=>(()=>{const s=window.worldQA.snapshot();return s.slots??null;})());const sel=(await U.G(page)).requests[0].selection;console.log('slots',JSON.stringify(v),'selection',JSON.stringify(sel?.slices?.map(p=>[p.server,p.gpuSlots])));}
+      if(scenes.includes('auto')){
+        // Start the chosen plan at its first rack; automatic time should begin on its own (engine clock only).
+        await U.startHall(page,rid);const t0=(await U.G(page)).clock.label;await page.waitForTimeout(7000);
+        const g1=await U.G(page);console.log('auto',t0,'->',g1.clock.label,'progress',g1.requests[0].progress,'stage',g1.requests[0].stage,'canAdvance',g1.canAdvance,'state',await page.locator('#auto-state').textContent(),'talk',await page.locator('#talk:not([hidden])').count(),'dlg',await page.locator('#screen-dialog[open]').count(),'log',JSON.stringify(await page.evaluate(()=>window.worldQA.snapshot().actions?.slice?.(-3)??null)));
+        await shot('auto-hall');await U.places(page,'noc');await shot('auto-desk');
+      }
     }
     await ctx.close();
   }

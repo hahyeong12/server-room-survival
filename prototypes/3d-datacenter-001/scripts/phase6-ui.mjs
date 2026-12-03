@@ -80,4 +80,4 @@ export async function drainJobs(page) {
   }
   return (await S(page)).screens.open;
 }
-export async function advance(page, minutes = 10) { await click(page, `[data-advance="${minutes}"]`); return drainJobs(page); }
+export async function advance(page, minutes = 10) { if (minutes !== 10 && await page.locator("#time-more-box[hidden]").count()) await page.locator("#time-more").click(); await click(page, `[data-advance="${minutes}"]`); return drainJobs(page); }

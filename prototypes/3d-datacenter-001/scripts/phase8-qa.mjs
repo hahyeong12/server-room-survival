@@ -21,7 +21,7 @@ const shot=async name=>{await page.screenshot({path:join(out,name)});report.scre
 async function check(name,fn){if(only&&!name.includes(only))return;const t=Date.now();try{await fn();report.checks.push({name,pass:true,ms:Date.now()-t});console.log(`PASS ${name}`);}catch(e){try{await shot(`FAIL-${report.checks.length}.png`);}catch{}report.checks.push({name,pass:false,error:e.stack});console.log(`FAIL ${name}: ${e.message}`);throw e;}}
 async function open({width=1920,height=1080,dpr=1}={}){
   ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr,reducedMotion:'reduce',permissions:['clipboard-read','clipboard-write']});
-  await ctx.addInitScript(()=>localStorage.setItem('srs3d.opening.seen.v1','1'));
+  await ctx.addInitScript(()=>localStorage.setItem('srs3d.opening.seen.v1','1'),localStorage.setItem('srs3d.autotime.v1','off'));
   page=await ctx.newPage();page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.consoleErrors.push(m.text());});
   page.on('dialog',d=>d.accept());await page.goto(stack.url);await page.waitForFunction(()=>!!window.worldQA);await page.waitForTimeout(800);
 }

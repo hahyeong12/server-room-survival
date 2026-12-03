@@ -18,11 +18,12 @@ import {createLinuxPane} from './linux-pane.js';
 import {assessmentCard} from './career-view.js';
 import {reviewCard} from './review-card.js';
 import {createRackPreview} from './rack-preview.js';
+import {createAutoTime} from './auto-time.js';
 
 document.querySelector('#app').innerHTML=`
 <header class="topbar"><a class="brand" href="#noc"><span class="brand-icon">▤</span><span>SERVER ROOM<span class="brand-sub">SURVIVAL / ULSAN AIDC</span></span></a>
 <div class="mode-badge" id="mode-badge">게임 선택 전</div>
-<div id="clock" aria-label="가상 시각과 시간 진행"><span class="clock-label">가상 시각</span><strong id="clock-time">—</strong><span class="time-btns"><button data-advance="10" title="가상 시간 10분 진행">⏩ +10분</button><button data-advance="30">+30분</button><button data-advance="60">+60분</button></span></div>
+<div id="clock" aria-label="가상 시각과 시간 진행"><span class="clock-label">가상 시각</span><strong id="clock-time">—</strong><span class="time-btns"><button data-advance="10" title="가상 시간 10분 진행">+10분</button><button id="auto-toggle" data-auto aria-pressed="false" title="작업이 진행되는 동안 엔진에 10분씩 자동으로 진행을 요청합니다">▶ 자동 진행</button><button id="auto-speed" data-auto-speed title="자동 진행 속도 (10분당 3초 / 1.5초)">1×</button><button id="time-more" aria-expanded="false" title="더 긴 시간 한 번에 진행">⋯</button><span id="time-more-box" hidden><button data-advance="30">+30분</button><button data-advance="60">+60분</button></span></span><span id="auto-state" aria-live="polite"></span></div>
 <div class="top-right"><button id="menu-open">메뉴 · 모드</button><button id="opening-replay">오프닝 다시 보기</button><button id="help-open">플레이 안내</button></div></header>
 <div class="routebar"><button id="back" aria-label="상위 공간으로 복귀">← 상위 공간</button><nav id="breadcrumbs" aria-label="현재 위치"></nav><span class="route-note">이동·카메라·조회는 시간·자원·점수를 바꾸지 않습니다</span></div>
 <main>
@@ -54,14 +55,15 @@ document.querySelector('#app').innerHTML=`
 <div id="menu" hidden role="dialog" aria-label="모드 선택"></div>
 <div id="opening" hidden><div id="opening-fade"></div><div class="opening-top"><span class="mode-badge">가상 세계 · 실제 회선 아님</span><button id="opening-skip">건너뛰기 · Esc</button></div><div class="opening-caption"><span id="opening-step"></span><h2 id="opening-title"></h2><p id="opening-sub"></p><div class="opening-progress"><i id="opening-bar"></i></div></div></div>
 <dialog id="screen-dialog"><div id="screen-slot"></div></dialog>
-<dialog id="help"><button id="help-close" aria-label="안내 닫기">닫기</button><span class="eyebrow">플레이 안내</span><h2>모든 진행은 화면 속 실제 조작으로 합니다.</h2><ol><li>요청은 <b>내 모니터</b>(관제동 · 내 자리)의 요청함에 도착합니다. 세계지도에는 실제로 도착한 요청의 경로만 빛납니다.</li><li>[배정 계획]에서 고객 조건에 맞는 배정안을 고르고, <b>서버동 01</b>에서 그 배정안의 서버 랙(A-01~D-01)을 골라 시작합니다.</li><li>위쪽 시계 옆 [⏩] 버튼이 가상 시간을 진행합니다. 장애가 나면 [장비 진단]으로 근거를 보고 대응합니다.</li><li>캠퍼스 건물: 한 번 클릭 = 정보, 두 번 클릭(또는 Enter) = 내부. [← 상위 공간]으로 돌아옵니다.</li></ol><p>규칙(시간·GPU/전력·고객 동의·기한·점수·장애)은 기존 Python 게임 엔진이 계산합니다. 3D 화면은 그 결과를 보여 줍니다. 고객·회선·수치는 교육용 가상 데이터입니다.</p><p>3D 화면: 드래그 회전 · 우클릭 이동 · 휠 확대 · W/A/S/D 이동 · F 초점.</p></dialog>`;
+<dialog id="help"><button id="help-close" aria-label="안내 닫기">닫기</button><span class="eyebrow">플레이 안내</span><h2>모든 진행은 화면 속 실제 조작으로 합니다.</h2><ol><li>요청은 <b>내 모니터</b>(관제동 · 내 자리)의 요청함에 도착합니다. 세계지도에는 실제로 도착한 요청의 경로만 빛납니다.</li><li>[배정 계획]에서 고객 조건에 맞는 배정안을 고르고, <b>서버동 01</b>에서 그 배정안의 서버 랙(A-01~D-01)을 골라 시작합니다.</li><li>위쪽 시계 옆 [+10분 · ▶ 자동 진행] 버튼이 가상 시간을 진행합니다. 장애가 나면 [장비 진단]으로 근거를 보고 대응합니다.</li><li>캠퍼스 건물: 한 번 클릭 = 정보, 두 번 클릭(또는 Enter) = 내부. [← 상위 공간]으로 돌아옵니다.</li></ol><p>규칙(시간·GPU/전력·고객 동의·기한·점수·장애)은 기존 Python 게임 엔진이 계산합니다. 3D 화면은 그 결과를 보여 줍니다. 고객·회선·수치는 교육용 가상 데이터입니다.</p><p>3D 화면: 드래그 회전 · 우클릭 이동 · 휠 확대 · W/A/S/D 이동 · F 초점.</p></dialog>`;
 
 const $=id=>document.getElementById(id),store=createWorldStore(),api=createEngineClient();
 const GAME_KEY='srs3d.game.v1';
 let scene,lastViewKey=null,frame=0,lastTime=performance.now(),lastPerf=0,perfOpen=false,reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let openingActive=false,openingStart=0,openingResult=null,openingLocation=null,transitTimer=0,toastTimer=0;
 let gameId=null,engine={online:null,message:''},pending=0;
-const ui={tab:'inbox',plans:{},planLoading:{},diagnosis:{},conversation:{},talkPage:0,talkKey:'',talkClosed:'',filter:'open',sort:'arrival'};
+let autoTime=null;   // created after send() (Issue #11 P2)
+const ui={shownProgress:{},tab:'inbox',plans:{},planLoading:{},diagnosis:{},conversation:{},talkPage:0,talkKey:'',talkClosed:'',filter:'open',sort:'arrival'};
 const actionLog=[];
 const frameTimes=[],gpuTimes=[];let stats={fps:0,p95FrameMs:0,gpuMs:null};
 const descriptions={world:'한국을 중심으로 본 가상 국제망. 실제로 도착한 요청의 경로만 빛납니다.',campus:'건물을 한 번 누르면 정보, 두 번 누르면 내부로 들어갑니다.',noc:'요청을 받고, 배정을 계획하고, 장애를 진단하고, 결과를 확인하는 내 자리.',hall:'배정한 엔진 서버(1번 열 A-01~D-01)를 직접 찾아 작업을 시작하는 현장.',room:'시설의 기능을 보는 작은 작업 공간 (교육용 모식).'};
@@ -84,7 +86,7 @@ async function send(action,{quiet=false}={}){
   if(res.game){store.setGame(res.game);}
   if(!res.ok){toast(res.message+(res.hint?` · ${res.hint}`:''),'hint');store.setNotice(res.message);}
   else{if(res.hint)toast(res.hint,'hint');else if(res.message&&!quiet)toast(res.message);if(res.message||res.hint)store.setNotice(res.hint||res.message);}
-  screens.afterAction(before,game(),action,res);coach.afterAction(action,res);renderBusy();
+  screens.afterAction(before,game(),action,res);coach.afterAction(action,res);autoTime?.afterAction(before,game(),action,res);renderBusy();
   return res;
 }
 function setEngine(online,message=''){engine={online,message};$('engine-status').textContent=online?'Python 엔진 연결됨 (session.GameSession)':`엔진 미연결 · ${message||'npm run play 로 실행'}`;$('engine-status').dataset.online=String(!!online);}
@@ -96,7 +98,7 @@ async function openGame(snapshotOrId){
   if(gameId&&gameId!==res.game.id)api.close(gameId);
   gameId=res.game.id;try{sessionStorage.setItem(GAME_KEY,gameId);}catch{/* reload resume is a convenience only */}
   ui.plans={};ui.planLoading={};ui.diagnosis={};ui.conversation={};ui.tab='inbox';ui.talkPage=0;ui.talkClosed='';ui.forecast={};ui.handoffOpen=false;
-  screens.reset(res.game);store.setGame(res.game);
+  autoTime?.reset();screens.reset(res.game);store.setGame(res.game);
   // Restore the place the engine journey last recorded; restoring is not a new navigation.
   const route=res.game.journey?.route||'noc';store.state.navigation.nocView='desk';store.navigate(route);history.replaceState(null,'',`#${route}`);
   menu.hide();return true;
@@ -144,6 +146,11 @@ $('ceiling-toggle').addEventListener('click',e=>{const on=e.currentTarget.getAtt
 $('motion-toggle').addEventListener('click',e=>{reducedMotion=!reducedMotion;e.currentTarget.setAttribute('aria-pressed',String(reducedMotion));});
 document.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));scene.setLayer(b.dataset.layer,on);}));
 document.querySelectorAll('[data-advance]').forEach(b=>b.addEventListener('click',()=>send({type:'advance_time',minutes:Number(b.dataset.advance)})));
+// Automatic time: created here (send / game exist); holds while the player reads, stops on anything to look at.
+autoTime=createAutoTime({game:()=>game(),send:(a,o)=>send(a,o),toast:(t,tone)=>toast(t,tone),onChange:()=>renderAuto(),
+  blocked:()=>document.hidden?'탭이 숨겨져 있음':!menu.hidden()?'메뉴를 보는 중':$('screen-dialog').open?'결과 화면':$('help').open?'플레이 안내':!$('talk').hidden?'선배 대화':openingActive?'오프닝':pending>0?'엔진 응답 대기':document.activeElement?.matches?.('#workstation input,#workstation textarea,#workstation select,#panel input,#panel select')?'입력 중':''});
+$('auto-toggle').addEventListener('click',()=>autoTime.toggle());$('auto-speed').addEventListener('click',()=>autoTime.speed());
+$('time-more').addEventListener('click',()=>{const box=$('time-more-box'),open=box.hidden;box.hidden=!open;$('time-more').setAttribute('aria-expanded',String(open));});
 $('opening-skip').addEventListener('click',()=>finishOpening('skipped'));$('opening-replay').addEventListener('click',()=>startOpening());
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&openingActive){e.preventDefault();finishOpening('skipped');return;}
@@ -247,7 +254,10 @@ function requestSummary(){
   if(r.site)root.append(el('div','req-terms',`${placeName(r)} · ${r.client.industry} · ${r.job.label}`));
   root.append(el('div','req-terms',`원래 요청 · ${termsLine(r)}`));
   if(r.planLabel&&r.allocation.length)root.append(el('div','req-terms',`실행 중 · ${r.planLabel} · GPU ${r.gpu} / 전력 ${r.power}${r.plan!==r.conditions?.requestedMode?' (원래 요청과 다른 모드: 고객 허용·동의 범위)':''}`));
-  const track=el('div','progress-track'),bar=el('i');bar.style.width=`${r.progress}%`;track.append(bar);root.append(track);
+  // The bar glides from the last engine value to the new one (never past what the engine reported).
+  const track=el('div','progress-track'),bar=el('i'),was=ui.shownProgress[r.id];bar.style.width=`${was??r.progress}%`;track.append(bar);root.append(track);
+  if(was!=null&&was!==r.progress)requestAnimationFrame(()=>{bar.style.width=`${r.progress}%`;});ui.shownProgress[r.id]=r.progress;
+  track.dataset.progress=String(r.progress);
   const t=engineTotals(g),fault=(g.servers||[]).find(s=>s.state!=='HEALTHY');
   const chips=el('div','status-chips');
   chips.append(el('span','',`진행 ${Math.round(r.progress)}%`),el('span','',`GPU ${t.gpu} · 전력 ${t.power}`),el('span',fault?'bad':'',fault?`Server ${fault.key} ${fault.state}`:'서버 정상'));root.append(chips);
@@ -264,7 +274,7 @@ function contextCard(){
     root.append(facilityCard(nav.facility,state));
     const enter=button(nav.facility==='NOC'?'내 자리로 들어가기':nav.facility==='HALL-01'?'서버동 01로 들어가기':'내부로 들어가기',()=>enterFacility(nav.facility,'button'),'',{id:'enter-building',title:'건물을 두 번 클릭하거나 3D 화면에서 Enter'});root.append(enter,el('p','card-tip','팁: 건물을 두 번 클릭(또는 Enter)하면 내부로 들어갑니다.'));
   }else if(route==='noc'){
-    root.append(el('p','card-line','내 모니터: 요청함 · 배정 계획 · 장비 진단 · 결과. 시간은 위쪽 시계 옆 [⏩]로 진행합니다.'));
+    root.append(el('p','card-line','내 모니터: 요청함 · 배정 계획 · 장비 진단 · 결과. 시간은 위쪽 시계 옆 [+10분 · ▶ 자동 진행]로 진행합니다.'));
     const t=el('div','chip-row');t.append(button('내 자리',()=>store.setNocView('desk'),nav.nocView==='desk'?'active':'',{'data-noc-view':'desk'}),button('관제실 전체',()=>store.setNocView('overview'),nav.nocView==='overview'?'active':'',{'data-noc-view':'overview'}));root.append(t);
   }else if(route==='hall'){
     root.append(rackCard());
@@ -521,6 +531,16 @@ function renderHeader(){
   $('clock-time').textContent=g?.clock.label??'—';
   if(g?.senior)$('mode-badge').textContent=`${g.senior.role} · 선임 평가 ${g.global.shift}/2`;
   for(const b of document.querySelectorAll('[data-advance]')){b.disabled=!g||!g.canAdvance;b.title=!g?'게임을 시작하세요':!g.canAdvance?'진행 중인 작업이 없습니다 · 먼저 작업을 시작하세요':`가상 시간 ${b.dataset.advance}분 진행`;}
+  renderAuto();
+}
+// Automatic time controls: label, pressed state and why it is holding / stopped (engine decides everything else).
+function renderAuto(){
+  const g=game(),v=autoTime?.view(),t=$('auto-toggle'),sp=$('auto-speed'),s=$('auto-state');if(!t||!v)return;
+  t.disabled=!g||(!g.canAdvance&&!v.on);t.textContent=v.on?'❚❚ 일시정지':'▶ 자동 진행';t.setAttribute('aria-pressed',String(v.on));t.classList.toggle('on',v.on);
+  sp.textContent=`${v.speed}×`;sp.disabled=!g;document.body.classList.toggle('auto-on',v.on);
+  s.textContent=v.on?(v.hold?`자동 대기 · ${v.hold}`:`자동 진행 · 10분/${v.stepMs/1000}초`):v.reason&&g?.canAdvance?`정지 · ${v.reason}`:'';
+  s.dataset.state=v.on?(v.hold?'hold':'run'):'off';
+  document.documentElement.style.setProperty('--auto-step',`${v.on?v.stepMs:400}ms`);
 }
 function renderStrip(){
   const g=game(),j=g?.journey;

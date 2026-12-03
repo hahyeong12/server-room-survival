@@ -25,7 +25,7 @@ export async function drain(page) {
   }
   return (await S(page)).screens.open;
 }
-export async function advance(page, minutes = 10) { await click(page, `[data-advance="${minutes}"]`); return drain(page); }
+export async function advance(page, minutes = 10) { if (minutes !== 10 && await page.locator("#time-more-box[hidden]").count()) await page.locator("#time-more").click(); await click(page, `[data-advance="${minutes}"]`); return drain(page); }
 export async function incidentTab(page, id) {
   await drain(page);
   if ((await S(page)).state.navigation.route !== 'noc') await places(page, 'noc');

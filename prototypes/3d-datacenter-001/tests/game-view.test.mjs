@@ -85,3 +85,18 @@ test('slot view lays one engine option over the ledger without inventing servers
   const bad=slotView(S.tutorial_hw_fault,focusRequest(S.tutorial_hw_fault).id);assert.ok(bad.find(s=>s.key==='A').slots.every(x=>x.state==='fault'));
   assert.equal(ownerColor(1),ownerColor(9));assert.notEqual(ownerColor(1),ownerColor(2));assert.equal(ownerColor(null),null);
 });
+
+// Issue #11 P2: automatic time stops on what the engine reports, never on a timer of its own.
+import {autoPauseReason,autoStartsIn} from '../src/game-view.js';
+test('automatic time pauses for new requests, faults, finished jobs and missing work',()=>{
+  const run=S.tutorial_running;
+  assert.equal(autoPauseReason(run,structuredClone(run)),'','nothing changed: keep going');
+  const arrived=structuredClone(run);arrived.requests.push({...structuredClone(run.requests[0]),id:99,stage:'incoming'});
+  assert.match(autoPauseReason(run,arrived),/새 고객 요청 도착 · #99/);
+  assert.match(autoPauseReason(run,S.tutorial_hw_fault),/서버 장애 경보/);
+  const done=structuredClone(S.tutorial_done);done.canAdvance=true;assert.match(autoPauseReason(run,done),/작업 완료/);
+  const idle=structuredClone(run);idle.canAdvance=false;assert.equal(autoPauseReason(run,idle),'진행 중인 작업이 없습니다');
+  assert.equal(autoPauseReason(run,null),'게임이 열려 있지 않습니다');
+  assert.ok(autoStartsIn({mode:'story'}));assert.ok(autoStartsIn({mode:'global'}));
+  for(const m of ['incident','incident_practice','linux','linux_practice','senior'])assert.ok(!autoStartsIn({mode:m}),m);
+});

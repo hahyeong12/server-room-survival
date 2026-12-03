@@ -423,3 +423,12 @@ body.desk-view .plan-left .mode-list{grid-template-columns:1fr 1fr}
 .dl-mark.recv small{left:0}.dl-mark.now small{left:-6px;top:-20px}.dl-mark.exp small,.dl-mark.due small{right:0}
 .dl-mark.recv small,.dl-mark.now small{transform:none!important}.dl-mark.due small,.dl-mark.exp small{transform:none!important}
 body.desk-view #toast{top:auto!important;bottom:22px!important}
+/* ---------- Release polish P2: automatic time ---------- */
+.time-btns #auto-toggle{min-width:104px}.time-btns #auto-toggle.on{background:#1f4a3f;border-color:#5fd0b4;color:#c9fff0}
+.time-btns #auto-speed,.time-btns #time-more{padding-left:9px;padding-right:9px}
+#time-more-box{display:inline-flex;gap:4px}#time-more-box[hidden]{display:none}
+#auto-state{display:block;font-size:11px;color:#8fb1c6;min-height:13px;margin-left:6px;white-space:nowrap}
+#auto-state[data-state=run]{color:#8ff0cf}#auto-state[data-state=hold]{color:#ffcf8a}
+.progress-track i{transition:width var(--auto-step,400ms) linear}
+body.auto-on #clock{box-shadow:0 0 0 1px #5fd0b466,0 0 22px #5fd0b422}
+@media (prefers-reduced-motion:reduce){.progress-track i{transition:none}}

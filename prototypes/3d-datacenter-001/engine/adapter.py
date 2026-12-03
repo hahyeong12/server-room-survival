@@ -986,7 +986,8 @@ class Game:
         if not self.can_advance():
             raise ActionError('진행 중인 작업이 없습니다. 먼저 배정안으로 작업을 시작하세요.',
                               '요청 확인 → 배정 계획 → 서버동에서 작업 시작')
-        self.journey.record('engine', self._minute(), name='advance_time', minutes=minutes)
+        self.journey.record('engine', self._minute(), name='advance_time', minutes=minutes,
+                            **({'auto': True} if a.get('via') == 'auto' else {}))
         injected = self._tutorial_director()
         s.advance_time(minutes)
         return {'info': f'{minutes}분 진행 · 현재 {s.time_label}', 'fault': injected}
