@@ -1,7 +1,10 @@
 __pycache__/
 *.py[cod]
 .venv/
-.vscode/
+.vscode/*
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
 aidc_game.db
 aidc_game.db-journal
 aidc_game.db-*

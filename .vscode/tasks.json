@@ -1,0 +1,17 @@
+{
+  // Terminal > Run Task… > "서버실 생존기 3D 실행" (uses the Python interpreter selected in VS Code).
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "서버실 생존기 3D 실행",
+      "type": "process",
+      "command": "${command:python.interpreterPath}",
+      "args": ["${workspaceFolder}/run_game.py"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": false,
+      "problemMatcher": [],
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "group": { "kind": "build", "isDefault": true }
+    }
+  ]
+}

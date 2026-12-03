@@ -1,0 +1,37 @@
+{
+  // F5 / Run and Debug: the first configuration is the default. It starts the 3D game (Python engine + Vite)
+  // through run_game.py and opens the browser. Stop (Shift+F5) ends only the processes the launcher started.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "서버실 생존기 3D 실행",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_game.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "subProcess": false
+    },
+    {
+      "name": "서버실 생존기 3D 실행 (브라우저 열지 않음)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/run_game.py",
+      "args": ["--no-browser"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true,
+      "subProcess": false
+    },
+    {
+      "name": "기존 2D(Tkinter) 버전 실행",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/main.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "justMyCode": true
+    }
+  ]
+}
