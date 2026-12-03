@@ -480,3 +480,9 @@ body.auto-on #clock{box-shadow:0 0 0 1px #5fd0b466,0 0 22px #5fd0b422}
 @media (prefers-reduced-motion: reduce){.rm-flow{animation:none;}}
 .req-route-line{display:flex;justify-content:space-between;align-items:center;gap:10px;}
 .req-route-line .route-open{white-space:nowrap;}
+/* Issue #11: with saves listed the menu must still fit — track cards take the remaining height and scroll inside. */
+.menu-body>*{min-height:0}
+.menu-v2 .mode-grid.track{grid-auto-rows:minmax(0,1fr);min-height:0}
+@media (max-height:820px){.menu-v2 .mode-grid.base .mode-saves{max-height:46px}}
+#menu{grid-template-rows:minmax(0,100%)}
+@media (max-height:600px){#menu{grid-template-rows:auto}}
