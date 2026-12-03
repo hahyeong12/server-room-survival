@@ -68,6 +68,14 @@
 - 검증: `tests/test_phase10_rules.py`, `engine/tests/test_phase10_adapter.py`, 브라우저 `scripts/phase10-qa.mjs`(기본 headless, 8793/5193), 직렬 회귀 `scripts/phase10-regression.mjs --tag=이름`(`SRS_QA_HEADLESS=1`로 Phase 4~9 QA도 headless). 기록: `docs/3d-world-expansion/PHASE10_ARCHITECTURE.md`·`QA_REPORT_PHASE10.md`·`WORK_LOG_PHASE10.md`·`PHASE10_REQUIREMENTS_AUDIT.md`·`FIRST_PLAY_GUIDE.md`.
 - 사용자 플레이 평가 결과 없이 다음 Phase로 진행하지 않습니다.
 
+## 정식 공개 정리 인계 (Issue #11)
+
+- `experiment/3d-release-polish` (Claude Code). 기준 Phase 10 `d7a131f`. 기본 실행은 3D: 루트 `run_game.py`(Python ≥3.10, Node 20.19+/22.12+, 필요 시 `npm ci`, 빈 포트 선택, Windows Job Object로 자기 자식만 정리, `npm.cmd` 직접 실행)와 VS Code F5(`.vscode/launch.json` 첫 구성). 2D Tk(`main.py`)는 같은 엔진을 쓰며 유지하고, 마지막 2D 상태는 `archive/tk-2d-final`.
+- 화면 추가는 모두 **조회 전용**입니다: 배정안 캐시 키 `planKey`(고객 답변 뒤 반드시 재조회), 실패 회고 `engine/review.py`(코칭 `none`은 결과 뒤에만), 경로 모달 `route-modal.js`, 랙 미리보기 `rack-preview.js`·3D 슬롯 판(`slotView`), 복구 모식도 `recovery-view.js`(원인 판단 전 그리지 않음, 사후 확인 전 100% 막대 없음).
+- 자동 시간 `auto-time.js`: 엔진에 `advance_time 10`(`via:'auto'`)만 보냅니다. 초급 모드에서 작업을 돌리는 행동 성공 뒤 시작, 읽는 중 대기, 새 사건에 정지, 저장·새로고침 이월 없음. **QA는 `localStorage['srs3d.autotime.v1']='off'`로 끄고 시작**하며 Phase 4~10 QA 스크립트에 이미 반영했습니다.
+- 엔진 스냅숏 추가 필드(저장 형식 불변): 요청 `review`·`network.recoveredBy/rerouted`, 사건 `recoveryKey/recoveryTotal`, 저장 목록 `updated`.
+- 검증: `engine/tests/test_release_polish.py`, JS `tests/*.test.mjs`, 브라우저 `scripts/release-qa.mjs`(8803/5203), 보호 해시 `scripts/protect_release.py`. 기록: `docs/3d-world-expansion/RELEASE_ARCHITECTURE.md`·`QA_REPORT_RELEASE.md`·`WORK_LOG_RELEASE.md`. README 이미지는 `scripts/readme-shots.mjs`(8805/5205)+`make_gifs.py`로 실제 화면만 캡처합니다.
+
 ## 프로젝트 정보
 
 - 프로젝트명: 서버실 생존기 (Server Room Survival)
