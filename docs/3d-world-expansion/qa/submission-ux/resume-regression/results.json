@@ -1,0 +1,20 @@
+{
+  "tag": "resume-regression",
+  "startedAt": "2026-12-04T09:08:54.378Z",
+  "checks": [
+    {
+      "name": "release",
+      "code": 1,
+      "pass": false,
+      "ms": 108103,
+      "total": 7,
+      "errors": []
+    }
+  ],
+  "failure": "Error: release failed; inspect C:\\Users\\hahye\\Desktop\\server-room-survival\\docs\\3d-world-expansion\\qa\\submission-ux\\resume-regression\n    at run (file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/submission-regression.mjs:24:18)\n    at async file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/submission-regression.mjs:33:5",
+  "finishedAt": "2026-12-04T09:10:42.483Z",
+  "summary": {
+    "pass": 0,
+    "total": 1
+  }
+}

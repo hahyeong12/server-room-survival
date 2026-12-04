@@ -1,0 +1,359 @@
+{
+  "issue": 6,
+  "mode": "Chrome headed / Playwright CDP / isolated contexts / isolated engine+saves (temporary)",
+  "checks": [
+    {
+      "name": "regular story chapters 1 -> 5 through the real UI, engine restart + resume after every chapter, graduation",
+      "pass": true,
+      "ms": 187210
+    },
+    {
+      "name": "chapter 2 failure through the UI: original conditions in a row are late → senior feedback → retry in a new slot (source unchanged)",
+      "pass": true,
+      "ms": 27560
+    },
+    {
+      "name": "chapter 3 failure: three wrong responses → failed card → retry; responses before the diagnosis are not offered",
+      "pass": true,
+      "ms": 19649
+    },
+    {
+      "name": "chapter 4 failure: repair on the tight deadline is late → chapter failed (no next chapter) → retry; impossible migration refused",
+      "pass": true,
+      "ms": 39458
+    },
+    {
+      "name": "chapter practice from the menu is a separate save: no campaign, no next chapter, free stage choice in the Lab",
+      "pass": true,
+      "ms": 8233
+    },
+    {
+      "name": "layout 1366x768: talk, tabs, time, diagnosis responses, Lab controls and terminal reachable without page scroll",
+      "pass": true,
+      "ms": 14688
+    },
+    {
+      "name": "layout 150% of 1920x1080 (emulated): talk, tabs, time, diagnosis responses, Lab controls and terminal reachable without page scroll",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: 150% of 1920x1080 (emulated): #clock [data-advance=\"10\"] {\"r\":[665,0,718,58],\"inPane\":true,\"top\":\"\"} |     at need (file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/phase5-qa.mjs:321:63) |     at async file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/phase5-qa.mjs:323:7 |     at async check (file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/phase5-qa.mjs:21:91)",
+      "failShot": "fail-7.png",
+      "state": {
+        "step": "t_structure",
+        "dialogue": {
+          "event": "t_structure",
+          "seen": true,
+          "pages": [
+            [
+              "mentor",
+              "교육 담당자 · 선배 엔지니어",
+              "기초 교육을 마쳤네요. 관제실 운영에는 이제 익숙해졌을 거예요."
+            ],
+            [
+              "mentor",
+              "교육 담당자 · 선배 엔지니어",
+              "오늘부터는 심화 연수예요. 버튼 너머 시스템 내부를 다섯 단계로 깊이 들여다볼 거예요."
+            ],
+            [
+              "system",
+              "시스템 · AIDC 운영 알림",
+              "연수용 고객 요청이 접수됩니다. 배정하고 시간을 진행해 장애가 발생하면 [연수 · Lab] 탭에서 Stage 1을 시작하세요."
+            ],
+            [
+              "mentor",
+              "교육 담당자 · 선배 엔지니어",
+              "지금까지는 내 모니터 [진단] 탭에서 장애를 처리했죠. 이제 장비가 실제로 어떻게 연결되어 있는지 살펴볼 차례예요."
+            ],
+            [
+              "player",
+              "나 · 신입 엔지니어",
+              "고객 단말, 라우터, 게이트웨이, 서버… 선으로 이어진 길을 따라가 보면 되겠네요."
+            ]
+          ]
+        },
+        "screen": null,
+        "clock": "D1 17:50",
+        "route": "noc",
+        "actions": [
+          {
+            "t": 2187,
+            "clock": "D1 17:50",
+            "action": {
+              "type": "checkpoint",
+              "id": "aidc_story_slot_001",
+              "chapter": "lab"
+            },
+            "ok": true,
+            "message": "",
+            "hint": "",
+            "step": null
+          },
+          {
+            "t": 4617,
+            "clock": "D1 17:50",
+            "action": {
+              "type": "mark_dialogue",
+              "event": "t_structure"
+            },
+            "ok": true,
+            "message": "",
+            "hint": "",
+            "step": null
+          }
+        ]
+      }
+    },
+    {
+      "name": "layout 1920x1080: talk, tabs, time, diagnosis responses, Lab controls and terminal reachable without page scroll",
+      "pass": true,
+      "ms": 14938
+    },
+    {
+      "name": "WebGL resources and heap stay flat while cycling every space three times in one page",
+      "pass": true,
+      "ms": 22571
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "screenshots": [
+    "ch1-clear.png",
+    "ch2-compare.png",
+    "ch2-plan-impacts.png",
+    "ch2-hall-two-customers.png",
+    "ch2-clear.png",
+    "ch3-a-world-symptom.png",
+    "ch3-a-diagnosis.png",
+    "ch3-network-room.png",
+    "ch3-a-recovered-card.png",
+    "ch3-b-world-symptom.png",
+    "ch3-b-diagnosis.png",
+    "ch3-b-recovered-card.png",
+    "ch3-clear.png",
+    "ch4-a-hall-fault.png",
+    "ch4-a-diagnosis.png",
+    "ch4-a-card.png",
+    "ch4-b-hall-fault.png",
+    "ch4-b-diagnosis.png",
+    "ch4-b-card.png",
+    "ch4-clear.png",
+    "ch5-stage1.png",
+    "ch5-stage2.png",
+    "ch5-stage3.png",
+    "ch5-stage4.png",
+    "ch5-stage5-verified.png",
+    "graduation.png",
+    "ch2-failure-feedback.png",
+    "ch3-failed-card.png",
+    "ch4-failed.png",
+    "practice-lab-terminal.png",
+    "layout-1366x768@1-lab.png",
+    "layout-1920x1080@1-lab.png"
+  ],
+  "chapters": [
+    {
+      "label": "ch1 clear",
+      "id": "aidc_story_slot_001",
+      "clock": "D1 10:30",
+      "chapter": "제1장 — 첫 근무",
+      "state": "cleared",
+      "result": 100,
+      "gpuUsed": 0,
+      "servers": "A:HEALTHY B:HEALTHY C:HEALTHY D:HEALTHY",
+      "campaign": "제1장:cleared 제2장:available 제3장:locked 제4장:locked 제5장:locked"
+    },
+    {
+      "label": "ch2 clear",
+      "id": "aidc_story_slot_001",
+      "clock": "D1 12:30",
+      "chapter": "제2장 — 한정된 자원",
+      "state": "cleared",
+      "result": "두 고객 모두 기한 내 완료",
+      "gpuUsed": 0,
+      "servers": "A:HEALTHY B:HEALTHY C:HEALTHY D:HEALTHY",
+      "campaign": "제1장:cleared 제2장:cleared 제3장:available 제4장:locked 제5장:locked"
+    },
+    {
+      "label": "ch3 clear",
+      "id": "aidc_story_slot_001",
+      "clock": "D1 15:20",
+      "chapter": "제3장 — 끊어진 연결",
+      "state": "cleared",
+      "result": "두 장애 모두 원인에 맞게 복구하고 정상 완료",
+      "gpuUsed": 0,
+      "servers": "A:HEALTHY B:HEALTHY C:HEALTHY D:HEALTHY",
+      "campaign": "제1장:cleared 제2장:cleared 제3장:cleared 제4장:available 제5장:locked"
+    },
+    {
+      "label": "ch4 clear",
+      "id": "aidc_story_slot_001",
+      "clock": "D1 17:50",
+      "chapter": "제4장 — 서버실의 경보",
+      "state": "cleared",
+      "result": "두 장애 모두 기한 내 정상 완료",
+      "gpuUsed": 0,
+      "servers": "A:HEALTHY B:HEALTHY C:HEALTHY D:HEALTHY",
+      "campaign": "제1장:cleared 제2장:cleared 제3장:cleared 제4장:cleared 제5장:available"
+    },
+    {
+      "label": "ch5 clear",
+      "id": "aidc_story_slot_001",
+      "clock": "D1 18:20",
+      "chapter": "제5장 — 홀로 선 엔지니어",
+      "state": "cleared",
+      "result": null,
+      "gpuUsed": 4,
+      "servers": "A:HEALTHY B:HEALTHY C:HEALTHY D:HEALTHY",
+      "campaign": "제1장:cleared 제2장:cleared 제3장:cleared 제4장:cleared 제5장:cleared"
+    }
+  ],
+  "resumes": [
+    {
+      "label": "after ch1",
+      "id": "aidc_story_slot_001",
+      "clock": "D1 10:30",
+      "chapter": "제1장 — 첫 근무",
+      "state": "cleared",
+      "next": "제2장 — 한정된 자원"
+    },
+    {
+      "label": "after ch2",
+      "id": "aidc_story_slot_001",
+      "clock": "D1 12:30",
+      "chapter": "제2장 — 한정된 자원",
+      "state": "cleared",
+      "next": "제3장 — 끊어진 연결"
+    },
+    {
+      "label": "after ch3",
+      "id": "aidc_story_slot_001",
+      "clock": "D1 15:20",
+      "chapter": "제3장 — 끊어진 연결",
+      "state": "cleared",
+      "next": "제4장 — 서버실의 경보"
+    },
+    {
+      "label": "after ch4",
+      "id": "aidc_story_slot_001",
+      "clock": "D1 17:50",
+      "chapter": "제4장 — 서버실의 경보",
+      "state": "cleared",
+      "next": "제5장 — 홀로 선 엔지니어"
+    },
+    {
+      "label": "after ch5",
+      "id": "aidc_story_slot_001",
+      "clock": "D1 18:20",
+      "chapter": "제5장 — 홀로 선 엔지니어",
+      "state": "cleared",
+      "next": null
+    }
+  ],
+  "retries": [
+    {
+      "chapter": "2",
+      "from": "aidc_story_slot_002",
+      "to": "aidc_story_slot_003",
+      "reason": "late",
+      "clock": "D1 10:30"
+    },
+    {
+      "chapter": "3",
+      "from": "aidc_story_slot_004",
+      "to": "aidc_story_slot_005",
+      "reason": "NETWORK RECOVERY FAILED",
+      "clock": "D1 12:30"
+    },
+    {
+      "chapter": "3b",
+      "from": "aidc_story_slot_006",
+      "to": "aidc_story_slot_007",
+      "reason": "repair late",
+      "clock": "D1 15:20"
+    }
+  ],
+  "performance": [
+    {
+      "label": "ch1 start (noc)",
+      "fps": 236.8,
+      "p95": 4.3,
+      "heapMiB": 35.9,
+      "geometries": 42,
+      "textures": 26,
+      "calls": 229
+    },
+    {
+      "label": "ch2 hall",
+      "fps": 231.5,
+      "p95": 4.3,
+      "heapMiB": 41.9,
+      "geometries": 170,
+      "textures": 62,
+      "calls": 777
+    },
+    {
+      "label": "ch3 world",
+      "fps": 230,
+      "p95": 4.3,
+      "heapMiB": 35.8,
+      "geometries": 551,
+      "textures": 94,
+      "calls": 229
+    },
+    {
+      "label": "ch4 hall",
+      "fps": 233,
+      "p95": 4.3,
+      "heapMiB": 33.6,
+      "geometries": 170,
+      "textures": 62,
+      "calls": 229
+    }
+  ],
+  "resources": [
+    {
+      "label": "start",
+      "geometries": 42,
+      "textures": 26
+    },
+    {
+      "label": "after campaign",
+      "geometries": 168,
+      "textures": 62
+    },
+    {
+      "label": "space cycles",
+      "cycles": [
+        {
+          "geometries": 536,
+          "textures": 83,
+          "heap": 41884889,
+          "fps": 236.07176581680812
+        },
+        {
+          "geometries": 536,
+          "textures": 83,
+          "heap": 49525870,
+          "fps": 235.2941176470588
+        },
+        {
+          "geometries": 536,
+          "textures": 83,
+          "heap": 56921174,
+          "fps": 235.2941176470588
+        }
+      ]
+    }
+  ],
+  "startedAt": "2026-12-04T09:14:45.494Z",
+  "url": "http://127.0.0.1:5175/",
+  "browserVersion": "158.0.8127.89",
+  "checkpoints": [
+    "aidc_checkpoint_aidc_story_slot_001_ch1.db",
+    "aidc_checkpoint_aidc_story_slot_001_ch2.db",
+    "aidc_checkpoint_aidc_story_slot_001_ch3.db",
+    "aidc_checkpoint_aidc_story_slot_001_ch3b.db",
+    "aidc_checkpoint_aidc_story_slot_001_chlab.db"
+  ],
+  "finishedAt": "2026-12-04T09:20:25.672Z",
+  "pass": false
+}

@@ -1,0 +1,64 @@
+{
+  "tag": "claude-regression-2",
+  "startedAt": "2026-12-04T09:47:41.950Z",
+  "checks": [
+    {
+      "name": "release",
+      "code": 0,
+      "pass": true,
+      "ms": 98478,
+      "total": 7,
+      "errors": []
+    },
+    {
+      "name": "linux-practice",
+      "code": 0,
+      "pass": true,
+      "ms": 116917,
+      "total": 10,
+      "errors": []
+    },
+    {
+      "name": "story",
+      "code": 0,
+      "pass": true,
+      "ms": 331641,
+      "total": 9,
+      "errors": []
+    },
+    {
+      "name": "phase10",
+      "code": 0,
+      "pass": true,
+      "ms": 157017,
+      "total": 6,
+      "errors": []
+    },
+    {
+      "name": "adapter",
+      "code": 0,
+      "pass": true,
+      "ms": 15838,
+      "errors": []
+    },
+    {
+      "name": "javascript",
+      "code": 0,
+      "pass": true,
+      "ms": 167,
+      "errors": []
+    },
+    {
+      "name": "build",
+      "code": 0,
+      "pass": true,
+      "ms": 1067,
+      "errors": []
+    }
+  ],
+  "finishedAt": "2026-12-04T09:59:43.081Z",
+  "summary": {
+    "pass": 7,
+    "total": 7
+  }
+}

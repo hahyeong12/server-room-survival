@@ -1,0 +1,8 @@
+PASS 1 rejected alternative keeps the original plan selectable and startable; 3D slots = engine allocation
+PASS 2 expired request shows the engine failure review (beginner level) in the result tab
+PASS 3 plan options differ and the rack preview / selection match the engine option
+PASS 4 automatic time: start, hold on menu/route map, stop on a new request, reload off, double-click books once
+PASS 5 route modal is read-only: lit segments, Esc closes, no action and no clock change
+PASS 6 recovery schematic follows engine minutes (cooling practice) and shows no 100% before verification
+PASS 7 layouts: no page scroll for the menu and the monitor (with saves listed)
+release QA 7/7 · console errors 0

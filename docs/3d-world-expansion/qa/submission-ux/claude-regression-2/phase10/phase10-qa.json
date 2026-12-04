@@ -1,0 +1,615 @@
+{
+  "phase": 10,
+  "kind": "phase10",
+  "headless": true,
+  "checks": [
+    {
+      "name": "shared UPS incident: both customers in scope, one notice reaches both, forecast shows the battery risk, both protected and reported",
+      "pass": true,
+      "ms": 42444
+    },
+    {
+      "name": "forecast: quick workaround vs root fix shown per job; the chosen path finishes at the forecast time",
+      "pass": true,
+      "ms": 18733
+    },
+    {
+      "name": "responsible handoff: ends the shift, not a resolution, fixed after engine restart; retry keeps the source bytes",
+      "pass": true,
+      "ms": 20203
+    },
+    {
+      "name": "neglect handoff: no scope check and no customer notice is recorded as neglect with the reason",
+      "pass": true,
+      "ms": 9262
+    },
+    {
+      "name": "repeated movement through every space keeps WebGL resources and the JS heap flat",
+      "pass": true,
+      "ms": 61494
+    },
+    {
+      "name": "no page or console errors",
+      "pass": true,
+      "ms": 0
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "commands": [],
+  "actions": [
+    {
+      "id": "INC-F1",
+      "action": "planned_pause",
+      "rid": 1,
+      "result": "pause"
+    },
+    {
+      "id": "INC-F1",
+      "action": "planned_pause",
+      "rid": 2,
+      "result": "pause"
+    },
+    {
+      "id": "INC-F1",
+      "action": "escalate_facility",
+      "result": "fix"
+    }
+  ],
+  "shifts": [],
+  "layouts": [
+    {
+      "label": "forecast",
+      "width": 1366,
+      "height": 768,
+      "dpr": 1,
+      "boxes": [
+        {
+          "selector": "[data-forecast=\"INC-F1\"] table",
+          "x": 38,
+          "y": 317,
+          "w": 940,
+          "h": 229,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": true,
+          "pageScroll": false
+        },
+        {
+          "selector": "[data-forecast-run=\"INC-F1\"]",
+          "x": 915,
+          "y": 288,
+          "w": 63,
+          "h": 24,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": false,
+          "pageScroll": false
+        }
+      ]
+    },
+    {
+      "label": "forecast",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "boxes": [
+        {
+          "selector": "[data-forecast=\"INC-F1\"] table",
+          "x": 38,
+          "y": 496,
+          "w": 1464,
+          "h": 229,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": true,
+          "pageScroll": false
+        },
+        {
+          "selector": "[data-forecast-run=\"INC-F1\"]",
+          "x": 1439,
+          "y": 467,
+          "w": 63,
+          "h": 24,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": false,
+          "pageScroll": false
+        }
+      ]
+    },
+    {
+      "label": "forecast",
+      "width": 1280,
+      "height": 720,
+      "dpr": 1.5,
+      "boxes": [
+        {
+          "selector": "[data-forecast=\"INC-F1\"] table",
+          "x": 38,
+          "y": 293,
+          "w": 854,
+          "h": 229,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": true,
+          "pageScroll": false
+        },
+        {
+          "selector": "[data-forecast-run=\"INC-F1\"]",
+          "x": 829,
+          "y": 264,
+          "w": 63,
+          "h": 24,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": false,
+          "pageScroll": false
+        }
+      ]
+    },
+    {
+      "label": "forecast",
+      "width": 911,
+      "height": 512,
+      "dpr": 1.5,
+      "boxes": [
+        {
+          "selector": "[data-forecast=\"INC-F1\"] table",
+          "x": 38,
+          "y": 139,
+          "w": 545,
+          "h": 373,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": true,
+          "pageScroll": false
+        },
+        {
+          "selector": "[data-forecast-run=\"INC-F1\"]",
+          "x": 520,
+          "y": 314,
+          "w": 63,
+          "h": 24,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": true,
+          "pageScroll": false
+        }
+      ]
+    },
+    {
+      "label": "goal-shortcut",
+      "width": 1366,
+      "height": 768,
+      "dpr": 1,
+      "boxes": [
+        {
+          "selector": "[data-handoff-shortcut]",
+          "x": 1239,
+          "y": 110,
+          "w": 109,
+          "h": 24,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": false,
+          "pageScroll": false
+        },
+        {
+          "selector": "[data-advance=\"10\"]",
+          "x": 726,
+          "y": 11,
+          "w": 61,
+          "h": 35,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": false,
+          "pageScroll": false
+        }
+      ]
+    },
+    {
+      "label": "goal-shortcut",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "boxes": [
+        {
+          "selector": "[data-handoff-shortcut]",
+          "x": 1789,
+          "y": 143,
+          "w": 109,
+          "h": 24,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": false,
+          "pageScroll": false
+        },
+        {
+          "selector": "[data-advance=\"10\"]",
+          "x": 1244,
+          "y": 18,
+          "w": 66,
+          "h": 39,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": false,
+          "pageScroll": false
+        }
+      ]
+    },
+    {
+      "label": "goal-shortcut",
+      "width": 1280,
+      "height": 720,
+      "dpr": 1.5,
+      "boxes": [
+        {
+          "selector": "[data-handoff-shortcut]",
+          "x": 1153,
+          "y": 110,
+          "w": 109,
+          "h": 24,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": false,
+          "pageScroll": false
+        },
+        {
+          "selector": "[data-advance=\"10\"]",
+          "x": 640,
+          "y": 11,
+          "w": 61,
+          "h": 35,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": false,
+          "pageScroll": false
+        }
+      ]
+    },
+    {
+      "label": "goal-shortcut",
+      "width": 911,
+      "height": 512,
+      "dpr": 1.5,
+      "boxes": [
+        {
+          "selector": "[data-handoff-shortcut]",
+          "x": 801,
+          "y": 86,
+          "w": 96,
+          "h": 40,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": false,
+          "pageScroll": false
+        },
+        {
+          "selector": "[data-advance=\"10\"]",
+          "x": 474,
+          "y": 8,
+          "w": 49,
+          "h": 29,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": false,
+          "pageScroll": false
+        }
+      ]
+    },
+    {
+      "label": "handoff",
+      "width": 1366,
+      "height": 768,
+      "dpr": 1,
+      "boxes": [
+        {
+          "selector": "[data-handoff-confirm]",
+          "x": 40,
+          "y": 436,
+          "w": 165,
+          "h": 43,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": false,
+          "pageScroll": false
+        },
+        {
+          "selector": "[data-handoff-cancel]",
+          "x": 211,
+          "y": 446,
+          "w": 36,
+          "h": 24,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": false,
+          "pageScroll": false
+        }
+      ]
+    },
+    {
+      "label": "handoff",
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "boxes": [
+        {
+          "selector": "[data-handoff-confirm]",
+          "x": 40,
+          "y": 439,
+          "w": 165,
+          "h": 43,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": false,
+          "pageScroll": false
+        },
+        {
+          "selector": "[data-handoff-cancel]",
+          "x": 211,
+          "y": 448,
+          "w": 36,
+          "h": 24,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": false,
+          "pageScroll": false
+        }
+      ]
+    },
+    {
+      "label": "handoff",
+      "width": 1280,
+      "height": 720,
+      "dpr": 1.5,
+      "boxes": [
+        {
+          "selector": "[data-handoff-confirm]",
+          "x": 40,
+          "y": 436,
+          "w": 165,
+          "h": 43,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": false,
+          "pageScroll": false
+        },
+        {
+          "selector": "[data-handoff-cancel]",
+          "x": 211,
+          "y": 446,
+          "w": 36,
+          "h": 24,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": false,
+          "pageScroll": false
+        }
+      ]
+    },
+    {
+      "label": "handoff",
+      "width": 911,
+      "height": 512,
+      "dpr": 1.5,
+      "boxes": [
+        {
+          "selector": "[data-handoff-confirm]",
+          "x": 40,
+          "y": 226,
+          "w": 165,
+          "h": 43,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": false,
+          "pageScroll": false
+        },
+        {
+          "selector": "[data-handoff-cancel]",
+          "x": 211,
+          "y": 236,
+          "w": 36,
+          "h": 24,
+          "visible": true,
+          "hit": true,
+          "disabled": false,
+          "scrolled": false,
+          "pageScroll": false
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "geometries": 537,
+      "textures": 84,
+      "heap": 70414572,
+      "fps": 238.4
+    },
+    {
+      "geometries": 537,
+      "textures": 84,
+      "heap": 37988011,
+      "fps": 238.4
+    },
+    {
+      "geometries": 537,
+      "textures": 84,
+      "heap": 51057710,
+      "fps": 238.4
+    },
+    {
+      "geometries": 537,
+      "textures": 84,
+      "heap": 36044343,
+      "fps": 238.4
+    },
+    {
+      "geometries": 537,
+      "textures": 84,
+      "heap": 40254030,
+      "fps": 238.4
+    },
+    {
+      "geometries": 537,
+      "textures": 84,
+      "heap": 55160331,
+      "fps": 238.4
+    },
+    {
+      "geometries": 537,
+      "textures": 84,
+      "heap": 54762934,
+      "fps": 237.6
+    },
+    {
+      "geometries": 537,
+      "textures": 84,
+      "heap": 42733433,
+      "fps": 236.9
+    },
+    {
+      "geometries": 537,
+      "textures": 84,
+      "heap": 43832412,
+      "fps": 236.9
+    },
+    {
+      "geometries": 537,
+      "textures": 84,
+      "heap": 55832813,
+      "fps": 236.9
+    }
+  ],
+  "forecasts": [
+    {
+      "id": "INC-F1",
+      "rows": [
+        {
+          "option": "none",
+          "text": "조치하지 않고 지켜보기\t복구 전에 영향 작업이 실패 → 사건 실패\t\n✕ 작업 실패\n요청 #1 Deccan Speech Research · D1 09:40 실패 · 기한 D1 11:40\n정지 0분 · 감속 운전 0분\n✕ 작업 실패\n요청 #2 Coral Coast Drone Robotics · D1 09:40 실패 · 기한 D1 11:00\n정지 0분 · 감속 운전 0분",
+          "jobs": [
+            {
+              "risk": "fail",
+              "text": "✕ 작업 실패\n요청 #1 Deccan Speech Research · D1 09:40 실패 · 기한 D1 11:40\n정지 0분 · 감속 운전 0분"
+            },
+            {
+              "risk": "fail",
+              "text": "✕ 작업 실패\n요청 #2 Coral Coast Drone Robotics · D1 09:40 실패 · 기한 D1 11:00\n정지 0분 · 감속 운전 0분"
+            }
+          ]
+        },
+        {
+          "option": "escalate_facility",
+          "text": "시설·전원팀 호출\n원인 조치 · 복구 뒤 정상 속도\n\t복구 전에 영향 작업이 실패 → 사건 실패\nD1 09:20 시설·전원팀 호출 시작\n\t\n✕ 작업 실패\n요청 #1 Deccan Speech Research · D1 09:40 실패 · 기한 D1 11:40\n정지 0분 · 감속 운전 0분\n✕ 작업 실패\n요청 #2 Coral Coast Drone Robotics · D1 09:40 실패 · 기한 D1 11:00\n정지 0분 · 감속 운전 0분",
+          "jobs": [
+            {
+              "risk": "fail",
+              "text": "✕ 작업 실패\n요청 #1 Deccan Speech Research · D1 09:40 실패 · 기한 D1 11:40\n정지 0분 · 감속 운전 0분"
+            },
+            {
+              "risk": "fail",
+              "text": "✕ 작업 실패\n요청 #2 Coral Coast Drone Robotics · D1 09:40 실패 · 기한 D1 11:00\n정지 0분 · 감속 운전 0분"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "INC-P1",
+      "rows": [
+        {
+          "option": "none",
+          "text": "조치하지 않고 지켜보기\t원인 그대로\t\n⏸ 8시간 안에 끝나지 않음\n요청 #1 Bayfog Motion Studio · 완료 미정 · 기한 D1 13:00\n정지 480분 · 감속 운전 0분",
+          "jobs": [
+            {
+              "risk": "stuck",
+              "text": "⏸ 8시간 안에 끝나지 않음\n요청 #1 Bayfog Motion Studio · 완료 미정 · 기한 D1 13:00\n정지 480분 · 감속 운전 0분"
+            }
+          ]
+        },
+        {
+          "option": "dns_failover",
+          "text": "보조 DNS 리졸버로 전환\n원인 조치 · 복구 뒤 정상 속도\n\t복구 D1 09:30\nD1 09:20 보조 DNS 리졸버로 전환 시작\n\t\n✓ 기한 내\n요청 #1 Bayfog Motion Studio · 완료 D1 10:10 · 기한 D1 13:00\n정지 10분 · 감속 운전 0분",
+          "jobs": [
+            {
+              "risk": "ok",
+              "text": "✓ 기한 내\n요청 #1 Bayfog Motion Studio · 완료 D1 10:10 · 기한 D1 13:00\n정지 10분 · 감속 운전 0분"
+            }
+          ]
+        },
+        {
+          "option": "escalate_network",
+          "text": "네트워크 담당 호출\n원인 조치 · 복구 뒤 정상 속도\n\t복구 D1 09:50\nD1 09:20 네트워크 담당 호출 시작\n\t\n✓ 기한 내\n요청 #1 Bayfog Motion Studio · 완료 D1 10:30 · 기한 D1 13:00\n정지 30분 · 감속 운전 0분",
+          "jobs": [
+            {
+              "risk": "ok",
+              "text": "✓ 기한 내\n요청 #1 Bayfog Motion Studio · 완료 D1 10:30 · 기한 D1 13:00\n정지 30분 · 감속 운전 0분"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "sharedIncident": "INC-F1",
+      "customers": [
+        {
+          "rid": 1,
+          "client": "Deccan Speech Research",
+          "city": "벵갈루루",
+          "notified": [
+            "D1 09:20"
+          ],
+          "beforeRecovery": true,
+          "failed": false,
+          "primary": true
+        },
+        {
+          "rid": 2,
+          "client": "Coral Coast Drone Robotics",
+          "city": "시드니",
+          "notified": [
+            "D1 09:20"
+          ],
+          "beforeRecovery": true,
+          "failed": false,
+          "primary": false
+        }
+      ]
+    },
+    {
+      "forecastQuick": "D1 10:10",
+      "forecastRoot": "D1 10:30",
+      "completed": "D1 10:10"
+    }
+  ],
+  "startedAt": "2026-12-04T09:56:49.206Z",
+  "browserVersion": "158.0.8127.89",
+  "finishedAt": "2026-12-04T09:59:24.936Z"
+}

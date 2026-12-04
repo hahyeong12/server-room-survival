@@ -77,6 +77,14 @@
 - 검증: `engine/tests/test_release_polish.py`, JS `tests/*.test.mjs`, 브라우저 `scripts/release-qa.mjs`(8803/5203), 보호 해시 `scripts/protect_release.py`. 기록: `docs/3d-world-expansion/RELEASE_ARCHITECTURE.md`·`QA_REPORT_RELEASE.md`·`WORK_LOG_RELEASE.md`. README 이미지는 `scripts/readme-shots.mjs`(8805/5205)+`make_gifs.py`로 실제 화면만 캡처합니다.
 - '내 모니터' 확대 스타일(`body.desk-view`)은 Linux 창(`.linux-pane`)에 적용하지 않고, 확대 터미널과 짧은 화면(≤860px)의 글로벌·사건·Linux 모드에서는 Phase 8~10의 압축 탭·여백을 유지합니다(Phase 8 확대 터미널 검사가 기준). 최종 직렬 회귀 `--tag=release-final` 14/14.
 
+## 제출 전 사용성 개선 인계 (Issue #12)
+
+- `fix/pre-submission-game-ux` (Codex 착수 → 중단 → Claude Code 완료). 기준 `23b5add`. 새 Phase·사건·저장 형식·게임 규칙은 바꾸지 않습니다.
+- 튜토리얼(`engine/journey.py` `Journey.evaluate`)은 안내 순서와 무관하게 실제 수행을 인정합니다. 탐색 단계만 순서를 지킵니다. 장애 전 확인은 복구 뒤 검증으로 인정하지 않습니다.
+- 배정 계획의 `[data-go-plan]`은 엔진 선택을 유지한 채 서버동의 해당 랙으로 이동만 합니다. 점유는 현장 [이 배정으로 작업 시작]에서 일어납니다. 랙 미리보기는 같은 Three.js 장면을 두 번째 카메라로 그리는 조회 전용 화면입니다.
+- 가독성 규칙은 `src/submission-ux.css`(마지막 로드)에 모았습니다. 상단 바는 한 줄 유지, 토스트는 3D 화면 아래쪽, 확대 터미널·짧은 화면의 압축 탭 규칙은 유지합니다.
+- 검증: `scripts/submission-ux-qa.mjs --tag=이름`(8812/5212), 직렬 회귀 `scripts/submission-regression.mjs --tag=이름`, 보호 `scripts/protect_submission.py check`. 기록: `docs/3d-world-expansion/QA_REPORT_SUBMISSION_UX.md`·`WORK_LOG_SUBMISSION_UX.md`. 사용자 요청 없이 2차 작업을 시작하지 않습니다.
+
 ## 프로젝트 정보
 
 - 프로젝트명: 서버실 생존기 (Server Room Survival)

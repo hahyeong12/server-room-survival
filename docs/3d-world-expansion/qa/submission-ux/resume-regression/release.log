@@ -1,0 +1,18 @@
+PASS 1 rejected alternative keeps the original plan selectable and startable; 3D slots = engine allocation
+FAIL 2 expired request shows the engine failure review (beginner level) in the result tab
+locator.textContent: Error: strict mode violation: locator('[data-review="expired"][data-rid="1"]') resolved to 2 elements:
+    1) <section data-rid="1" data-level="full" class="review-card" data-review="expired">…</section> aka getByLabel('내 모니터').getByText('요청 #1 Sakura Robotics · 실패 회고최종 접수 기한까지 배정하지 못해 요청이 종료됐습니다 (미처리 · 0점). D1 10:20')
+    2) <section data-rid="1" data-level="full" class="review-card" data-review="expired">…</section> aka locator('#screen-slot').getByText('요청 #1 Sakura Robotics · 실패 회고최종 접수 기한까지 배정하지 못해 요청이 종료됐습니다 (미처리 · 0점). D1 10:20')
+
+Call log:
+[2m  - waiting for locator('[data-review="expired"][data-rid="1"]')[22m
+
+    at C:\Users\hahye\Desktop\server-room-survival\prototypes\3d-datacenter-001\scripts\release-qa.mjs:78:82
+    at async check (C:\Users\hahye\Desktop\server-room-survival\prototypes\3d-datacenter-001\scripts\release-qa.mjs:30:105)
+    at async file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/release-qa.mjs:70:3
+PASS 3 plan options differ and the rack preview / selection match the engine option
+PASS 4 automatic time: start, hold on menu/route map, stop on a new request, reload off, double-click books once
+PASS 5 route modal is read-only: lit segments, Esc closes, no action and no clock change
+PASS 6 recovery schematic follows engine minutes (cooling practice) and shows no 100% before verification
+PASS 7 layouts: no page scroll for the menu and the monitor (with saves listed)
+release QA 6/7 · console errors 0
