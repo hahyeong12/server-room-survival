@@ -3,9 +3,9 @@
 The journey never changes game rules. Engine facts (read request, chosen plan, started job, server health,
 finished job) come from session.GameSession; 3D-only facts (where the player navigated, which country /
 building / rack they looked at, whether they opened the diagnosis or re-checked after recovery) are events
-recorded *after* the player really performed them through the UI. A step is done only when its own fact
-is true while it is the current step, so clicking [다음] in a dialogue, skipping, reviewing, reloading or
-going back in the browser cannot advance it.
+recorded *after* the player really performed them through the UI. Real work may happen before its guide
+step is current. Keep those achievements too, so the guide can catch up without replaying finished work.
+Dialogue pages, skipping and reloading never manufacture an achievement.
 """
 from __future__ import annotations
 
@@ -72,16 +72,16 @@ TUTORIAL = (
         {'id': 'compare', 'title': '배정안 비교', 'what': '내 모니터 [배정 계획] 탭을 열어 두 운영 모드와 후보 배정안을 비교하세요.',
          'why': '고객이 허용한 모드인지, 자원이 충분한지 엔진이 계산한 결과를 봅니다.', 'where': '내 모니터 → [배정 계획] 탭',
          'target': {'kind': 'dom', 'selector': '[data-ws-tab=plan]', 'route': 'noc'},
-         'done': lambda f, ev: bool(_after(ev, f['since'], 'view_plans', rid=f['rid']))},
+         'done': lambda f, ev: f['reviewed'] or bool(_after(ev, 0, 'view_plans', rid=f['rid']))},
         {'id': 'choose', 'title': '배정안 선택', 'what': '고객 조건에 맞는 배정안 카드 하나를 직접 고르세요.',
          'why': '고르기만 해서는 자원을 쓰지 않습니다. 시작은 현장에서 합니다.', 'where': '내 모니터 → 배정안 카드',
          'target': {'kind': 'dom', 'selector': '[data-plan-list]', 'route': 'noc'},
          'done': lambda f, ev: f['reviewed'] and f['selected']},
     )),
     ('site', '현장 시작', (
-        {'id': 'hall', 'title': '서버동 이동', 'what': '[서버동 01]로 이동하세요.',
+        {'id': 'hall', 'title': '서버동 이동', 'what': '배정 계획의 [선택한 서버 랙으로 이동 →]을 누르세요.',
          'why': '작업은 실제 서버가 있는 현장 건물에서 시작합니다.', 'where': '위쪽 [서버동 01]',
-         'target': {'kind': 'dom', 'selector': '#places [data-route=hall]'},
+         'target': {'kind': 'dom', 'selector': '[data-go-plan]', 'route': 'noc'},
          'done': lambda f, ev: bool(_after(ev, f['since'], 'navigate', route='hall'))},
         {'id': 'rack', 'title': '배정 서버 찾기', 'what': '고른 배정안에 들어 있는 서버 랙을 3D 화면에서 직접 클릭하세요.',
          'why': '엔진 서버 A~D는 1번 열의 랙 A-01~D-01입니다. 나머지 랙은 장식입니다.', 'where': '서버동 3D 랙',
@@ -100,7 +100,7 @@ TUTORIAL = (
         {'id': 'diagnose', 'title': '증거 확인', 'what': '경보가 울렸어요. 내 모니터 [장비 진단]을 열어 원인과 가능한 조치를 확인하세요.',
          'why': '조치 전에 증상(진행률 0%)과 원인(서버 상태)을 구분합니다.', 'where': '내 모니터 → [장비 진단] 탭',
          'target': {'kind': 'dom', 'selector': '[data-ws-tab=diagnosis]', 'route': 'noc'},
-         'done': lambda f, ev: bool(_after(ev, f['since'], 'diagnose', rid=f['rid']))},
+         'done': lambda f, ev: f['diagnosed']},
         {'id': 'respond', 'title': '대응 선택', 'what': '진단 결과를 근거로 대응 하나를 고르세요.',
          'why': '이전·복구·네트워크 우회는 서로 다른 문제를 고칩니다. 엔진이 조건을 검사합니다.', 'where': '내 모니터 → 장비 진단 → 대응',
          'target': {'kind': 'dom', 'selector': '[data-responses]', 'route': 'noc'},
@@ -114,7 +114,8 @@ TUTORIAL = (
         {'id': 'verify', 'title': '사후 확인', 'what': '서버동에서 장애가 났던 랙을 다시 클릭하고 [상태 재확인]을 누르세요.',
          'why': '복구됐다는 알림과 실제로 정상인지 확인하는 것은 다른 일입니다.', 'where': '서버동 → 해당 랙 카드 → [상태 재확인]',
          'target': {'kind': 'fault-rack'},
-         'done': lambda f, ev: bool(_after(ev, f['since'], 'verify', ok=True))},
+         'done': lambda f, ev: f['recovered'] and (f['verified'] or bool(_after(ev, f['fault_since'], 'verify', rid=f['rid'], ok=True,
+                                                                          minute=lambda m: m > f['fault_minute'])))},
         {'id': 'finish', 'title': '작업 마무리', 'what': '시간을 진행해 작업을 100%까지 끝내세요.',
          'why': '작업이 끝나면 엔진이 GPU·전력을 반환하고 점수를 계산합니다.', 'where': '위쪽 [+10분 · ▶ 자동 진행] 시간 버튼',
          'target': {'kind': 'dom', 'selector': '[data-advance="10"]'},
@@ -199,20 +200,29 @@ class Journey:
 
     # ---- tutorial evaluation -----------------------------------------------------------------------------
     def evaluate(self, facts):
-        """Mark the current step (and following ones) done while their facts hold. Returns newly done ids."""
+        """Keep genuine achievements regardless of guide order; current is the first unfinished step.
+
+        Exploration's enter/back sequence stays ordered. Operational evidence is independently durable:
+        a completed engine job must never require a new allocation. Diagnosis and verification retain
+        their fault/recovery gates, rather than treating a pre-fault check as post-recovery evidence.
+        The v1 sidecar remains compatible; old saves catch up from their existing facts/events on load.
+        """
         if self.kind != 'tutorial':
             return []
         done, newly = self.data['done'], []
         events = self.data['events']
-        while True:
-            current = self.current_step()
-            if current is None:
-                return newly
-            since = max(done.values(), default=0)
-            if not current['done']({**facts, 'since': since}, events):
-                return newly
-            done[current['id']] = self.data['seq']
-            newly.append(current['id'])
+        previous = None
+        for goal, _, steps in TUTORIAL:
+            for step in steps:
+                sid = step['id']
+                ordered = goal == 'explore'
+                ready = not ordered or previous is None or previous in done
+                since = done.get(previous, 0) if ordered else 0
+                if sid not in done and ready and step['done']({**facts, 'since': since}, events):
+                    done[sid] = self.data['seq']
+                    newly.append(sid)
+                previous = sid
+        return newly
 
     def current_step(self):
         for _, _, steps in TUTORIAL:

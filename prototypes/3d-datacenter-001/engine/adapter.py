@@ -161,6 +161,10 @@ class Game:
             'plan_servers': [p['server'] for p in sel['slices']] if sel else [],
             'started': bool(run and run.playthrough_id is not None),
             'fault_server': fault['server'] if fault else None,
+            'fault_minute': fault['minute'] if fault else 0,
+            'fault_since': max((e['seq'] for e in self.journey.data['events'] if e['type'] == 'tutorial_fault'), default=0),
+            'diagnosed': bool(fault and fault.get('diagnosed')),
+            'verified': bool(fault and fault.get('verified')),
             'responded': bool(fault and (health in ('REPAIRING', 'HEALTHY') or migrated)),
             'recovered': bool(fault and ((health == 'HEALTHY' and not migrated) or (migrated and run.migration_left == 0))),
             'finished': bool(run and run.state.phase == 'finished' and run.state.succeeded and run.request['status'] == 'completed'),
@@ -616,6 +620,8 @@ class Game:
                   + (f' · {issues}' if issues else ''))
         if not ok:
             return {'hint': '아직 정상으로 확인되지 않았습니다. ' + detail}
+        if fault and fault.get('rid') == rid:
+            fault['verified'] = True
         return {'info': '사후 확인 완료 · ' + detail + (' · 배정 유지' if allocation else '')}
 
     def do_report(self, a):
