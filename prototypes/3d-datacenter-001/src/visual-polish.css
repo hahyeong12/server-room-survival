@@ -24,6 +24,9 @@ body[data-route] footer b{color:#d5ddcd}
 body[data-route] .ws-titlebar{background:#414c42;color:#d8e2cf;gap:8px;min-height:37px}
 .ws-titlebar .ws-shift{margin-left:auto;white-space:nowrap}
 .ws-titlebar button[data-leave-desk]{padding:4px 9px;font-size:13px;white-space:nowrap;flex:none}
+/* Linux keeps the original compact titlebar; its terminal and draft/history have their own controls. */
+#workstation:has(.linux-pane) .ws-titlebar{min-height:0}
+#workstation:has(.linux-pane) [data-leave-desk]{display:none}
 body[data-route].desk-view #workstation{background:#2a332efc;border-color:#98a78f;box-shadow:0 18px 45px #101a14aa}
 body[data-route].desk-view .ws-tabs{background:#303b33;border-color:#63765f}
 body[data-route].desk-view .ws-tabs button{background:#354239;border-color:#657b66}
@@ -57,7 +60,7 @@ body[data-route] .gpu-slots .planned{background:#524e32;border:2px dashed #e6ca8
 body[data-route] #route-chain{background:#26342fe8;border-color:#65796a}
 body[data-route] #map-legend{color:#d0ddd2;text-shadow:0 1px 3px #000}
 /* Close the monitor to see the room. Large displays retain a visible frame around the workstation. */
-@media(min-width:1500px) and (min-height:920px){body[data-route].desk-view #workstation:not(.ws-expanded){left:4%!important;right:4%!important;top:98px!important;bottom:26px!important}}
+@media(min-width:1500px) and (min-height:920px){body[data-route].desk-view #workstation:not(.ws-expanded):not(:has(.linux-pane)){left:4%!important;right:4%!important;top:98px!important;bottom:26px!important}}
 @media(max-width:1300px){body[data-route].desk-view .plan-split{grid-template-columns:minmax(0,1fr) minmax(300px,46%)}}
 @media(max-width:1000px){body[data-route].desk-view .plan-split{grid-template-columns:1fr}.plan-right{min-height:300px;overflow:visible}}
 /* Original character art stays in the existing dialogue box and never intercepts a click. */
