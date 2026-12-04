@@ -1,0 +1,9 @@
+PASS menu separates regular Linux training and ten ungraded incident practices
+PASS keyboard typing, errors, Enter, history, max length and clipboard in terminal
+PASS real click targets at 1366x768, 1920x1080 and 150 percent emulation
+PASS wrong interpretation and wrong node cannot create fake success
+PASS delayed command response keeps input and context locked until the result arrives
+  expanded 1366x768@1: terminal 167→248px
+  expanded 1920x1080@1: terminal 366→514px
+FAIL expanded terminal at 1366x768, 1920x1080 and 150 percent: mouse/keyboard toggle keeps draft, history and records: terminal grows 119.25→200.25 at 1280x720@1.5
+Phase8 QA 5/6

@@ -1,0 +1,529 @@
+{
+  "issue": 9,
+  "mode": "real Chrome mouse/select/typing; no seed/no API progression; OS temporary saves",
+  "developmentOnly": true,
+  "checks": [
+    {
+      "name": "menu separates regular Linux training and ten ungraded incident practices",
+      "pass": true,
+      "ms": 193
+    },
+    {
+      "name": "keyboard typing, errors, Enter, history, max length and clipboard in terminal",
+      "pass": true,
+      "ms": 13928
+    },
+    {
+      "name": "real click targets at 1366x768, 1920x1080 and 150 percent emulation",
+      "pass": true,
+      "ms": 3166
+    },
+    {
+      "name": "wrong interpretation and wrong node cannot create fake success",
+      "pass": true,
+      "ms": 1193
+    },
+    {
+      "name": "delayed command response keeps input and context locked until the result arrives",
+      "pass": true,
+      "ms": 1723
+    },
+    {
+      "name": "expanded terminal at 1366x768, 1920x1080 and 150 percent: mouse/keyboard toggle keeps draft, history and records",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: terminal grows 119.25→200.25 at 1280x720@1.5\n    at expandLayout (file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/phase8-qa.mjs:174:39)\n    at async file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/phase8-qa.mjs:229:68\n    at async check (file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/phase8-qa.mjs:21:91)\n    at async file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/phase8-qa.mjs:228:3"
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "commands": [
+    {
+      "id": "INC-LP1",
+      "command": "ping",
+      "line": "ping -c 3 10.20.0.15",
+      "node": "noc",
+      "code": 0,
+      "after": false,
+      "seq": 1
+    }
+  ],
+  "actions": [],
+  "shifts": [],
+  "truth": [],
+  "resumes": [],
+  "layouts": [
+    {
+      "width": 1366,
+      "height": 768,
+      "dpr": 1,
+      "emulation": true,
+      "boxes": [
+        {
+          "selector": "[data-linux-input]",
+          "x": 54.6875,
+          "y": 533.25,
+          "w": 872.3125,
+          "h": 31,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-run]",
+          "x": 933,
+          "y": 531.25,
+          "w": 58,
+          "h": 35,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-back]",
+          "x": 25,
+          "y": 621,
+          "w": 109.40625,
+          "h": 25,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-node]",
+          "x": 511,
+          "y": 230,
+          "w": 480,
+          "h": 30,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-output]",
+          "x": 25,
+          "y": 303,
+          "w": 966,
+          "h": 167.25,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-ws-tab=incident]",
+          "x": 90.765625,
+          "y": 196,
+          "w": 53.765625,
+          "h": 25,
+          "visible": true,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "emulation": true,
+      "boxes": [
+        {
+          "selector": "[data-linux-input]",
+          "x": 106.28125,
+          "y": 827.25,
+          "w": 1293.125,
+          "h": 31,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-run]",
+          "x": 1405.40625,
+          "y": 825.25,
+          "w": 58,
+          "h": 35,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-back]",
+          "x": 76.59375,
+          "y": 915,
+          "w": 109.40625,
+          "h": 25,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-node]",
+          "x": 773,
+          "y": 325,
+          "w": 690.40625,
+          "h": 30,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-output]",
+          "x": 76.59375,
+          "y": 398,
+          "w": 1386.8125,
+          "h": 366.25,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-ws-tab=incident]",
+          "x": 179.421875,
+          "y": 272,
+          "w": 81.828125,
+          "h": 42,
+          "visible": true,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "dpr": 1.5,
+      "emulation": true,
+      "boxes": [
+        {
+          "selector": "[data-linux-input]",
+          "x": 54.6875,
+          "y": 485.25,
+          "w": 786.3125,
+          "h": 31,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-run]",
+          "x": 847,
+          "y": 483.25,
+          "w": 58,
+          "h": 35,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-back]",
+          "x": 25,
+          "y": 573,
+          "w": 109.40625,
+          "h": 25,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-node]",
+          "x": 468,
+          "y": 230,
+          "w": 437,
+          "h": 30,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-output]",
+          "x": 25,
+          "y": 303,
+          "w": 880,
+          "h": 119.25,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-ws-tab=incident]",
+          "x": 90.765625,
+          "y": 196,
+          "w": 53.765625,
+          "h": 25,
+          "visible": true,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "width": 911,
+      "height": 512,
+      "dpr": 1.5,
+      "emulation": true,
+      "boxes": [
+        {
+          "selector": "[data-linux-input]",
+          "x": 21,
+          "y": 403.5,
+          "w": 515,
+          "h": 25,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-run]",
+          "x": 542,
+          "y": 398.5,
+          "w": 58,
+          "h": 35,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-back]",
+          "x": 21,
+          "y": 479,
+          "w": 105.40625,
+          "h": 23,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-node]",
+          "x": 313.5,
+          "y": 149,
+          "w": 286.5,
+          "h": 30,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-output]",
+          "x": 21,
+          "y": 220,
+          "w": 579,
+          "h": 122.5,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-ws-tab=incident]",
+          "x": 90.765625,
+          "y": 117,
+          "w": 53.765625,
+          "h": 25,
+          "visible": true,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "dpr": 1,
+      "emulation": true,
+      "expanded": {
+        "collapsedTerminal": 167,
+        "expandedTerminal": 248,
+        "boxes": [
+          {
+            "selector": "[data-linux-input]",
+            "x": 54.6875,
+            "y": 537.25,
+            "w": 884.3125,
+            "h": 31,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-run]",
+            "x": 945,
+            "y": 535.25,
+            "w": 58,
+            "h": 35,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-back]",
+            "x": 25,
+            "y": 625,
+            "w": 109.40625,
+            "h": 25,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-node]",
+            "x": 517,
+            "y": 143,
+            "w": 486,
+            "h": 30,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-incident]",
+            "x": 25,
+            "y": 143,
+            "w": 486,
+            "h": 30,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-output]",
+            "x": 25,
+            "y": 226,
+            "w": 978,
+            "h": 248.25,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-expand]",
+            "x": 901.796875,
+            "y": 197,
+            "w": 101.203125,
+            "h": 23,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-ws-tab=incident]",
+            "x": 90.765625,
+            "y": 109,
+            "w": 53.765625,
+            "h": 25,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": ".linux-incident-summary",
+            "x": 25,
+            "y": 201,
+            "w": 870.796875,
+            "h": 15,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "#goal-title",
+            "x": 1035,
+            "y": 179.796875,
+            "w": 313,
+            "h": 31.046875,
+            "visible": true,
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "emulation": true,
+      "expanded": {
+        "collapsedTerminal": 366,
+        "expandedTerminal": 514,
+        "boxes": [
+          {
+            "selector": "[data-linux-input]",
+            "x": 56.6875,
+            "y": 847.25,
+            "w": 1404.3125,
+            "h": 31,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-run]",
+            "x": 1467,
+            "y": 845.25,
+            "w": 58,
+            "h": 35,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-back]",
+            "x": 27,
+            "y": 935,
+            "w": 109.40625,
+            "h": 25,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-node]",
+            "x": 779,
+            "y": 187,
+            "w": 746,
+            "h": 30,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-incident]",
+            "x": 27,
+            "y": 187,
+            "w": 746,
+            "h": 30,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-output]",
+            "x": 27,
+            "y": 270,
+            "w": 1498,
+            "h": 514.25,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-expand]",
+            "x": 1423.796875,
+            "y": 241,
+            "w": 101.203125,
+            "h": 23,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-ws-tab=incident]",
+            "x": 112.390625,
+            "y": 140,
+            "w": 69.390625,
+            "h": 36,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": ".linux-incident-summary",
+            "x": 27,
+            "y": 245,
+            "w": 1390.796875,
+            "h": 15,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "#goal-title",
+            "x": 1563,
+            "y": 212.796875,
+            "w": 335,
+            "h": 31.046875,
+            "visible": true,
+            "hit": true
+          }
+        ]
+      }
+    }
+  ],
+  "performance": [],
+  "screenshots": [
+    "p8-menu.png",
+    "p8-keyboard.png",
+    "p8-layout-1366x768-1.png",
+    "p8-layout-1920x1080-1.png",
+    "p8-layout-1280x720-1.5.png",
+    "p8-layout-911x512-1.5.png",
+    "p8-expanded-1366x768-1.png",
+    "p8-expanded-1920x1080-1.png",
+    "FAIL-5.png"
+  ],
+  "startedAt": "2026-12-04T16:10:42.194Z",
+  "url": "http://127.0.0.1:5208/",
+  "browserVersion": "158.0.8127.89",
+  "failure": "AssertionError [ERR_ASSERTION]: terminal grows 119.25→200.25 at 1280x720@1.5\n    at expandLayout (file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/phase8-qa.mjs:174:39)\n    at async file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/phase8-qa.mjs:229:68\n    at async check (file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/phase8-qa.mjs:21:91)\n    at async file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/phase8-qa.mjs:228:3",
+  "finishedAt": "2026-12-04T16:11:13.050Z",
+  "summary": {
+    "pass": 5,
+    "total": 6
+  }
+}

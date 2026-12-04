@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>서버실 생존기 · 2차 시각 개선 인계 후 비교</title>
+<style>
+body{margin:0;padding:24px;background:#1e2522;color:#edf1e9;font:15px/1.5 "Malgun Gothic",system-ui,sans-serif}
+h1{font-size:24px;margin:0 0 6px}p{color:#c5d3bc;margin:0 0 18px;max-width:1100px}
+section{margin:0 0 30px}h2{font-size:18px;margin:0 0 8px;color:#f3f5e9}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+figure{margin:0;background:#29312e;border:1px solid #536057;border-radius:6px;padding:6px}
+figcaption{font-size:13px;color:#bdc7be;margin-bottom:4px}img{width:100%;display:block;border-radius:3px}
+.note{font-size:14px;color:#dfe8d6;margin-top:6px}
+</style></head><body>
+<h1>2차 시각 개선 — 개선 전 · Codex 최종 · Claude Code 인계 후 최종</h1>
+<p>같은 실제 클릭 경로(<code>visual-polish-qa.mjs</code>)로 찍은 세 시점입니다. <b>before</b>는 2차 작업 전, <b>final4</b>는 Codex가 중단 전에 남긴 최종 캡처, <b>claude-final</b>은 인계 후 카메라 보정본입니다. 이미지를 누르면 원본이 열립니다.</p>
+<script>
+const scenes=[
+ ['06-plan-a','배정안 1 · 실제 3D 랙 미리보기','미리보기가 앞 열을 잘라낸 정면 시점으로 바뀌어 선택 랙과 예정 GPU 섀시가 가운데에 옵니다.'],
+ ['06-plan-b','배정안 2 · B-01 예정 슬롯','다른 배정안의 다른 랙·슬롯이 같은 정면 시점에 표시됩니다.'],
+ ['06-plan-zoom150-equivalent','1280×720 (150% 상당) 배정 미리보기','작은 미리보기에서도 UPS 대신 선택 랙이 중심에 옵니다.'],
+ ['07-selected-rack','서버동 · 선택 랙 (배정 예정)','UPS-01이 화면 1/3을 가리고 표지가 잘리던 시점 → 랙 자신의 냉기 통로 동쪽에서 GPU 01~04를 정면에 가깝게 봅니다.'],
+ ['07-gpu-running','작업 시작 뒤 고객 점유 LED','예정 앰버가 고객 점유색으로 바뀌는 것을 같은 시점에서 확인합니다.'],
+ ['09-fault','엔진 장애 · 빨간 섀시','장애 GPU 섀시 테두리와 LED가 빨강입니다.'],
+ ['09-recovered','복구 · 사후 확인','위에서 통로로 내려오는 곡선 이동으로, 카메라가 다른 랙을 관통하지 않습니다.'],
+ ['02-world','세계지도 · 튜토리얼 제목','긴 단계 이름이 두 줄로 꺾여 진행 점과 겹치던 목표 제목이 한 줄로 정리됐습니다.'],
+];
+for(const [f,t,n] of scenes){document.write(`<section><h2>${t}</h2><div class="row">${['before','final4','claude-final'].map(v=>`<figure><figcaption>${v}</figcaption><a href="${v}/${f}.png"><img src="${v}/${f}.png" alt="${t} · ${v}"></a></figure>`).join('')}</div><p class="note">${n}</p></section>`);}
+</script>
+</body></html>

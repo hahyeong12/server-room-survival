@@ -1,0 +1,38 @@
+{
+  "tag": "regression-final",
+  "startedAt": "2026-12-04T16:06:19.688Z",
+  "checks": [
+    {
+      "name": "submission-ux",
+      "pass": true,
+      "code": 0,
+      "ms": 152526,
+      "total": 4,
+      "errors": []
+    },
+    {
+      "name": "release",
+      "pass": true,
+      "code": 0,
+      "ms": 109747,
+      "total": 7,
+      "errors": []
+    },
+    {
+      "name": "linux",
+      "pass": false,
+      "code": 1,
+      "ms": 32044,
+      "total": 6,
+      "errors": [
+        "AssertionError [ERR_ASSERTION]: terminal grows 119.25→200.25 at 1280x720@1.5\n    at expandLayout (file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/phase8-qa.mjs:174:39)\n    at async file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/phase8-qa.mjs:229:68\n    at async check (file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/phase8-qa.mjs:21:91)\n    at async file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/phase8-qa.mjs:228:3"
+      ]
+    }
+  ],
+  "failure": "Error: linux failed\n    at run (file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/visual-regression.mjs:20:18)\n    at async file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/visual-regression.mjs:33:5",
+  "finishedAt": "2026-12-04T16:11:14.008Z",
+  "summary": {
+    "pass": 2,
+    "total": 3
+  }
+}

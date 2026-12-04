@@ -1,0 +1,17 @@
+{
+  "checks": [
+    {
+      "name": "original portrait and unchanged first-shift briefing",
+      "pass": true
+    },
+    {
+      "name": "monitor close and return preserve the engine and selected tab",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "performance": [],
+  "started": "2026-12-04T16:02:24.828Z",
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n144 !== 143\n\n    at file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/visual-detail-qa.mjs:48:12\n    at async check (file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/visual-detail-qa.mjs:14:31)\n    at async file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/visual-detail-qa.mjs:41:3",
+  "finished": "2026-12-04T16:02:49.086Z"
+}

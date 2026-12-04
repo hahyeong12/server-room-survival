@@ -75,7 +75,7 @@
 
 첫 영향 범위 회귀 `regression-final`에서 사용성 4/4·릴리스 7/7은 통과했지만 Linux 확대 검사에서 1280×720@1.5의 기본 터미널 높이가 119.25px로 줄어 기존 확대 기준을 만족하지 못했습니다. 새 제목 표시줄과 닫기 버튼의 높이가 원인이었습니다. 실행 종료 뒤 Linux에서는 기존 작은 제목 표시줄을 복원하고, 큰 화면 모니터 주변 공간 스타일도 Linux에서 제외했습니다. 입력·히스토리·엔진 코드는 바꾸지 않았습니다.
 
-보정 뒤 `visual-regression.mjs --tag=regression-final2`로 직렬 재검증 중입니다. 완료 뒤 실제 검사 수와 결과를 여기에 확정합니다. 기존 Phase8 검사 조건은 낮추지 않았습니다.
+보정 뒤 `visual-regression.mjs --tag=regression-final2`로 직렬 재검증을 시작했습니다. 사용성 4/4·릴리스 7/7·Linux 10/10·스토리 9/9·Phase10 6/6까지 통과한 뒤 글로벌·선임(phase9) 단계 도중 Codex 사용량 한도로 중단되어 이 실행은 완료되지 않았습니다(`regression-final2/results.json`에 5개 그룹만 기록). 인계 후 전체 직렬 회귀는 아래 [Claude Code 인계 후 검수](#claude-code-인계-후-검수-2026-12-05)에 기록합니다. 기존 Phase8 검사 조건은 낮추지 않았습니다.
 
 시작 시 기록한 기존 저장·QA·미추적 파일 **3,176개**는 중간 검사에서 변경 0입니다. 최종 회귀 종료 뒤 다시 비교합니다. 모든 게임 테스트 저장은 OS 임시 폴더이며, 기존 사용자 저장을 초기화하거나 삭제하지 않았습니다.
 
@@ -87,3 +87,69 @@
 - 3D 텍스트와 일부 표식은 카메라 각도에 따라 작아집니다. 한국 중심 구도와 기존 좌표·선택 동작을 유지했습니다.
 - 저사양 GPU·다른 OS·모바일·실제 장비 연동·Tk GUI 311개는 이번 작업에서 실행하지 않았습니다.
 - README의 제작 동기·교육 철학 본문은 수정하지 않았습니다. main 갱신, 배포, 새 Phase 또는 3차 제출 작업은 하지 않습니다.
+
+## Claude Code 인계 후 검수 (2026-12-05)
+
+Codex가 사용량 한도로 중단된 뒤 같은 브랜치에서 이어받았습니다. 인계 상태와 작업 순서는 [작업 기록](WORK_LOG_VISUAL_POLISH.md#claude-code-인계-2026-12-05-한국-시각)에 있습니다. 화면 변경은 `scene.js`의 카메라 두 곳과 `visual-polish.css`의 목표 카드 한 줄뿐이며, 엔진·규칙·저장·학습 판정은 바꾸지 않았습니다. [인계 후 비교 페이지](qa/visual-polish/comparison-claude.html)는 같은 장면을 before · final4 · claude-final 세 열로 보여 줍니다.
+
+### 실제 화면에서 찾은 결함과 조치
+
+| 결함 (`final4`에서 직접 확인) | 원인 | 조치 | 확인 캡처 |
+| --- | --- | --- | --- |
+| 서버동 [선택 랙 보기]에서 UPS-01이 화면 왼쪽 약 1/3을 가리고, "A-01 · 배정 예정/실행 위치" 표지가 위에서 잘림 | 엔진 랙 A~D-01은 서쪽 끝 열이고, 1.85m 냉기 통로의 서쪽 끝마다 UPS/CRAC가 있음. 서쪽 대각선 카메라는 항상 설비 뒤에서 봄 | 랙 자신의 냉기 통로 동쪽에 서서 랙 너머를 봄. 랙이 화면 중앙 오른쪽에 와 장소 메뉴와 겹치지 않음 | [`07-selected-rack`](qa/visual-polish/claude-final/07-selected-rack.png), [`07-gpu-running`](qa/visual-polish/claude-final/07-gpu-running.png), [`09-fault`](qa/visual-polish/claude-final/09-fault.png) |
+| 배정 미리보기에서 선택 랙이 치우치고 옆 설비가 약 40%를 차지. 1280×720(150% 상당)에서는 거의 UPS만 보임 | 같은 통로 제약 | 같은 장면·같은 WebGL에서 선택 랙 앞 열만 클리핑으로 잘라 정면에서 GPU 섀시를 봄(평면 수 2개 유지, 렌더 후 복원) | [`06-plan-a`](qa/visual-polish/claude-final/06-plan-a.png), [`06-plan-b`](qa/visual-polish/claude-final/06-plan-b.png), [`06-plan-1920`](qa/visual-polish/claude-final/06-plan-1920.png), [`06-plan-zoom150-equivalent`](qa/visual-polish/claude-final/06-plan-zoom150-equivalent.png) |
+| 목표 카드의 긴 단계명("튜토리얼 1/6 · 캠퍼스 둘러보기")이 두 줄로 꺾여 진행 점과 붙음 | 고정폭 글꼴·자간 + 진행 점 폭 | 단계명 한 줄(넘치면 말줄임, 같은 이름이 하단 진행줄에 있음), 진행 점 폭 축소 | [`02-world`](qa/visual-polish/claude-final/02-world.png) |
+| (1차 수정 뒤 새로 발견) `claude-pass1/09-recovered`: 위쪽 전체 보기 → 통로 이동이 직선이라 도중에 다른 열의 랙을 관통 | 통로 안 카메라 위치가 새로 생김 | 서버동에서만 통로 출입을 위쪽 곡선 이동으로 변경(시작·도착 위치 불변) | [`09-recovered`](qa/visual-polish/claude-final/09-recovered.png) |
+| (1차 수정 뒤) `claude-pass1/07-selected-rack`: 시점이 너무 가까워 랙 왼쪽의 'GPU 04'가 장소 메뉴에 가림 | 랙이 화면 왼쪽 중앙 | 시선을 랙 너머로 옮기고 높이를 2.85로 | `claude-pass2` → `claude-final` |
+
+검토 순서: `final4`(Codex) → `claude-pass1` → `claude-pass2` → `claude-final`(19장)·`claude-detail`(4/4). 각 실행 동안 소스를 수정하지 않았고 이전 태그는 덮어쓰지 않았습니다. 중간 캡처(`claude-pass1`·`claude-pass2`)는 로컬에만 두고 결과 JSON은 커밋합니다.
+
+직접 본 결과 남은 화면 특성(수정하지 않음):
+
+- 현장 랙 시점은 1.85m 통로 안이라 오른쪽 옆 랙 A-02가 가까이 크게 보이고 랙 꼭대기는 화면 밖입니다. GPU 01~04 섀시와 상태가 우선입니다.
+- 1366×768·1280×720 미리보기는 캔버스가 넓고 낮아(약 450×185 / 390×135px) 섀시 위 "GPU 0N" 글자는 작습니다. 같은 번호를 아래 캡션("GPU 1·2·3·4번 예정")이 텍스트로 보여 줍니다. 1920×1080에서는 섀시 번호가 읽힙니다.
+- 지도·캠퍼스의 3D 표지 글자는 여전히 작습니다. 캠퍼스·요청 도착 토스트는 3D 아래 중앙과 오른쪽 상태줄에 같은 문장이 함께 나옵니다(1차의 토스트 배치 규칙 유지).
+- 진단 탭의 튜토리얼 말풍선 "▲ 대응 선택"은 대응 목록 아래쪽(하단 진행줄 위)에 붙습니다. 대상 테두리는 정확하지만 말풍선 위치는 개선 여지가 있습니다.
+
+### 엔진·슬롯 정합성 (claude-final)
+
+- 배정안 1·2 각각에서 미리보기 랙 A/B/C-01을 실제 클릭하고 `.rp-scene[data-preview-slots]`의 예정 슬롯이 엔진 `selection.slices[].gpuSlots`와 정확히 같음을 확인했습니다(배정안 1: A-01 0·1·2·3 / B-01 0·1 / C-01 0, 배정안 2: A-01 0·1·2·3 / B-01 0 / C-01 0·1). 랙 전환 전후 게임 스냅숏 동일.
+- 현장 시작 뒤 엔진 GPU 7 점유, 장애 시 A-01 섀시 빨강, 20분 복구·사후 확인 뒤 고객 점유색, 정상 완료·7개 반환·결과 보고까지 같은 실제 클릭 흐름으로 통과했습니다.
+- `claude-detail`: 30회 워밍업 후 30회 미리보기 전환 동안 기하 140→140, 텍스처 66→66, 엔진 행동 수·게임 상태 불변.
+
+### 성능 (이 PC headless Chrome, RTX 5070, 같은 경로)
+
+| 장면 | final4 FPS / draw calls | claude-final FPS / draw calls | JS heap (MB, claude-final) |
+| --- | ---: | ---: | ---: |
+| 세계지도 | 240.0 / 697 | 240.0 / 697 | 36 |
+| 캠퍼스 | 240.0 / 253 | 240.0 / 253 | 36 |
+| 냉각실 | 240.0 / 330 | 240.0 / 330 | 34 |
+| 네트워크동 | 240.0 / 470 | 240.0 / 470 | 37 |
+| 관제실 | 238.4 / 655 | 239.2 / 655 | 52 |
+| 선택 랙 | 238.4 / 504 | 240.0 / 280 | 53 |
+| 서버동 전체 | 238.4 / 846 | 237.6 / 846 | 41 |
+
+안정화(9초) 후 RAF 실측(`claude-detail`): 세계지도 240.1fps·p95 4.6ms, 서버동 238.5fps·p95 4.6ms, 선택 랙 240.2fps·p95 4.5ms. 선택 랙 draw call 감소는 통로 안 시점이라 화면에 들어오는 랙이 적기 때문입니다. 저사양 PC·일반 창 체감과 VRAM 바이트는 측정하지 않았습니다.
+
+### 전체 직렬 회귀 `claude-regression` — 10/10
+
+| 그룹 | 결과 |
+| --- | --- |
+| 사용성(순서 바꾼 튜토리얼·정상 튜토리얼·제1·2장·실패·새 슬롯 재도전) `submission-ux` | 4/4 |
+| 릴리스(자동 시간·장애 정지·저장/이어하기·경로·복구 모식도 등) | 7/7 |
+| Linux 연습·확대 터미널(1280×720@1.5 포함) | 10/10 |
+| 제1~5장 스토리 | 9/9 |
+| Phase10 | 6/6 |
+| 글로벌·선임(phase9, Codex 실행에서 끊겼던 단계) | 9/9 |
+| Python 비GUI `tests.run_headless` | 1,005 OK |
+| 엔진 어댑터 `engine/tests` | 70 OK |
+| JS `tests/*.test.mjs` | 64/64 |
+| Vite 빌드 | 성공 |
+
+결과: [`claude-regression/results.json`](qa/visual-polish/claude-regression/results.json)과 그룹별 로그. 사용성 단계 캡처는 `qa/submission-ux/claude-regression-tutorial/`이며 제2장 실패 결과 화면(재도전·현재 슬롯 계속·메뉴)과 스토리 1~5 랙 시점을 직접 확인했습니다. 기존 테스트 기대값은 바꾸지 않았습니다. Tk GUI 311개는 실행하지 않았습니다.
+
+### 저장·증거 보호
+
+- `protect_visual.py check`: 2차 시작 시 기록한 기존 DB·QA·미추적 파일 **3,176개 변경 0**. Codex 실행의 이전 결과는 `protection-result-codex.json`으로 보존했습니다.
+- `protect_submission.py check`: 1차 기준 **2,698개 변경 0**.
+- 모든 QA 저장은 OS 임시 폴더입니다. 기존 QA 태그 폴더를 덮어쓰거나 사용자 저장을 지우지 않았습니다.

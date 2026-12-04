@@ -85,6 +85,14 @@
 - 가독성 규칙은 `src/submission-ux.css`(마지막 로드)에 모았습니다. 상단 바는 한 줄 유지, 토스트는 3D 화면 아래쪽, 확대 터미널·짧은 화면의 압축 탭 규칙은 유지합니다.
 - 검증: `scripts/submission-ux-qa.mjs --tag=이름`(8812/5212), 직렬 회귀 `scripts/submission-regression.mjs --tag=이름`, 보호 `scripts/protect_submission.py check`. 기록: `docs/3d-world-expansion/QA_REPORT_SUBMISSION_UX.md`·`WORK_LOG_SUBMISSION_UX.md`. 사용자 요청 없이 2차 작업을 시작하지 않습니다.
 
+## 제출 전 2차 시각 개선 인계 (Issue #12)
+
+- `experiment/pre-submission-visual-polish` (Codex 착수 → 사용량 한도로 중단 → Claude Code 완료). 기준 1차 `6997ff7`. 화면 표현만 바꾸며 Python 엔진·게임 규칙·저장 형식·학습 판정은 바꾸지 않습니다.
+- 색·재료 규칙은 `src/visual-polish.css`(그 뒤 `submission-ux.css`가 마지막 로드)와 `scene.js`의 중성 재료에 있습니다. 녹색 상태 LED, 앰버 배정 예정, 고객 점유색, 빨강 장애는 해당 장비에만 쓰고 Bloom은 강화하지 않습니다. 인물은 `src/crew-portrait.js`의 자체 SVG입니다.
+- 엔진 GPU 섀시(A~D-01)의 색은 `slotView()`/`ownerColor()` 결과만 따릅니다. 배정 미리보기(`renderRackPreview`)는 같은 장면·같은 WebGL 컨텍스트에서 선택 랙 앞 열만 클리핑 평면(`PREVIEW_FRONT`, 평면 수 2개 유지)으로 잘라 정면을 그리고 모든 표시 상태를 복원합니다. 현장 [선택 랙 보기]는 랙 냉기 통로 동쪽에서 봅니다. 통로 서쪽 끝에 UPS/CRAC가 있어 서쪽 시점은 가려집니다. 서버동 카메라 이동은 통로 출입 시 위로 돌아가는 곡선입니다.
+- 검증: `scripts/visual-polish-qa.mjs --tag=새이름`(8814/5214, 19장·슬롯 대조), `visual-detail-qa.mjs --tag=새이름`(8815/5215, 초상화·모니터 닫기·미리보기 자원 재사용·안정 FPS), 직렬 회귀 `visual-regression.mjs --tag=새이름`, 보호 `scripts/protect_visual.py check`(3,176개)·`protect_submission.py check`(2,698개). 같은 태그는 덮어쓰지 않습니다. 기록: `docs/3d-world-expansion/QA_REPORT_VISUAL_POLISH.md`·`VISUAL_POLISH_DESIGN.md`·`WORK_LOG_VISUAL_POLISH.md`, 비교 `qa/visual-polish/comparison.html`(Codex)·`comparison-claude.html`(인계 후).
+- 3차 최종 제출 검수·main 병합은 사용자 요청 없이 시작하지 않습니다. README의 제작 동기·교육 철학 본문은 제작자가 편집합니다.
+
 ## 프로젝트 정보
 
 - 프로젝트명: 서버실 생존기 (Server Room Survival)

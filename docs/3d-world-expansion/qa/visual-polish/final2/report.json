@@ -1,0 +1,346 @@
+{
+  "tag": "final2",
+  "checks": [
+    {
+      "name": "world, campus and facility interiors",
+      "pass": true
+    }
+  ],
+  "screenshots": [
+    "01-modes.png",
+    "02-world.png",
+    "03-campus.png",
+    "08-cooling.png",
+    "08-network.png",
+    "04-noc.png",
+    "05-desk.png",
+    "06-plan-a.png",
+    "06-plan-b.png",
+    "FAIL.png"
+  ],
+  "performance": [
+    {
+      "name": "world",
+      "stats": {
+        "fps": 239.99999999999997,
+        "p95FrameMs": 4.300000000001091,
+        "maxFrameMs": 4.300000000001091,
+        "gpuMs": 41.516769103448276
+      },
+      "renderer": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "width": 1016,
+        "height": 567,
+        "dpr": 1,
+        "calls": 697,
+        "triangles": 189302,
+        "geometries": 374,
+        "textures": 48,
+        "camera": [
+          0,
+          27,
+          11.499999999999998
+        ],
+        "target": [
+          0,
+          0,
+          -2.6
+        ],
+        "contextLost": false,
+        "location": "world",
+        "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+        "layers": {
+          "network": true,
+          "cooling": true,
+          "power": true
+        },
+        "nocView": "desk",
+        "clip": [],
+        "clipSlots": 2,
+        "fog": false,
+        "cinematic": false
+      },
+      "heap": {
+        "used": 38137324,
+        "total": 67854396
+      }
+    },
+    {
+      "name": "campus",
+      "stats": {
+        "fps": 239.99999999999997,
+        "p95FrameMs": 4.299999999999272,
+        "maxFrameMs": 4.300000000001091,
+        "gpuMs": 3.0942111999999997
+      },
+      "renderer": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "width": 1016,
+        "height": 567,
+        "dpr": 1,
+        "calls": 253,
+        "triangles": 33370,
+        "geometries": 411,
+        "textures": 59,
+        "camera": [
+          29,
+          27.999999999999996,
+          31
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "contextLost": false,
+        "location": "campus",
+        "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+        "layers": {
+          "network": true,
+          "cooling": true,
+          "power": true
+        },
+        "nocView": "desk",
+        "clip": [],
+        "clipSlots": 2,
+        "fog": true,
+        "cinematic": false
+      },
+      "heap": {
+        "used": 37294136,
+        "total": 67855052
+      }
+    },
+    {
+      "name": "COOLING",
+      "stats": {
+        "fps": 239.99999999999997,
+        "p95FrameMs": 4.299999999999272,
+        "maxFrameMs": 4.299999999999272,
+        "gpuMs": 1.7927263999999996
+      },
+      "renderer": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "width": 1016,
+        "height": 567,
+        "dpr": 1,
+        "calls": 330,
+        "triangles": 76018,
+        "geometries": 459,
+        "textures": 71,
+        "camera": [
+          9.500000000000002,
+          7.5,
+          10.5
+        ],
+        "target": [
+          -0.3,
+          1.2,
+          -1
+        ],
+        "contextLost": false,
+        "location": "room",
+        "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+        "layers": {
+          "network": true,
+          "cooling": true,
+          "power": true
+        },
+        "nocView": "desk",
+        "clip": [],
+        "clipSlots": 2,
+        "fog": false,
+        "cinematic": false
+      },
+      "heap": {
+        "used": 34097494,
+        "total": 69429958
+      }
+    },
+    {
+      "name": "NETWORK",
+      "stats": {
+        "fps": 239.99999999999997,
+        "p95FrameMs": 4.299999999999272,
+        "maxFrameMs": 4.299999999999272,
+        "gpuMs": 2.967842666666668
+      },
+      "renderer": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "width": 1016,
+        "height": 567,
+        "dpr": 1,
+        "calls": 470,
+        "triangles": 50786,
+        "geometries": 480,
+        "textures": 83,
+        "camera": [
+          8.5,
+          6.799999999999999,
+          10.000000000000002
+        ],
+        "target": [
+          -0.5,
+          1.4,
+          -1.5
+        ],
+        "contextLost": false,
+        "location": "room",
+        "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+        "layers": {
+          "network": true,
+          "cooling": true,
+          "power": true
+        },
+        "nocView": "desk",
+        "clip": [],
+        "clipSlots": 2,
+        "fog": false,
+        "cinematic": false
+      },
+      "heap": {
+        "used": 33996531,
+        "total": 68384335
+      }
+    },
+    {
+      "name": "noc",
+      "stats": {
+        "fps": 238.39796567069266,
+        "p95FrameMs": 4.299999999995634,
+        "maxFrameMs": 12.5,
+        "gpuMs": 2.7817056
+      },
+      "renderer": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "width": 1016,
+        "height": 567,
+        "dpr": 1,
+        "calls": 655,
+        "triangles": 182626,
+        "geometries": 607,
+        "textures": 123,
+        "camera": [
+          17.5,
+          8.2,
+          10.5
+        ],
+        "target": [
+          9.2,
+          1.1999999999999997,
+          -2.2
+        ],
+        "contextLost": false,
+        "location": "noc",
+        "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+        "layers": {
+          "network": true,
+          "cooling": true,
+          "power": true
+        },
+        "nocView": "overview",
+        "clip": [
+          {
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "constant": -4.12
+          }
+        ],
+        "clipSlots": 2,
+        "fog": false,
+        "cinematic": false
+      },
+      "heap": {
+        "used": 54300161,
+        "total": 93558793
+      }
+    }
+  ],
+  "errors": [],
+  "slots": [
+    {
+      "rack": "A-01",
+      "expected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "actual": [
+        "planned",
+        "planned",
+        "planned",
+        "planned"
+      ]
+    },
+    {
+      "rack": "B-01",
+      "expected": [
+        0,
+        1
+      ],
+      "actual": [
+        "planned",
+        "planned",
+        "free"
+      ]
+    },
+    {
+      "rack": "C-01",
+      "expected": [
+        0
+      ],
+      "actual": [
+        "planned",
+        "free"
+      ]
+    },
+    {
+      "rack": "A-01",
+      "expected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "actual": [
+        "planned",
+        "planned",
+        "planned",
+        "planned"
+      ]
+    },
+    {
+      "rack": "B-01",
+      "expected": [
+        0
+      ],
+      "actual": [
+        "planned",
+        "free",
+        "free"
+      ]
+    },
+    {
+      "rack": "C-01",
+      "expected": [
+        0,
+        1
+      ],
+      "actual": [
+        "planned",
+        "planned"
+      ]
+    }
+  ],
+  "actions": [],
+  "failure": "AssertionError [ERR_ASSERTION]: preview height 178.453125 >= 180px\n    at file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/visual-polish-qa.mjs:49:105\n    at async check (file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/visual-polish-qa.mjs:18:31)\n    at async file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/visual-polish-qa.mjs:45:3"
+}

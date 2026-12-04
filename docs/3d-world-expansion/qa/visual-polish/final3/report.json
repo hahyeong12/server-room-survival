@@ -1,0 +1,1016 @@
+{
+  "tag": "final3",
+  "checks": [
+    {
+      "name": "world, campus and facility interiors",
+      "pass": true
+    },
+    {
+      "name": "plans A/B, shared 3D preview and exact engine slots",
+      "pass": true
+    },
+    {
+      "name": "actual fault, repair, new observation and tutorial result",
+      "pass": true
+    }
+  ],
+  "screenshots": [
+    "01-modes.png",
+    "02-world.png",
+    "03-campus.png",
+    "08-cooling.png",
+    "08-network.png",
+    "04-noc.png",
+    "05-desk.png",
+    "06-plan-a.png",
+    "06-plan-b.png",
+    "06-plan-1920.png",
+    "06-plan-zoom150-equivalent.png",
+    "07-selected-rack.png",
+    "07-gpu-running.png",
+    "07-aisle.png",
+    "07-hall-ceiling.png",
+    "09-fault.png",
+    "09-diagnosis.png",
+    "09-recovered.png",
+    "10-success.png"
+  ],
+  "performance": [
+    {
+      "name": "world",
+      "stats": {
+        "fps": 240.01920153612295,
+        "p95FrameMs": 4.299999999999272,
+        "maxFrameMs": 4.300000000001091,
+        "gpuMs": 42.34764800000002
+      },
+      "renderer": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "width": 1016,
+        "height": 567,
+        "dpr": 1,
+        "calls": 697,
+        "triangles": 189302,
+        "geometries": 374,
+        "textures": 48,
+        "camera": [
+          0,
+          27,
+          11.499999999999998
+        ],
+        "target": [
+          0,
+          0,
+          -2.6
+        ],
+        "contextLost": false,
+        "location": "world",
+        "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+        "layers": {
+          "network": true,
+          "cooling": true,
+          "power": true
+        },
+        "nocView": "desk",
+        "clip": [],
+        "clipSlots": 2,
+        "fog": false,
+        "cinematic": false
+      },
+      "heap": {
+        "used": 37936830,
+        "total": 68117186
+      }
+    },
+    {
+      "name": "campus",
+      "stats": {
+        "fps": 239.9999999999997,
+        "p95FrameMs": 4.200000000000728,
+        "maxFrameMs": 4.399999999999636,
+        "gpuMs": 3.105270933333333
+      },
+      "renderer": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "width": 1016,
+        "height": 567,
+        "dpr": 1,
+        "calls": 253,
+        "triangles": 33370,
+        "geometries": 411,
+        "textures": 59,
+        "camera": [
+          29,
+          27.999999999999996,
+          31
+        ],
+        "target": [
+          0,
+          0,
+          0
+        ],
+        "contextLost": false,
+        "location": "campus",
+        "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+        "layers": {
+          "network": true,
+          "cooling": true,
+          "power": true
+        },
+        "nocView": "desk",
+        "clip": [],
+        "clipSlots": 2,
+        "fog": true,
+        "cinematic": false
+      },
+      "heap": {
+        "used": 31608570,
+        "total": 67855698
+      }
+    },
+    {
+      "name": "COOLING",
+      "stats": {
+        "fps": 239.99999999999997,
+        "p95FrameMs": 4.299999999999272,
+        "maxFrameMs": 4.30000000000291,
+        "gpuMs": 1.9069818666666667
+      },
+      "renderer": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "width": 1016,
+        "height": 567,
+        "dpr": 1,
+        "calls": 330,
+        "triangles": 76018,
+        "geometries": 459,
+        "textures": 71,
+        "camera": [
+          9.500000000000002,
+          7.5,
+          10.5
+        ],
+        "target": [
+          -0.3,
+          1.2,
+          -1
+        ],
+        "contextLost": false,
+        "location": "room",
+        "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+        "layers": {
+          "network": true,
+          "cooling": true,
+          "power": true
+        },
+        "nocView": "desk",
+        "clip": [],
+        "clipSlots": 2,
+        "fog": false,
+        "cinematic": false
+      },
+      "heap": {
+        "used": 41339412,
+        "total": 68644172
+      }
+    },
+    {
+      "name": "NETWORK",
+      "stats": {
+        "fps": 239.98080153587674,
+        "p95FrameMs": 4.299999999999272,
+        "maxFrameMs": 4.30000000000291,
+        "gpuMs": 2.879103466666665
+      },
+      "renderer": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "width": 1016,
+        "height": 567,
+        "dpr": 1,
+        "calls": 470,
+        "triangles": 50786,
+        "geometries": 480,
+        "textures": 83,
+        "camera": [
+          8.5,
+          6.799999999999999,
+          10.000000000000002
+        ],
+        "target": [
+          -0.5,
+          1.4,
+          -1.5
+        ],
+        "contextLost": false,
+        "location": "room",
+        "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+        "layers": {
+          "network": true,
+          "cooling": true,
+          "power": true
+        },
+        "nocView": "desk",
+        "clip": [],
+        "clipSlots": 2,
+        "fog": false,
+        "cinematic": false
+      },
+      "heap": {
+        "used": 38507922,
+        "total": 69695718
+      }
+    },
+    {
+      "name": "noc",
+      "stats": {
+        "fps": 238.39796567069266,
+        "p95FrameMs": 4.299999999995634,
+        "maxFrameMs": 12.5,
+        "gpuMs": 2.4119765333333327
+      },
+      "renderer": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "width": 1016,
+        "height": 567,
+        "dpr": 1,
+        "calls": 655,
+        "triangles": 182626,
+        "geometries": 607,
+        "textures": 123,
+        "camera": [
+          17.5,
+          8.2,
+          10.5
+        ],
+        "target": [
+          9.2,
+          1.1999999999999997,
+          -2.2
+        ],
+        "contextLost": false,
+        "location": "noc",
+        "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+        "layers": {
+          "network": true,
+          "cooling": true,
+          "power": true
+        },
+        "nocView": "overview",
+        "clip": [
+          {
+            "normal": [
+              1,
+              0,
+              0
+            ],
+            "constant": -4.12
+          }
+        ],
+        "clipSlots": 2,
+        "fog": false,
+        "cinematic": false
+      },
+      "heap": {
+        "used": 43959968,
+        "total": 69441548
+      }
+    },
+    {
+      "name": "rack",
+      "stats": {
+        "fps": 237.64258555133054,
+        "p95FrameMs": 4.30000000000291,
+        "maxFrameMs": 12.5,
+        "gpuMs": 2.9178597333333327
+      },
+      "renderer": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "width": 1016,
+        "height": 567,
+        "dpr": 1,
+        "calls": 506,
+        "triangles": 178804,
+        "geometries": 611,
+        "textures": 124,
+        "camera": [
+          -15.799999999999997,
+          3.1999999999999997,
+          -2.5000000000000013
+        ],
+        "target": [
+          -10.699999999999998,
+          1.7000000000000002,
+          -5.8
+        ],
+        "contextLost": false,
+        "location": "hall",
+        "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+        "layers": {
+          "network": true,
+          "cooling": true,
+          "power": true
+        },
+        "nocView": "desk",
+        "clip": [
+          {
+            "normal": [
+              -1,
+              0,
+              0
+            ],
+            "constant": 4.2
+          },
+          {
+            "normal": [
+              0,
+              -1,
+              0
+            ],
+            "constant": 3.93
+          }
+        ],
+        "clipSlots": 2,
+        "fog": false,
+        "cinematic": false
+      },
+      "heap": {
+        "used": 37606261,
+        "total": 95158309
+      }
+    },
+    {
+      "name": "hall",
+      "stats": {
+        "fps": 236.83587274019024,
+        "p95FrameMs": 4.299999999995634,
+        "maxFrameMs": 12.60000000000582,
+        "gpuMs": 2.8610506666666664
+      },
+      "renderer": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "width": 1016,
+        "height": 567,
+        "dpr": 1,
+        "calls": 846,
+        "triangles": 189782,
+        "geometries": 612,
+        "textures": 125,
+        "camera": [
+          12.999999999999995,
+          20,
+          22.999999999999996
+        ],
+        "target": [
+          -6.4,
+          0,
+          -0.3999999999999999
+        ],
+        "contextLost": false,
+        "location": "hall",
+        "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+        "layers": {
+          "network": true,
+          "cooling": true,
+          "power": true
+        },
+        "nocView": "desk",
+        "clip": [
+          {
+            "normal": [
+              -1,
+              0,
+              0
+            ],
+            "constant": 4.2
+          }
+        ],
+        "clipSlots": 2,
+        "fog": false,
+        "cinematic": false
+      },
+      "heap": {
+        "used": 44907317,
+        "total": 100901121
+      }
+    }
+  ],
+  "errors": [],
+  "slots": [
+    {
+      "rack": "A-01",
+      "expected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "actual": [
+        "planned",
+        "planned",
+        "planned",
+        "planned"
+      ]
+    },
+    {
+      "rack": "B-01",
+      "expected": [
+        0,
+        1
+      ],
+      "actual": [
+        "planned",
+        "planned",
+        "free"
+      ]
+    },
+    {
+      "rack": "C-01",
+      "expected": [
+        0
+      ],
+      "actual": [
+        "planned",
+        "free"
+      ]
+    },
+    {
+      "rack": "A-01",
+      "expected": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "actual": [
+        "planned",
+        "planned",
+        "planned",
+        "planned"
+      ]
+    },
+    {
+      "rack": "B-01",
+      "expected": [
+        0
+      ],
+      "actual": [
+        "planned",
+        "free",
+        "free"
+      ]
+    },
+    {
+      "rack": "C-01",
+      "expected": [
+        0,
+        1
+      ],
+      "actual": [
+        "planned",
+        "planned"
+      ]
+    },
+    {
+      "running": "A-01",
+      "slots": [
+        "mine",
+        "mine",
+        "mine",
+        "mine"
+      ]
+    },
+    {
+      "running": "B-01",
+      "slots": [
+        "mine",
+        "free",
+        "free"
+      ]
+    },
+    {
+      "running": "C-01",
+      "slots": [
+        "mine",
+        "mine"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "t": 5572,
+      "clock": "D1 09:00",
+      "action": {
+        "type": "confirm_briefing"
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": "campus-info"
+    },
+    {
+      "t": 6149,
+      "clock": "D1 09:00",
+      "action": {
+        "type": "navigate",
+        "route": "world",
+        "via": "tab"
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": "campus-info"
+    },
+    {
+      "t": 11577,
+      "clock": "D1 09:00",
+      "action": {
+        "type": "select_country",
+        "id": "SG"
+      },
+      "ok": true,
+      "message": "Merlion AI · 생성형 AI 모델 학습 요청 · 신규 요청",
+      "hint": "",
+      "step": "campus-info"
+    },
+    {
+      "t": 12226,
+      "clock": "D1 09:00",
+      "action": {
+        "type": "navigate",
+        "route": "campus",
+        "via": "tab"
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": "campus-info"
+    },
+    {
+      "t": 17837,
+      "clock": "D1 09:00",
+      "action": {
+        "type": "select_facility",
+        "id": "COOLING",
+        "via": "pick"
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": "enter"
+    },
+    {
+      "t": 17845,
+      "clock": "D1 09:00",
+      "action": {
+        "type": "select_facility",
+        "id": "COOLING",
+        "via": "pick"
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": "enter"
+    },
+    {
+      "t": 17852,
+      "clock": "D1 09:00",
+      "action": {
+        "type": "navigate",
+        "route": "room",
+        "via": "dblclick",
+        "building": "COOLING"
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": "back"
+    },
+    {
+      "t": 23481,
+      "clock": "D1 09:00",
+      "action": {
+        "type": "navigate",
+        "route": "campus",
+        "via": "back"
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": "read"
+    },
+    {
+      "t": 25031,
+      "clock": "D1 09:00",
+      "action": {
+        "type": "select_facility",
+        "id": "NETWORK",
+        "via": "pick"
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": "read"
+    },
+    {
+      "t": 25047,
+      "clock": "D1 09:00",
+      "action": {
+        "type": "select_facility",
+        "id": "NETWORK",
+        "via": "pick"
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": "read"
+    },
+    {
+      "t": 25055,
+      "clock": "D1 09:00",
+      "action": {
+        "type": "navigate",
+        "route": "room",
+        "via": "dblclick",
+        "building": "NETWORK"
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": "read"
+    },
+    {
+      "t": 30676,
+      "clock": "D1 09:00",
+      "action": {
+        "type": "navigate",
+        "route": "campus",
+        "via": "back"
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": "read"
+    },
+    {
+      "t": 32805,
+      "clock": "D1 09:00",
+      "action": {
+        "type": "navigate",
+        "route": "noc",
+        "via": "tab"
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": "read"
+    },
+    {
+      "t": 42361,
+      "clock": "D1 09:00",
+      "action": {
+        "type": "read_request",
+        "rid": 1
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": "compare"
+    },
+    {
+      "t": 45242,
+      "clock": "D1 09:00",
+      "action": {
+        "type": "view_plans",
+        "rid": 1
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": "choose"
+    },
+    {
+      "t": 45569,
+      "clock": "D1 09:00",
+      "action": {
+        "type": "select_plan",
+        "rid": 1,
+        "mode": "performance",
+        "index": 0,
+        "slices": [
+          {
+            "server": "A",
+            "rack": "A-01",
+            "gpuSlots": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "gpu": 4,
+            "power": 4
+          },
+          {
+            "server": "B",
+            "rack": "B-01",
+            "gpuSlots": [
+              0,
+              1
+            ],
+            "gpu": 2,
+            "power": 2
+          },
+          {
+            "server": "C",
+            "rack": "C-01",
+            "gpuSlots": [
+              0
+            ],
+            "gpu": 1,
+            "power": 1
+          }
+        ]
+      },
+      "ok": true,
+      "message": "고성능 모드 · 배정안 1 선택 (자원 미점유). 서버동에서 시작하세요.",
+      "hint": "",
+      "step": "hall"
+    },
+    {
+      "t": 48231,
+      "clock": "D1 09:00",
+      "action": {
+        "type": "select_plan",
+        "rid": 1,
+        "mode": "performance",
+        "index": 1,
+        "slices": [
+          {
+            "server": "A",
+            "rack": "A-01",
+            "gpuSlots": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "gpu": 4,
+            "power": 4
+          },
+          {
+            "server": "B",
+            "rack": "B-01",
+            "gpuSlots": [
+              0
+            ],
+            "gpu": 1,
+            "power": 2
+          },
+          {
+            "server": "C",
+            "rack": "C-01",
+            "gpuSlots": [
+              0,
+              1
+            ],
+            "gpu": 2,
+            "power": 1
+          }
+        ]
+      },
+      "ok": true,
+      "message": "고성능 모드 · 배정안 2 선택 (자원 미점유). 서버동에서 시작하세요.",
+      "hint": "",
+      "step": "hall"
+    },
+    {
+      "t": 51609,
+      "clock": "D1 09:00",
+      "action": {
+        "type": "navigate",
+        "route": "hall",
+        "via": "button"
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": "rack"
+    },
+    {
+      "t": 51622,
+      "clock": "D1 09:00",
+      "action": {
+        "type": "inspect_rack",
+        "rack": "A-01"
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": "start"
+    },
+    {
+      "t": 53701,
+      "clock": "D1 09:00",
+      "action": {
+        "type": "start_job",
+        "rid": 1,
+        "rack": "A-01"
+      },
+      "ok": true,
+      "message": "고성능 모드 시작 · 엔진이 GPU 7 / 전력 7을 점유했습니다.",
+      "hint": "",
+      "step": "time"
+    },
+    {
+      "t": 66019,
+      "clock": "D1 09:10",
+      "action": {
+        "type": "advance_time",
+        "minutes": 10
+      },
+      "ok": true,
+      "message": "10분 진행 · 현재 D1 09:10",
+      "hint": "",
+      "step": "diagnose"
+    },
+    {
+      "t": 66336,
+      "clock": "D1 09:10",
+      "action": {
+        "type": "navigate",
+        "route": "hall",
+        "via": "tab"
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": "diagnose"
+    },
+    {
+      "t": 67748,
+      "clock": "D1 09:10",
+      "action": {
+        "type": "inspect_rack",
+        "rack": "A-01"
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": "diagnose"
+    },
+    {
+      "t": 69869,
+      "clock": "D1 09:10",
+      "action": {
+        "type": "navigate",
+        "route": "noc",
+        "via": "tab"
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": "diagnose"
+    },
+    {
+      "t": 71280,
+      "clock": "D1 09:10",
+      "action": {
+        "type": "diagnose",
+        "rid": 1
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": "respond"
+    },
+    {
+      "t": 72088,
+      "clock": "D1 09:10",
+      "action": {
+        "type": "begin_repair",
+        "rid": 1,
+        "server": "A"
+      },
+      "ok": true,
+      "message": "Server A 장비 복구 시작 · 가상 시간 20분 필요",
+      "hint": "",
+      "step": "recover"
+    },
+    {
+      "t": 72390,
+      "clock": "D1 09:20",
+      "action": {
+        "type": "advance_time",
+        "minutes": 10
+      },
+      "ok": true,
+      "message": "10분 진행 · 현재 D1 09:20",
+      "hint": "",
+      "step": "recover"
+    },
+    {
+      "t": 72681,
+      "clock": "D1 09:30",
+      "action": {
+        "type": "advance_time",
+        "minutes": 10
+      },
+      "ok": true,
+      "message": "10분 진행 · 현재 D1 09:30",
+      "hint": "",
+      "step": "verify"
+    },
+    {
+      "t": 72962,
+      "clock": "D1 09:30",
+      "action": {
+        "type": "navigate",
+        "route": "hall",
+        "via": "tab"
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": "verify"
+    },
+    {
+      "t": 74359,
+      "clock": "D1 09:30",
+      "action": {
+        "type": "inspect_rack",
+        "rack": "A-01"
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": "verify"
+    },
+    {
+      "t": 74657,
+      "clock": "D1 09:30",
+      "action": {
+        "type": "verify",
+        "rid": 1,
+        "rack": "A-01"
+      },
+      "ok": true,
+      "message": "사후 확인 완료 · Server A HEALTHY · 작업 running · 진행률 0% · 배정 유지",
+      "hint": "",
+      "step": "finish"
+    },
+    {
+      "t": 75527,
+      "clock": "D1 09:40",
+      "action": {
+        "type": "advance_time",
+        "minutes": 10
+      },
+      "ok": true,
+      "message": "10분 진행 · 현재 D1 09:40",
+      "hint": "",
+      "step": "report"
+    },
+    {
+      "t": 75852,
+      "clock": "D1 09:40",
+      "action": {
+        "type": "navigate",
+        "route": "noc",
+        "via": "tab"
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": "report"
+    },
+    {
+      "t": 77556,
+      "clock": "D1 09:40",
+      "action": {
+        "type": "report",
+        "rid": 1
+      },
+      "ok": true,
+      "message": "",
+      "hint": "",
+      "step": null
+    }
+  ],
+  "zoom": {
+    "physical": [
+      1920,
+      1080
+    ],
+    "cssViewport": [
+      1280,
+      720
+    ],
+    "note": "150% zoom layout equivalent (CSS viewport); no claim of changing Chrome zoom setting"
+  }
+}

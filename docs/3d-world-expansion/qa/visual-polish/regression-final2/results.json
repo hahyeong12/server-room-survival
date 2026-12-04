@@ -1,0 +1,46 @@
+{
+  "tag": "regression-final2",
+  "startedAt": "2026-12-04T16:11:43.736Z",
+  "checks": [
+    {
+      "name": "submission-ux",
+      "pass": true,
+      "code": 0,
+      "ms": 151634,
+      "total": 4,
+      "errors": []
+    },
+    {
+      "name": "release",
+      "pass": true,
+      "code": 0,
+      "ms": 109774,
+      "total": 7,
+      "errors": []
+    },
+    {
+      "name": "linux",
+      "pass": true,
+      "code": 0,
+      "ms": 122099,
+      "total": 10,
+      "errors": []
+    },
+    {
+      "name": "story",
+      "pass": true,
+      "code": 0,
+      "ms": 352474,
+      "total": 9,
+      "errors": []
+    },
+    {
+      "name": "phase10",
+      "pass": true,
+      "code": 0,
+      "ms": 163869,
+      "total": 6,
+      "errors": []
+    }
+  ]
+}
