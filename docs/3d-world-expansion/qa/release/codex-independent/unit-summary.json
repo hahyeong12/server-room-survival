@@ -1,0 +1,36 @@
+{
+  "source": "ce88d648cdb08f81a3755e4d31a933d477e955be",
+  "dateKST": "2026-12-04",
+  "runs": [
+    {
+      "command": "python -X utf8 -m tests.run_headless",
+      "passed": 1005,
+      "evidence": "python-headless.log"
+    },
+    {
+      "command": "python -X utf8 -m unittest discover -s engine/tests -t . -q",
+      "cwd": "prototypes/3d-datacenter-001",
+      "passed": 67,
+      "warnings": "ResourceWarning during HTTP error-path tests; suite OK"
+    },
+    {
+      "command": "node --test tests/*.test.mjs",
+      "cwd": "prototypes/3d-datacenter-001",
+      "passed": 64,
+      "failed": 0
+    },
+    {
+      "command": "node node_modules/vite/bin/vite.js build",
+      "cwd": "prototypes/3d-datacenter-001",
+      "passed": true,
+      "warnings": "existing >500 kB chunk warning"
+    }
+  ],
+  "productChanges": false,
+  "priorFullRegression": {
+    "pass": 14,
+    "total": 14,
+    "rerun": false,
+    "codeMatches": true
+  }
+}

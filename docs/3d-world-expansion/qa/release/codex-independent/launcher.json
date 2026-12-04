@@ -1,0 +1,15 @@
+{
+  "source": "ce88d648cdb08f81a3755e4d31a933d477e955be",
+  "temporaryCheckout": "C:\\Users\\hahye\\AppData\\Local\\Temp\\srs-launcher-audit-4n2uvkt9",
+  "checks": [
+    "fresh source: npm ci -> engine health -> 3D Vite page -> actual isolated Chrome tab",
+    "debugpy subProcess:false: occupied preferred ports -> 8875/5275; first instance remains healthy",
+    "forced second launcher exit closes only its engine/Vite; first still serves",
+    "forced first launcher exit closes its engine/Vite; opened browser survives",
+    "first run installs; second skips installation; no Job assignment warning"
+  ],
+  "limits": [
+    "VS Code F5 key and OS default browser association not exercised"
+  ],
+  "pass": true
+}

@@ -1,0 +1,110 @@
+{
+  "checks": [
+    {
+      "name": "A and B each start their exact engine allocation and light those actual 3D slots",
+      "pass": true,
+      "ms": 17939
+    },
+    {
+      "name": "short story demo: route -> GPU selection -> actual start -> automatic engine progress -> result",
+      "pass": true,
+      "ms": 18221
+    },
+    {
+      "name": "new tutorial hardware fault stops automatic time and freezes progress until a response",
+      "pass": true,
+      "ms": 16008
+    }
+  ],
+  "errors": [],
+  "notes": [
+    {
+      "allocations": [
+        [
+          {
+            "server": "A",
+            "rack": "A-01",
+            "gpuSlots": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "gpu": 4,
+            "power": 4
+          },
+          {
+            "server": "B",
+            "rack": "B-01",
+            "gpuSlots": [
+              0,
+              1
+            ],
+            "gpu": 2,
+            "power": 2
+          },
+          {
+            "server": "C",
+            "rack": "C-01",
+            "gpuSlots": [
+              0
+            ],
+            "gpu": 1,
+            "power": 1
+          }
+        ],
+        [
+          {
+            "server": "A",
+            "rack": "A-01",
+            "gpuSlots": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "gpu": 4,
+            "power": 4
+          },
+          {
+            "server": "B",
+            "rack": "B-01",
+            "gpuSlots": [
+              0
+            ],
+            "gpu": 1,
+            "power": 2
+          },
+          {
+            "server": "C",
+            "rack": "C-01",
+            "gpuSlots": [
+              0,
+              1
+            ],
+            "gpu": 2,
+            "power": 1
+          }
+        ]
+      ]
+    },
+    {
+      "firstJobMs": 18221,
+      "clock": "D1 09:30",
+      "progress": 100,
+      "limit": "Scripted clicks do not establish human reading time or enjoyment."
+    },
+    {
+      "fault": {
+        "server": "A",
+        "rack": "A-01",
+        "minute": 540,
+        "rid": 1
+      },
+      "clock": "D1 09:10"
+    }
+  ],
+  "startedAt": "2026-12-04T02:13:31.467Z",
+  "finishedAt": "2026-12-04T02:14:24.557Z",
+  "pass": true
+}

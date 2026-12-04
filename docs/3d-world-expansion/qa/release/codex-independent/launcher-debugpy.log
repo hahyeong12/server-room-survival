@@ -1,0 +1,17 @@
+0.01s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[서버실 생존기] 서버실 생존기 3D를 준비합니다.
+[서버실 생존기] Python 3.14.6 · Node.js v26.13.1 · 프로젝트 C:\Users\hahye\AppData\Local\Temp\srs-launcher-audit-4n2uvkt9
+[서버실 생존기] 기본 포트를 다른 프로그램이 사용 중이라 엔진 8875 · 화면 5275 포트를 씁니다 (다른 프로그램은 그대로 둡니다).
+[서버실 생존기] Python 게임 엔진 시작…
+[서버실 생존기] 3D 화면(Vite) 시작…
+SRS 3D engine ready on http://127.0.0.1:8875  (saves: C:\Users\hahye\AppData\Local\Temp\srs-launcher-audit-4n2uvkt9\prototypes\3d-datacenter-001\saves)
+
+  VITE v7.3.8  ready in 236 ms
+
+  ➜  Local:   http://127.0.0.1:5275/
+
+[서버실 생존기] 준비 완료 → http://127.0.0.1:5275/
+[서버실 생존기] 브라우저가 열리지 않으면 위 주소를 Chrome 또는 Edge에 붙여 넣으세요. 끝내려면 이 터미널에서 Ctrl+C.

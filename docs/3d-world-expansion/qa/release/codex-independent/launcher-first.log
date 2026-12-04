@@ -1,0 +1,22 @@
+[서버실 생존기] 서버실 생존기 3D를 준비합니다.
+[서버실 생존기] Python 3.14.6 · Node.js v26.13.1 · 프로젝트 C:\Users\hahye\AppData\Local\Temp\srs-launcher-audit-4n2uvkt9
+[서버실 생존기] 3D 화면에 필요한 패키지를 설치합니다 (처음 한 번, 1~3분 · 인터넷 필요)…
+[서버실 생존기]   실행: npm ci  (폴더: prototypes\3d-datacenter-001)
+
+added 16 packages in 3s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+[서버실 생존기] 패키지 설치 완료.
+[서버실 생존기] 기본 포트를 다른 프로그램이 사용 중이라 엔진 8865 · 화면 5265 포트를 씁니다 (다른 프로그램은 그대로 둡니다).
+[서버실 생존기] Python 게임 엔진 시작…
+[서버실 생존기] 3D 화면(Vite) 시작…
+
+  VITE v7.3.8  ready in 236 ms
+
+  ➜  Local:   http://127.0.0.1:5265/
+SRS 3D engine ready on http://127.0.0.1:8865  (saves: C:\Users\hahye\AppData\Local\Temp\srs-launcher-audit-4n2uvkt9\prototypes\3d-datacenter-001\saves)
+
+[서버실 생존기] 준비 완료 → http://127.0.0.1:5265/
+[서버실 생존기] 브라우저가 열리지 않으면 위 주소를 Chrome 또는 Edge에 붙여 넣으세요. 끝내려면 이 터미널에서 Ctrl+C.

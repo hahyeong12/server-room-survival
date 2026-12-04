@@ -1,0 +1,104 @@
+{
+  "checks": [
+    {
+      "name": "A and B each start their exact engine allocation and light those actual 3D slots",
+      "pass": true,
+      "ms": 17467
+    },
+    {
+      "name": "short story demo: route -> GPU selection -> actual start -> automatic engine progress -> result",
+      "pass": false,
+      "error": "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-read-request=\"1\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button class=\"primary\" data-read-request=\"1\" data-focus-key=\"read\">요청서 다시 읽기</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <section id=\"talk\" data-event=\"\" aria-live=\"polite\" data-role=\"mentor\" aria-label=\"선배와의 대화\">…</section> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"talk-row\">…</div> from <section id=\"talk\" data-event=\"\" aria-live=\"polite\" data-role=\"mentor\" aria-label=\"선배와의 대화\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and stable\u001b[22m\n\u001b[2m      - scrolling into view if needed\u001b[22m\n\u001b[2m      - done scrolling\u001b[22m\n\u001b[2m      - <section id=\"talk\" data-event=\"\" aria-live=\"polite\" data-role=\"mentor\" aria-label=\"선배와의 대화\">…</section> intercepts pointer events\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    14 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <section id=\"talk\" data-event=\"\" aria-live=\"polite\" data-role=\"mentor\" aria-label=\"선배와의 대화\">…</section> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <div class=\"talk-row\">…</div> from <section id=\"talk\" data-event=\"\" aria-live=\"polite\" data-role=\"mentor\" aria-label=\"선배와의 대화\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <section id=\"talk\" data-event=\"\" aria-live=\"polite\" data-role=\"mentor\" aria-label=\"선배와의 대화\">…</section> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m       - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is visible, enabled and stable\u001b[22m\n\u001b[2m       - scrolling into view if needed\u001b[22m\n\u001b[2m       - done scrolling\u001b[22m\n\u001b[2m       - <section id=\"talk\" data-event=\"\" aria-live=\"polite\" data-role=\"mentor\" aria-label=\"선배와의 대화\">…</section> intercepts pointer events\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <section id=\"talk\" data-event=\"\" aria-live=\"polite\" data-role=\"mentor\" aria-label=\"선배와의 대화\">…</section> intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\u001b[2m    - waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m    - element is visible, enabled and stable\u001b[22m\n\u001b[2m    - scrolling into view if needed\u001b[22m\n\u001b[2m    - done scrolling\u001b[22m\n\u001b[2m    - <div class=\"talk-row\">…</div> from <section id=\"talk\" data-event=\"\" aria-live=\"polite\" data-role=\"mentor\" aria-label=\"선배와의 대화\">…</section> subtree intercepts pointer events\u001b[22m\n\u001b[2m  - retrying click action\u001b[22m\n\u001b[2m    - waiting 500ms\u001b[22m\n\n    at click (C:\\Users\\hahye\\Desktop\\server-room-survival\\prototypes\\3d-datacenter-001\\scripts\\phase6-ui.mjs:9:74)\n    at Module.read (C:\\Users\\hahye\\Desktop\\server-room-survival\\prototypes\\3d-datacenter-001\\scripts\\phase6-ui.mjs:46:73)\n    at async start (C:\\Users\\hahye\\Desktop\\server-room-survival\\prototypes\\3d-datacenter-001\\scripts\\independent-release-qa.mjs:31:40)\n    at async file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/independent-release-qa.mjs:59:5\n    at async check (C:\\Users\\hahye\\Desktop\\server-room-survival\\prototypes\\3d-datacenter-001\\scripts\\independent-release-qa.mjs:44:54)\n    at async file:///C:/Users/hahye/Desktop/server-room-survival/prototypes/3d-datacenter-001/scripts/independent-release-qa.mjs:53:3"
+    },
+    {
+      "name": "new tutorial hardware fault stops automatic time and freezes progress until a response",
+      "pass": true,
+      "ms": 15994
+    }
+  ],
+  "errors": [],
+  "notes": [
+    {
+      "allocations": [
+        [
+          {
+            "server": "A",
+            "rack": "A-01",
+            "gpuSlots": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "gpu": 4,
+            "power": 4
+          },
+          {
+            "server": "B",
+            "rack": "B-01",
+            "gpuSlots": [
+              0,
+              1
+            ],
+            "gpu": 2,
+            "power": 2
+          },
+          {
+            "server": "C",
+            "rack": "C-01",
+            "gpuSlots": [
+              0
+            ],
+            "gpu": 1,
+            "power": 1
+          }
+        ],
+        [
+          {
+            "server": "A",
+            "rack": "A-01",
+            "gpuSlots": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "gpu": 4,
+            "power": 4
+          },
+          {
+            "server": "B",
+            "rack": "B-01",
+            "gpuSlots": [
+              0
+            ],
+            "gpu": 1,
+            "power": 2
+          },
+          {
+            "server": "C",
+            "rack": "C-01",
+            "gpuSlots": [
+              0,
+              1
+            ],
+            "gpu": 2,
+            "power": 1
+          }
+        ]
+      ]
+    },
+    {
+      "fault": {
+        "server": "A",
+        "rack": "A-01",
+        "minute": 540,
+        "rid": 1
+      },
+      "clock": "D1 09:10"
+    }
+  ],
+  "startedAt": "2026-12-04T02:11:48.868Z",
+  "finishedAt": "2026-12-04T02:12:58.069Z",
+  "pass": false
+}

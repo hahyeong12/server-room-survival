@@ -1,0 +1,145 @@
+{
+  "protected": 2537,
+  "changed": [],
+  "unchanged": true,
+  "previousBaselineProtected": 1794,
+  "rootDatabases": 34,
+  "media": [
+    {
+      "file": "01-mode-select.jpg",
+      "size": [
+        1600,
+        900
+      ],
+      "frames": 1,
+      "durationMs": 0,
+      "unique": 1,
+      "bytes": 144541
+    },
+    {
+      "file": "02-monitor.jpg",
+      "size": [
+        1600,
+        900
+      ],
+      "frames": 1,
+      "durationMs": 0,
+      "unique": 1,
+      "bytes": 149275
+    },
+    {
+      "file": "03-route-map.jpg",
+      "size": [
+        1600,
+        900
+      ],
+      "frames": 1,
+      "durationMs": 0,
+      "unique": 1,
+      "bytes": 86333
+    },
+    {
+      "file": "04-gpu-plan.jpg",
+      "size": [
+        1600,
+        900
+      ],
+      "frames": 1,
+      "durationMs": 0,
+      "unique": 1,
+      "bytes": 204533
+    },
+    {
+      "file": "05-server-hall.jpg",
+      "size": [
+        1600,
+        900
+      ],
+      "frames": 1,
+      "durationMs": 0,
+      "unique": 1,
+      "bytes": 208025
+    },
+    {
+      "file": "06-recovery.jpg",
+      "size": [
+        1600,
+        900
+      ],
+      "frames": 1,
+      "durationMs": 0,
+      "unique": 1,
+      "bytes": 172749
+    },
+    {
+      "file": "07-cooling-plant.jpg",
+      "size": [
+        1600,
+        900
+      ],
+      "frames": 1,
+      "durationMs": 0,
+      "unique": 1,
+      "bytes": 185597
+    },
+    {
+      "file": "08-linux.jpg",
+      "size": [
+        1600,
+        900
+      ],
+      "frames": 1,
+      "durationMs": 0,
+      "unique": 1,
+      "bytes": 184083
+    },
+    {
+      "file": "allocation.gif",
+      "size": [
+        960,
+        540
+      ],
+      "frames": 12,
+      "durationMs": 4320,
+      "unique": 12,
+      "bytes": 167519
+    },
+    {
+      "file": "recovery.gif",
+      "size": [
+        960,
+        540
+      ],
+      "frames": 18,
+      "durationMs": 4680,
+      "unique": 18,
+      "bytes": 165416
+    },
+    {
+      "file": "route.gif",
+      "size": [
+        960,
+        540
+      ],
+      "frames": 14,
+      "durationMs": 1540,
+      "unique": 14,
+      "bytes": 70958
+    }
+  ],
+  "readmeMissingLinks": [],
+  "branchAncestryAtStart": {
+    "origin": true,
+    "origin/archive/tk-2d-final": true,
+    "origin/experiment/3d-campaign-phase5": true,
+    "origin/experiment/3d-final-integration-phase10": true,
+    "origin/experiment/3d-global-operations-phase6": true,
+    "origin/experiment/3d-growth-balance-phase9": true,
+    "origin/experiment/3d-incident-response-phase7": true,
+    "origin/experiment/3d-linux-learning-phase8": true,
+    "origin/experiment/3d-playable-phase4": true,
+    "origin/experiment/3d-release-polish": true,
+    "origin/experiment/3d-ux-phase3-2": true,
+    "origin/main": true
+  }
+}
