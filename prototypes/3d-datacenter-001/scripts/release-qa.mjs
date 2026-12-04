@@ -74,8 +74,9 @@ try{
     const x=(await G()).requests.find(q=>q.id===r.id);assert.ok(x.review,'review attached to the finished request');assert.equal(x.review.kind,'expired');assert.equal(x.review.level,'full');
     if(await page.locator('#screen-dialog[open] [data-review]').count()){await shot('02-review-screen.png');}
     await page.keyboard.press('Escape').catch(()=>{});if(await page.locator('#screen-dialog[open]').count())await page.evaluate(()=>document.querySelector('#screen-dialog')?.close());
-    await U.selectRow(page,r.id).catch(()=>{});await U.tab(page,'result');await page.waitForSelector(`[data-review="expired"][data-rid="${r.id}"]`);
-    const text=await page.locator(`[data-review="expired"][data-rid="${r.id}"]`).textContent();
+    await U.selectRow(page,r.id).catch(()=>{});await U.tab(page,'result');
+    const review=page.locator(`#workstation [data-pane="result"] [data-review="expired"][data-rid="${r.id}"]`);await review.waitFor();
+    const text=await review.textContent();
     assert.match(text,/최종 접수/);await shot('02-review-result-tab.png');
   });
   await check('3 plan options differ and the rack preview / selection match the engine option',async()=>{
