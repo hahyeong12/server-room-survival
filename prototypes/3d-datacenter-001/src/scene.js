@@ -431,8 +431,12 @@ export function createScene(container, facility, onSelect, options = {}) {
     aisle: { eye: [.9, 2.15, 2.25], target: [-10.5, 1.8, 2.25] },
   };
   if (options.worldMode) viewPositions.overview = { eye: [13, 20, 23], target: [-6.4, 0, -.4] };
-  function moveTo(eye, target) {
-    transition = { from: camera.position.clone(), to: V(...eye), targetFrom: controls.target.clone(), targetTo: V(...target), progress: 0 };
+  // A camera inside a 1.85m rack aisle must not fly through the neighbouring rows: leaving the aisle rises first and
+  // an aisle destination is entered from straight above (cubic path). Start and end points are unchanged.
+  function moveTo(eye, target, enterFromAbove = false) {
+    const from = camera.position.clone(), to = V(...eye), lift = Math.max(5.2, Math.min(from.y, 9));
+    const c1 = location === 'hall' && from.y < 3.3 ? V(from.x, lift, from.z) : null, c2 = enterFromAbove ? V(to.x, lift, to.z) : null;
+    transition = { from, to, c1: c1 || (c2 && from), c2: c2 || (c1 && to), targetFrom: controls.target.clone(), targetTo: V(...target), progress: 0 };
   }
   function view(name, immediate = false) {
     const v = viewPositions[name]; if (!v) return;
@@ -442,8 +446,11 @@ export function createScene(container, facility, onSelect, options = {}) {
   function focus() {
     if (options.worldMode && location !== 'hall' && location !== 'noc') { setLocation(location); return; }
     const a = facility.assets.find(a => a.id === facility.selectedId);
-    // Approach the first-column engine racks from the service aisle; the next row must not hide their GPU face.
-    if (a) moveTo([a.x - 5.1, 3.2, a.z + 3.3], [a.x, 1.7, a.z]);
+    // Stand in the rack's own cold aisle, east of it: the aisle's west end holds the UPS/CRAC cabinets (they hid the
+    // engine racks from the old west-side camera) and the next row's backs bound it on the other side.
+    // Looking slightly past the rack keeps it right of centre, clear of the scene menu on the left.
+    if (a?.kind === 'rack') moveTo([a.x + 2.0, 2.85, a.z + 2.3], [a.x - 1.4, 1.45, a.z + .2], camera.position.distanceTo(V(a.x + 2.0, 2.85, a.z + 2.3)) > 1.5);
+    else if (a) moveTo([a.x - 5.1, 3.2, a.z + 3.3], [a.x, 1.7, a.z]);
   }
   function hit(event) {
     const r = renderer.domElement.getBoundingClientRect(); pointer.set((event.clientX - r.left) / r.width * 2 - 1, -(event.clientY - r.top) / r.height * 2 + 1);
@@ -558,7 +565,9 @@ export function createScene(container, facility, onSelect, options = {}) {
     if (transition) {
       transition.progress = Math.min(1, transition.progress + dt / 1.15);
       const k = transition.progress * transition.progress * (3 - 2 * transition.progress);
-      camera.position.lerpVectors(transition.from, transition.to, k); controls.target.lerpVectors(transition.targetFrom, transition.targetTo, k);
+      if (transition.c1) { const u = 1 - k; camera.position.copy(transition.from).multiplyScalar(u * u * u).addScaledVector(transition.c1, 3 * u * u * k).addScaledVector(transition.c2, 3 * u * k * k).addScaledVector(transition.to, k * k * k); }
+      else camera.position.lerpVectors(transition.from, transition.to, k);
+      controls.target.lerpVectors(transition.targetFrom, transition.targetTo, k);
       if (transition.progress === 1) transition = null;
     }
     if (keys.size && !transition) {
@@ -716,6 +725,10 @@ export function createScene(container, facility, onSelect, options = {}) {
   // A second camera on the SAME hall geometry and GPU plates. Render only on plan changes, copy immediately
   // to the monitor canvas, then restore every view setting. No second WebGL context or simulation action.
   const previewCamera = new THREE.PerspectiveCamera(56, 20/11, .1, 100);
+  // Each engine rack faces +z across a 1.85m cold aisle whose west end holds UPS/CRAC cabinets, so no camera inside
+  // the room sees a whole rack front. The preview cuts away only the row in front (z > rack + 1.6, the clip set keeps
+  // its two-plane size so no shader is recompiled) and looks straight at the selected rack's GPU chassis.
+  const PREVIEW_FRONT = new THREE.Plane(V(0, 0, -1), 0);
   function renderRackPreview(canvas, game, request, parts, rack) {
     if (!worldGeometry || !canvas.isConnected) return;
     const rect=canvas.getBoundingClientRect(),aspect=Math.max(.8,rect.width/Math.max(1,rect.height));
@@ -728,14 +741,20 @@ export function createScene(container, facility, onSelect, options = {}) {
     const targets=(parts?.length?parts:game.servers.map(s=>({rack:s.rack}))).map(p=>facility.assets.find(a=>a.id===p.rack)).filter(Boolean);
     const focusRack=facility.assets.find(a=>a.id===rack),z=focusRack?.z??targets.reduce((sum,a)=>sum+a.z,0)/Math.max(1,targets.length);
     const span=focusRack?0:Math.max(...targets.map(a=>a.z))-Math.min(...targets.map(a=>a.z));
-    // The small viewport is wide: a lower lens and the service aisle show the real front-panel GPU plates.
+    // Front view of the selected rack's GPU chassis (GPU 01 at the bottom .. top), slightly off-axis for depth.
+    // A taller canvas gets a lens that keeps the whole rack in frame; a wide one keeps the GPU stack large.
     previewCamera.aspect=w/h;
-    if(focusRack)previewCamera.position.set(focusRack.x-1.2,2.2,z+2.8);
-    else previewCamera.position.set(-17-span*.25,5+span*.35,z+6+span*.25);
-    previewCamera.lookAt(focusRack?.x??-10.7,1.6,z);previewCamera.updateProjectionMatrix();
+    if(focusRack){
+      const dist=w/h>2?3.15:3.55;previewCamera.fov=w/h>2?46:50;
+      previewCamera.position.set(focusRack.x+.42,1.82,z+dist);previewCamera.lookAt(focusRack.x+.06,1.5,z+.4);
+      PREVIEW_FRONT.constant=z+1.6;
+    } else {
+      previewCamera.fov=56;previewCamera.position.set(-17-span*.25,5+span*.35,z+6+span*.25);previewCamera.lookAt(-10.7,1.6,z);
+    }
+    previewCamera.updateProjectionMatrix();
     try {
       groups.forEach(g=>g.visible=false);originalRoom.visible=separation.hall.visible=true;
-      renderer.clippingPlanes=CLIP.hall;scene.fog=null;
+      renderer.clippingPlanes=focusRack?[PREVIEW_FRONT,CLIP.hall[1]]:CLIP.hall;scene.fog=null;
       const previewGame={...game,focus:request?.id,requests:game.requests.map(r=>r.id===request?.id?{...r,selection:{...r.selection,slices:parts??[]}}:r)};
       updateEngineSlots(previewGame);
       targetHighlight.visible=!!focusRack&&!!parts?.some(p=>p.rack===focusRack.id);

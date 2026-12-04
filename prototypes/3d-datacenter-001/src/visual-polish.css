@@ -14,6 +14,9 @@ body[data-route] #hall-tools button,body[data-route] #noc-tools button{backgroun
 body[data-route] #panel{background:#29312e;border-left-color:#536057}
 body[data-route] .goal-head{background:#343d36;border-bottom:1px solid #637060}
 body[data-route] #goal-title{color:#f3f5e9}
+/* A long step name used to wrap under the progress pips; the pips keep their own column. */
+.goal-top{gap:8px}#goal-step{flex:1 1 auto;min-width:0;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#goal-pips{flex:none;gap:4px}.goal-top #goal-pips i{width:9px;margin-left:0}
 body[data-route] #coach{background:#374038;border-left-color:#adc7a9}
 body[data-route] .req-summary,body[data-route] .rack-card,body[data-route] .facility-card{background:#303a34;border-color:#58665a}
 body[data-route] .mission-strip{background:#252f29;border-color:#59675b}
