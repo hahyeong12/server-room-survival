@@ -28,11 +28,11 @@ function signTexture(text, sub, color = '#8af0d4') {
 export function createInteriors() {
   const root = new THREE.Group(), rooms = {}, anim = { cooling: { rotors: [], dots: [], curves: [], beacon: null, dotMat: null }, ups: {}, network: {}, power: {} };
   const mat = {
-    floor: new THREE.MeshStandardMaterial({ color: 0x3b4c5b, metalness: .3, roughness: .65 }), slab: new THREE.MeshStandardMaterial({ color: 0x223140, metalness: .35, roughness: .6 }),
-    wall: new THREE.MeshStandardMaterial({ color: 0x40566a, metalness: .2, roughness: .6 }), dark: new THREE.MeshStandardMaterial({ color: 0x141f2b, metalness: .7, roughness: .4 }),
-    metal: new THREE.MeshStandardMaterial({ color: 0x6b7f8c, metalness: .8, roughness: .35 }), blue: new THREE.MeshStandardMaterial({ color: 0x27405e, metalness: .5, roughness: .4 }),
-    supply: new THREE.MeshStandardMaterial({ color: 0x3d8f97, metalness: .6, roughness: .35 }), ret: new THREE.MeshStandardMaterial({ color: 0x8c6f45, metalness: .6, roughness: .4 }),
-    cabinet: new THREE.MeshStandardMaterial({ color: 0x2c3b4b, metalness: .55, roughness: .45 }), fiber: new THREE.MeshStandardMaterial({ color: 0xc9a443, metalness: .3, roughness: .5 }),
+    floor: new THREE.MeshStandardMaterial({ color: 0x898d84, metalness: .15, roughness: .75 }), slab: new THREE.MeshStandardMaterial({ color: 0x454b46, metalness: .35, roughness: .6 }),
+    wall: new THREE.MeshStandardMaterial({ color: 0xa5a79a, metalness: .1, roughness: .75 }), dark: new THREE.MeshStandardMaterial({ color: 0x272f2c, metalness: .6, roughness: .4 }),
+    metal: new THREE.MeshStandardMaterial({ color: 0x939b93, metalness: .8, roughness: .35 }), blue: new THREE.MeshStandardMaterial({ color: 0x4a6666, metalness: .5, roughness: .4 }),
+    supply: new THREE.MeshStandardMaterial({ color: 0x398b83, metalness: .4, roughness: .45 }), ret: new THREE.MeshStandardMaterial({ color: 0xa27349, metalness: .6, roughness: .4 }),
+    cabinet: new THREE.MeshStandardMaterial({ color: 0x727c70, metalness: .45, roughness: .55 }), fiber: new THREE.MeshStandardMaterial({ color: 0xbba657, metalness: .3, roughness: .5 }),
   };
   const boxGeo = new THREE.BoxGeometry(1, 1, 1);
   const box = (g, m, x, y, z, w, h, d) => { const mesh = new THREE.Mesh(boxGeo, m); mesh.position.set(x, y, z); mesh.scale.set(w, h, d); mesh.castShadow = mesh.receiveShadow = true; g.add(mesh); return mesh; };
@@ -51,7 +51,13 @@ export function createInteriors() {
     box(g, mat.slab, 0, -.3, 0, 15, .5, 11); box(g, mat.floor, 0, -.02, 0, 14.6, .06, 10.6);
     for (let x = -7; x <= 7; x += 1) box(g, mat.slab, x, .015, 0, .012, .01, 10.6);
     box(g, mat.wall, 0, 2, -5.3, 14.6, 4, .15); box(g, mat.wall, -7.3, 2, 0, .15, 4, 10.6);
-    const light = new THREE.Mesh(boxGeo, new THREE.MeshBasicMaterial({ color: 0xc5e9ff, toneMapped: false })); light.position.set(0, 3.95, -5.2); light.scale.set(13, .04, .05); g.add(light);
+    const luminaire=new THREE.MeshBasicMaterial({color:0xffefd3,toneMapped:false});
+    inst(g,boxGeo,mat.metal,[-3.8,.4,3.5].map(z=>[0,4.0,z,12,.1,.25]));
+    inst(g,boxGeo,luminaire,[-3.8,.4,3.5].map(z=>[0,3.94,z,11.7,.025,.18]));
+    // Marked maintenance walkway, floor drains and wall-mounted electrical conduit.
+    inst(g,boxGeo,mat.fiber,[[-.6,.025,1, .04,.015,7.8],[1.2,.025,1,.04,.015,7.8]]);
+    inst(g,boxGeo,mat.dark,Array.from({length:30},(_,i)=>[-6.8+i*.45,.02,-4.7,.25,.015,.15]));
+    inst(g,boxGeo,mat.metal,[[0,3.25,-5.18,14,.035,.045],[-6.8,1.65,-5.18,.04,3.2,.04]]);
   }
   function display(g, x, y, z, w, h, rotY = 0) {
     const p = canvasPanel(1024, Math.round(1024 * h / w)); box(g, mat.dark, x, y, z - .05, w + .15, h + .15, .08);
@@ -94,6 +100,12 @@ export function createInteriors() {
     // plate heat exchanger
     box(g, mat.metal, 2.4, 1.2, -2.6, 1.8, 2.4, .2); box(g, mat.metal, 2.4, 1.2, -1.1, 1.8, 2.4, .2);
     const plates = new THREE.InstancedMesh(boxGeo, mat.blue, 24); for (let k = 0; k < 24; k++) plates.setMatrixAt(k, new THREE.Matrix4().compose(V(2.4, 1.2, -2.45 + k * .055), new THREE.Quaternion(), V(1.6, 2.2, .03))); g.add(plates);
+    // Heat-exchanger tie rods, pump motor cooling fins and gauge needles (all instanced).
+    inst(g,cylGeo,mat.metal,[-.05,.55,1.15,1.75].flatMap(y=>[1.65,3.15].map(x=>[x,y+.35,-1.9,.04,1.85,.04,Math.PI/2])));
+    inst(g,torusGeo,mat.metal,[1.4,-1.4,3.9].flatMap(z=>Array.from({length:9},(_,i)=>[-4.82+i*.12,.85,z,2,2,2,0,Math.PI/2])));
+    inst(g,boxGeo,redMat,gauges.map(([x,y,z])=>[x+.025,y+.035,z+.061,.025,.12,.014,0,0,-.55]));
+    box(g,mat.cabinet,-6.7,1.25,-3.4,.7,2.3,1.15);
+    sign(g,'MCC / PUMP','전동기 제어반 · 시설팀',-6.32,2.55,-3.4,1.6,Math.PI/2);
     sign(g, 'HEAT EXCHANGER', '판형 열교환기', 2.4, 2.75, -1, 2.2);
     const sup = tube(g, [[-2.2, .9, 1.4], [0, .9, 1.4], [0, .9, -.6], [1.4, .9, -.6], [1.4, 2.0, -1.8], [6.6, 2.0, -1.8], [6.6, 3.4, -1.8]], mat.supply);
     const ret = tube(g, [[6.2, 3.4, -3.6], [6.2, 2.4, -3.6], [1.4, 2.4, -3.6], [1.4, .9, -3.1], [-2.2, .9, -3.1], [-2.2, .9, -1.4]], mat.ret);
@@ -148,6 +160,16 @@ export function createInteriors() {
     const act = []; for (let k = 0; k < 3; k++) for (let p = 0; p < 32; p++) act.push([-3.8 + k * 1.3 - .4 + (p % 8) * .11, .55 + Math.floor(p / 8) * .32, 3.11, .045, .035, .02]);
     anim.network.activity = inst(g, boxGeo, new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }), act);
     anim.network.activityColor = new THREE.Color();
+    // The four explicitly labelled ToR uplinks follow the virtual switch's swp1..4 relationship.
+    // Cables are explanatory geometry; state/port colours still come solely from the existing engine view.
+    for(let i=0;i<4;i++){
+      const x=-4.6+i*1.4;
+      tube(g,[[x,2.25,-2.65],[x,3.12,-1.3],[5.3,3.12,-1.3],[5.3,3.12,2.3]],mat.fiber,.023);
+      sign(g,`ToR-${'ABCD'[i]}`,`swp${i+1} · 서버 ${'ABCD'[i]}`,x,2.6,-2.63,1.15);
+    }
+    inst(g,boxGeo,mat.metal,Array.from({length:5},(_,k)=>[-4.6+k*1.4,1.46,-2.73,.94,1.85,.02]));
+    inst(g,boxGeo,mat.dark,Array.from({length:5},(_,k)=>[-4.6+k*1.4,1.46,-2.72,.89,1.79,.02]));
+    inst(g,boxGeo,mat.metal,Array.from({length:5},(_,k)=>Array.from({length:8},(_,j)=>[-4.6+k*1.4,.65+j*.2,-2.71,.86,.025,.025])).flat());
     anim.network.display = display(g, 3.2, 1.9, -5.15, 4, 2);
   }
   for (const [id, g] of Object.entries(rooms)) { g.visible = false; g.userData.room = id; root.add(g); }

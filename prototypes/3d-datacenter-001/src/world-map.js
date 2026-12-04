@@ -29,10 +29,10 @@ const CLUSTER_OFFSET = { 'us-west': [1.6, 1.3, -1.9], 'us-east': [-1.4, 1.3, -2.
 export function createWorldMap() {
   const group = new THREE.Group(), pickables = [], markers = {};
   const clip = [new THREE.Plane(V(-1, 0, 0), HALF_WIDTH), new THREE.Plane(V(1, 0, 0), HALF_WIDTH)];
-  const base = new THREE.Mesh(new THREE.BoxGeometry(HALF_WIDTH * 2 + 1.4, .5, Z_BOTTOM - Z_TOP + 1.6), new THREE.MeshStandardMaterial({ color: 0x0f1d2e, roughness: .8, metalness: .35 }));
+  const base = new THREE.Mesh(new THREE.BoxGeometry(HALF_WIDTH * 2 + 1.4, .5, Z_BOTTOM - Z_TOP + 1.6), new THREE.MeshStandardMaterial({ color: 0x1f2d30, roughness: .8, metalness: .25 }));
   base.position.set(0, -.3, (Z_TOP + Z_BOTTOM) / 2); base.receiveShadow = true; group.add(base);
-  const landMaterial = new THREE.MeshStandardMaterial({ color: 0x29495a, metalness: .34, roughness: .64, clippingPlanes: clip });
-  const coastMaterial = new THREE.LineBasicMaterial({ color: 0x527f8a, transparent: true, opacity: .7, clippingPlanes: clip });
+  const landMaterial = new THREE.MeshStandardMaterial({ color: 0x53665d, metalness: .2, roughness: .74, clippingPlanes: clip });
+  const coastMaterial = new THREE.LineBasicMaterial({ color: 0x91a99b, transparent: true, opacity: .6, clippingPlanes: clip });
   const land = JSON.parse(landSource);
   for (const feature of land.features) {
     const polygons = feature.geometry.type === 'MultiPolygon' ? feature.geometry.coordinates : [feature.geometry.coordinates];
@@ -55,6 +55,13 @@ export function createWorldMap() {
   const bgMat = new THREE.LineBasicMaterial({ color: 0x46708a, transparent: true, opacity: .55, clippingPlanes: clip });
   const polyline = (path, y) => { const u = unwrap(path); return copyOffsets(u.map(p => p[0])).map(off => u.map(([x, lat]) => V((x + off) * SCALE, y, -lat * SCALE))); };
   for (const link of BACKGROUND_LINKS) for (const pts of polyline(link.path, .23)) group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), bgMat));
+  // Elevated dark arcs give the same virtual background links depth; they carry no packets or request state.
+  const arcPoints=[];
+  for(const link of BACKGROUND_LINKS)for(const pts of polyline(link.path,.25)){
+    const path=new THREE.CatmullRomCurve3(pts.map((p,i)=>p.clone().add(V(0,Math.sin(i/Math.max(1,pts.length-1)*Math.PI)*.65,0))));
+    const sample=path.getPoints(20);for(let i=1;i<sample.length;i++)arcPoints.push(sample[i-1],sample[i]);
+  }
+  group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(arcPoints),new THREE.LineBasicMaterial({color:0x72939a,transparent:true,opacity:.18,clippingPlanes:clip})));
   const nodeGeo = new THREE.SphereGeometry(.07, 8, 6), nodeMat = new THREE.MeshBasicMaterial({ color: 0x4f7890, toneMapped: false });
   for (const link of BACKGROUND_LINKS) for (const end of [link.path[0], link.path.at(-1)]) { const n = new THREE.Mesh(nodeGeo, nodeMat); n.position.set(...toMap(end[0], end[1], .24)); group.add(n); }
 
@@ -148,7 +155,7 @@ export function createWorldMap() {
 
   function update(time, state, { reducedMotion = false } = {}) {
     const litList = litSites(state), lit = Object.fromEntries(litList.map(s => [s.code, s])), focus = focusPath(state);
-    bgMat.opacity = reducedMotion ? .5 : .46 + .08 * Math.sin(time * .5);
+    bgMat.opacity = .36;
     // Stack the badges of lit cities that share a cluster so they never cover each other.
     const stack = {};
     for (const s of litList) { const cl = markers[s.code]?.cluster ?? 'legacy:' + s.code; s.slot = stack[cl] = (stack[cl] ?? -1) + 1; }

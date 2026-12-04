@@ -14,7 +14,7 @@ import { createWorldGeometry } from './world-geometry.js';
 import { createInteriors } from './interiors.js';
 import { slotView, ownerColor } from './game-view.js';
 
-const C = { normal: 0x63e4c1, fault: 0xff455c, repairing: 0xffbd59, awaiting: 0x76b7ff, verified: 0x83f5d2 };
+const C = { normal: 0x66bc89, fault: 0xff455c, repairing: 0xffbd59, awaiting: 0x76b7ff, verified: 0x83f5d2 };
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 function canvasTexture(w, h, draw) {
@@ -26,7 +26,7 @@ function canvasTexture(w, h, draw) {
 }
 function labelTexture(text, subtitle = '', color = '#b4d1da', width = 1024, height = 256) {
   return canvasTexture(width, height, (c, w, h) => {
-    c.fillStyle = '#142333'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#252b2c'; c.fillRect(0, 0, w, h);
     c.fillStyle = color; c.font = `500 ${h * .34}px Consolas, monospace`; c.textBaseline = 'middle';
     c.fillText(text, w * .05, h * .43);
     c.fillStyle = '#7393a8'; c.font = `${h * .13}px Consolas, monospace`; c.fillText(subtitle, w * .05, h * .79);
@@ -61,26 +61,33 @@ export function createScene(container, facility, onSelect, options = {}) {
   Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 19, bottom: -19, near: 1, far: 60 });
   sun.shadow.normalBias = .035; sun.shadow.bias = -.0002; scene.add(sun);
   const fill = new THREE.DirectionalLight(0xc9d6cf, 1.5); fill.position.set(16, 10, -14); scene.add(fill);
-  const controlLight = new THREE.PointLight(0x63baff, 95, 22, 2); controlLight.position.set(10, 4, -3); scene.add(controlLight);
+  const controlLight = new THREE.PointLight(0xffedd1, 60, 22, 2); controlLight.position.set(10, 4, -3); scene.add(controlLight);
 
   const mat = {
-    slab: new THREE.MeshStandardMaterial({ color: 0x283747, metalness: .35, roughness: .55 }),
-    floor: new THREE.MeshStandardMaterial({ color: 0x676b65, metalness: .38, roughness: .48 }),
+    slab: new THREE.MeshStandardMaterial({ color: 0x393b3b, metalness: .35, roughness: .55 }),
+    floor: new THREE.MeshStandardMaterial({ color: 0x8b8d85, metalness: .18, roughness: .62 }),
     seam: new THREE.MeshStandardMaterial({ color: 0x444b49, roughness: .8 }),
-    wall: new THREE.MeshStandardMaterial({ color: 0x777d76, metalness: .22, roughness: .58 }),
+    wall: new THREE.MeshStandardMaterial({ color: 0x9c9e94, metalness: .12, roughness: .7 }),
     dark: new THREE.MeshStandardMaterial({ color: 0x222725, metalness: .72, roughness: .38 }),
-    rail: new THREE.MeshStandardMaterial({ color: 0x4b5d6d, metalness: .8, roughness: .3 }),
-    blade: new THREE.MeshStandardMaterial({ color: 0x3c4a59, metalness: .65, roughness: .44 }),
-    blue: new THREE.MeshStandardMaterial({ color: 0x243a58, metalness: .5, roughness: .38 }),
+    rail: new THREE.MeshStandardMaterial({ color: 0x747c7c, metalness: .8, roughness: .34 }),
+    blade: new THREE.MeshStandardMaterial({ color: 0x515858, metalness: .65, roughness: .44 }),
+    blue: new THREE.MeshStandardMaterial({ color: 0x3d494e, metalness: .5, roughness: .38 }),
     duct: new THREE.MeshStandardMaterial({ color: 0x677d88, metalness: .82, roughness: .38 }),
     cable: new THREE.MeshStandardMaterial({ color: 0xd5a155, metalness: .55, roughness: .42 }),
     black: new THREE.MeshStandardMaterial({ color: 0x090f17, roughness: .6 }),
     teal: new THREE.MeshStandardMaterial({ color: 0x3f797e, metalness: .7, roughness: .4 }),
-    light: new THREE.MeshBasicMaterial({ color: 0xc5e9ff, toneMapped: false }),
+    light: new THREE.MeshBasicMaterial({ color: 0xfff4dc, toneMapped: false }),
     cyan: new THREE.MeshBasicMaterial({ color: 0x58cfd3, toneMapped: false }),
     amber: new THREE.MeshBasicMaterial({ color: 0xd9ae65, toneMapped: false }),
-    chair: new THREE.MeshStandardMaterial({ color: 0x253748, roughness: .9 }),
+    chair: new THREE.MeshStandardMaterial({ color: 0x3e4140, roughness: .9 }),
   };
+  // Original procedural surfaces: one shared floor texture, no downloaded assets.
+  const floorTex = canvasTexture(256, 256, (c,w,h) => {
+    c.fillStyle='#a2a49a';c.fillRect(0,0,w,h);
+    for(let y=0;y<h;y+=4)for(let x=0;x<w;x+=4){c.fillStyle=((x*17+y*31)%19)<9?'#96998f':'#aaaCA3';c.globalAlpha=.23;c.fillRect(x,y,2,1);}
+    c.globalAlpha=1;c.strokeStyle='#73776f';c.lineWidth=2;c.strokeRect(1,1,w-2,h-2);
+  });
+  floorTex.wrapS=floorTex.wrapT=THREE.RepeatWrapping;floorTex.repeat.set(32,21);mat.floor.map=floorTex;
 
   // Most repeated geometry is batched by material, including all rack modules and vents.
   const buckets = new Map(), boxGeo = new THREE.BoxGeometry(1, 1, 1), matrix = new THREE.Matrix4();
@@ -130,12 +137,12 @@ export function createScene(container, facility, onSelect, options = {}) {
 
   // Rack fronts use a detailed, shared procedural metal panel texture.
   const faceTexture = canvasTexture(1024, 256, (c, w, h) => {
-    c.fillStyle = '#334250'; c.fillRect(0, 0, w, h);
-    const grad = c.createLinearGradient(0, 0, 0, h); grad.addColorStop(0, '#71808a'); grad.addColorStop(.08, '#3b4b5b'); grad.addColorStop(.8, '#263442'); grad.addColorStop(1, '#14212e'); c.fillStyle = grad; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#424847'; c.fillRect(0, 0, w, h);
+    const grad = c.createLinearGradient(0, 0, 0, h); grad.addColorStop(0, '#92968f'); grad.addColorStop(.08, '#555c59'); grad.addColorStop(.8, '#303734'); grad.addColorStop(1, '#1c2321'); c.fillStyle = grad; c.fillRect(0, 0, w, h);
     for (let x = 95; x < 820; x += 17) for (let y = 38; y < 218; y += 18) { c.fillStyle = '#101923'; c.fillRect(x, y, 10, 9); }
     c.fillStyle = '#9aaab4'; c.fillRect(22, 38, 12, 180); c.fillRect(980, 38, 12, 180);
     c.fillStyle = '#141e28'; for (const x of [52, 947]) for (const y of [32, 221]) { c.beginPath(); c.arc(x, y, 7, 0, Math.PI * 2); c.fill(); }
-    c.fillStyle = '#a4bec8'; c.font = '15px Consolas'; c.fillText('GPU COMPUTE / 8X', 88, 25);
+    c.fillStyle = '#aebcb6'; c.font = '15px Consolas'; c.fillText('COMPUTE MODULE', 88, 25);
     c.fillStyle = '#6c8c9f'; c.fillRect(856, 82, 54, 20); c.fillStyle = '#88ada9'; c.fillRect(856, 125, 54, 18);
   });
   const faceMaterial = new THREE.MeshStandardMaterial({ map: faceTexture, metalness: .6, roughness: .48 });
@@ -159,6 +166,14 @@ export function createScene(container, facility, onSelect, options = {}) {
     box(mat.rail, x + (isRack ? .56 : .7), h / 2 + .16, z + .69, .045, h, .05);
     box(mat.blade, x, h + .2, z, isRack ? 1.22 : 1.5, .1, 1.36);
     if (isRack) {
+      // Door frame, hinges, latch and deep side ventilation. Repeated details share instanced batches.
+      for(const side of [-1,1]){
+        box(mat.rail,x+side*.585,1.64,z+.744,.034,2.75,.045);
+        for(const y of [.56,1.6,2.62])box(mat.rail,x+side*.6,y,z+.63,.055,.13,.18);
+        for(let v=0;v<17;v++)box(mat.black,x+side*.615,.48+v*.14,z,.012,.035,.95);
+      }
+      box(mat.rail,x+.51,1.65,z+.775,.045,.32,.04);
+      box(mat.dark,x,3.02,z+.72,1.17,.055,.04);box(mat.rail,x,.28,z+.72,1.17,.045,.04);
       for (let blade = 0; blade < 10; blade++) {
         const y = .5 + blade * .235;
         box(mat.blade, x, y, z + .52, 1.02, .21, .36);
@@ -185,10 +200,10 @@ export function createScene(container, facility, onSelect, options = {}) {
       }
     }
     const indicatorMat = new THREE.MeshBasicMaterial({ color: C.normal, toneMapped: false });
-    const strip = meshBox(indicatorMat, x - (isRack ? .59 : .74), 1.7, z + .734, .028, 2.45, .03);
+    const strip = meshBox(indicatorMat, x - (isRack ? .59 : .74), 2.73, z + .79, .038, .16, .03);
     strip.castShadow = false;
-    const statusCap = meshBox(indicatorMat, x, h + .29, z + .25, .45, .026, .14); statusCap.castShadow = false;
-    sign(a.id, isRack ? 'GPU / 08' : a.kind.toUpperCase(), x, h - .02, z + .752, isRack ? .93 : 1.25, .25);
+    const statusCap = meshBox(indicatorMat, x, h + .29, z + .25, .15, .026, .1); statusCap.castShadow = false;
+    sign(a.id, isRack ? (a.id.endsWith('-01') ? `ENGINE SERVER ${a.id[0]}` : 'VISUAL RACK') : a.kind.toUpperCase(), x, h - .02, z + .79, isRack ? .93 : 1.25, .25);
     const ring = new THREE.LineSegments(selectionGeometry, selectionMaterial);
     ring.scale.set(isRack ? 1.43 : 1.7, .035, 1.65); ring.position.set(x, .16, z); ring.visible = false; scene.add(ring);
     const halo = new THREE.PointLight(C.normal, 1.5, 2.1, 2); halo.position.set(x, .4, z + .85); scene.add(halo);
@@ -217,10 +232,13 @@ export function createScene(container, facility, onSelect, options = {}) {
   // Cold aisle floor grilles, suspended service trays and overhead luminaires.
   for (let row = 0; row < 4; row++) {
     const z = -4.45 + row * 3.25;
-    box(mat.blue, -6.4, .08, z, 10.5, .02, .65);
+    box(mat.dark, -6.4, .08, z, 10.5, .02, .65);
     for (let col = 0; col < 60; col++) box(mat.rail, -11.5 + col * .175, .097, z, .025, .02, .56);
     box(mat.rail, -5.9, 4.03, z - 1.8, 16.4, .13, .42);
     for (let rung = 0; rung < 40; rung++) box(mat.blade, -13.8 + rung * .4, 3.95, z - 1.8, .035, .07, .5);
+    // Visible bundles inside the ladder tray; no animated or imaginary links are added.
+    for(let bundle=0;bundle<5;bundle++)box(bundle<2?mat.cable:mat.teal,-5.9,4.12,z-1.98+bundle*.075,16.3,.035,.045);
+    for(const dz of [-.28,.28])box(mat.rail,-5.9,4.08,z-1.8+dz,16.4,.17,.035);
     box(mat.light, -6.6, 4.33, z + .2, 10.3, .036, .055);
     box(mat.dark, -6.6, 4.38, z + .2, 10.6, .07, .15);
     for (const supportX of [-11.8, -.6]) box(mat.rail, supportX, 4.22, z - 1.8, .025, .6, .025);
@@ -247,7 +265,7 @@ export function createScene(container, facility, onSelect, options = {}) {
   for (let x = 4.2; x < 15.8; x += .9) box(mat.seam, x, .14, -.5, .012, .01, 15);
   box(mat.rail, 4.15, .22, -.6, .12, .3, 15.3);
   box(mat.rail, 4.15, 3.4, -.6, .11, .13, 15.3);
-  const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x72b8d0, metalness: .05, roughness: .1, transparent: true, opacity: .12, side: THREE.DoubleSide, depthWrite: false });
+  const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xc7d1c7, metalness: .05, roughness: .1, transparent: true, opacity: .1, side: THREE.DoubleSide, depthWrite: false });
   for (let z = -7.2; z < 6.6; z += 2.3) {
     // One open doorway in the partition.
     if (z > 3) continue;
@@ -273,7 +291,13 @@ export function createScene(container, facility, onSelect, options = {}) {
       box(mat.black, x + dx, 1.67, z - .3, 1.07, .66, .07);
       box(mat.rail, x + dx, 1.3, z - .3, .06, .35, .06);
       box(mat.dark, x + dx, 1.12, z - .3, .4, .04, .28);
-      const screen = new THREE.Mesh(new THREE.PlaneGeometry(.98, .56), monitorMaterial);
+      const consoleTexture=canvasTexture(512,292,(c,w,h)=>{
+        c.fillStyle='#182220';c.fillRect(0,0,w,h);c.fillStyle=['#86bc9a','#d0ba89','#9ebdca'][(row+col)%3];
+        c.font='22px Consolas';c.fillText(['FACILITY WATCH','SHIFT LOG','NETWORK MAP'][(row+col)%3],20,35);
+        c.strokeStyle='#52695e';c.lineWidth=2;
+        for(let n=0;n<6;n++){c.fillStyle='#83998e';c.fillRect(20,65+n*30,100,7);c.fillStyle=n===col?'#d0ba89':'#6fa98b';c.fillRect(190,65+n*30,100+(n*37+col*29)%180,9);}
+      });
+      const screen = new THREE.Mesh(new THREE.PlaneGeometry(.98, .56), new THREE.MeshBasicMaterial({map:consoleTexture,toneMapped:false}));
       screen.position.set(x + dx, 1.67, z - .254); scene.add(screen);
     }
     box(mat.black, x, 1.11, z + .23, .8, .04, .24);
@@ -293,6 +317,14 @@ export function createScene(container, facility, onSelect, options = {}) {
   box(mat.light, 9.8, .16, 7.14, 10.5, .025, .04);
   box(mat.light, 9.8, 4.15, -5.5, 8, .035, .07);
   box(mat.light, 9.8, 4.15, 3.5, 8, .035, .07);
+  // Ceiling baffles, warm timber consoles and acoustic wall treatment establish an occupied workplace.
+  const wood=new THREE.MeshStandardMaterial({color:0x82715a,roughness:.8,metalness:0});
+  for(let row=0;row<2;row++)for(let col=0;col<3;col++)box(wood,6.2+col*3.1,1.105,-3.8+row*4,2.6,.035,1.2);
+  for(let k=0;k<11;k++)box(mat.dark,4.5+k,3.3,-10.15,.035,1.8,.15);
+  for(const z of [-5.5,3.5]){
+    box(mat.rail,9.8,4.21,z,8.2,.11,.24);
+    for(let n=0;n<12;n++)box(mat.dark,6.05+n*.68,4.12,z,.035,.13,.28);
+  }
 
   for (const [material, entries] of buckets) {
     const batch = new THREE.InstancedMesh(boxGeo, material, entries.length);
@@ -332,7 +364,7 @@ export function createScene(container, facility, onSelect, options = {}) {
     camera.far = 320; camera.updateProjectionMatrix();
     // The original room holds both spaces behind a glass partition at x = 4.15. In the world they are
     // separate buildings: each view clips away the other side and shows a solid boundary wall instead.
-    const wallMat = new THREE.MeshStandardMaterial({ color: 0x3b4f62, metalness: .25, roughness: .62 });
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0x777e76, metalness: .15, roughness: .72 });
     const makeWall = (x, signX, rot, text, sub) => {
       const g = new THREE.Group(), w = new THREE.Mesh(boxGeo, wallMat); w.scale.set(.1, 4.3, 21); w.position.set(x, 2.15, 0); w.receiveShadow = true; g.add(w);
       const s = new THREE.Mesh(new THREE.PlaneGeometry(3.6, .9), new THREE.MeshBasicMaterial({ map: labelTexture(text, sub, '#8af0d4'), toneMapped: false }));
@@ -372,8 +404,8 @@ export function createScene(container, facility, onSelect, options = {}) {
     for (const id of ['A-01', 'B-01', 'C-01', 'D-01']) { const a = facility.assets.find(x => x.id === id); if (!a) continue; const pr = new THREE.Mesh(boxGeo, new THREE.MeshBasicMaterial({ visible: false })); pr.scale.set(1.5, 3.25, 1.6); pr.position.set(a.x, 1.66, a.z); pr.userData.assetId = a.id; originalRoom.add(pr); selectable.push(pr); }
     // Colleagues at four other consoles: abstract silhouettes, so the room reads as staffed.
     const seats = [[6.2, -3.8], [9.3, -3.8], [12.4, -3.8], [6.2, .2]];
-    const personMat = new THREE.MeshStandardMaterial({ color: 0x1e2c3b, roughness: .85, metalness: .1 });
-    const bodies = new THREE.InstancedMesh(new THREE.CapsuleGeometry(.22, .45, 4, 10), personMat, seats.length), heads = new THREE.InstancedMesh(new THREE.SphereGeometry(.14, 14, 10), personMat, seats.length);
+    const personMat = new THREE.MeshStandardMaterial({ color: 0x46554d, roughness: .85, metalness: .1 });
+    const bodies = new THREE.InstancedMesh(new THREE.CapsuleGeometry(.22, .45, 4, 10), personMat, seats.length), heads = new THREE.InstancedMesh(new THREE.SphereGeometry(.14, 14, 10), new THREE.MeshStandardMaterial({color:0xb89375,roughness:.9}), seats.length);
     seats.forEach(([x, z], i) => { bodies.setMatrixAt(i, new THREE.Matrix4().makeTranslation(x, 1.08, z + 1.08)); heads.setMatrixAt(i, new THREE.Matrix4().makeTranslation(x, 1.6, z + 1.0)); });
     bodies.castShadow = heads.castShadow = true; originalRoom.add(bodies, heads);
   }
@@ -411,7 +443,7 @@ export function createScene(container, facility, onSelect, options = {}) {
     if (options.worldMode && location !== 'hall' && location !== 'noc') { setLocation(location); return; }
     const a = facility.assets.find(a => a.id === facility.selectedId);
     // Approach the first-column engine racks from the service aisle; the next row must not hide their GPU face.
-    if (a) moveTo([a.x - 3.6, 4.1, a.z + 2.45], [a.x, 1.5, a.z]);
+    if (a) moveTo([a.x - 3.7, 2.8, a.z + 3.25], [a.x, 1.6, a.z]);
   }
   function hit(event) {
     const r = renderer.domElement.getBoundingClientRect(); pointer.set((event.clientX - r.left) / r.width * 2 - 1, -(event.clientY - r.top) / r.height * 2 + 1);
@@ -542,7 +574,7 @@ export function createScene(container, facility, onSelect, options = {}) {
     for (const a of facility.assets) {
       const v = visuals.get(a.id), color = C[a.state], bad = a.state === 'fault', fixing = a.state === 'repairing';
       v.strip.material.color.setHex(color); v.ring.visible = a.id === facility.selectedId;
-      v.halo.color.setHex(color); v.halo.intensity = bad ? 4 + Math.sin(visualElapsed * 6) * 2 : fixing ? 2.5 + Math.sin(visualElapsed * 4) : .7;
+      v.halo.color.setHex(color); v.halo.intensity = bad ? 3 + Math.sin(visualElapsed * 6) : fixing ? 1.5 + Math.sin(visualElapsed * 4)*.5 : .08;
       v.strip.material.color.multiplyScalar(bad ? .7 + Math.sin(visualElapsed * 6) * .25 : 1);
       v.netMat.color.setHex((bad || fixing) && a.fault === 'network' ? C[a.state] : 0x497caa);
       v.pwrMat.color.setHex((bad || fixing) && a.fault === 'power' ? C[a.state] : 0xc29d5c);
@@ -635,7 +667,17 @@ export function createScene(container, facility, onSelect, options = {}) {
   // Release polish (Issue #11): one light plate per engine GPU slot on racks A-01..D-01, colored from the engine's
   // server ledger exactly like the monitor's allocation preview (same slotView / ownerColor). The plan the player
   // chose (not yet started) blinks gold; slots of a running job pulse; a FAULT server shows red. Display only.
-  const slotPlates = new Map(), slotGeo = new THREE.BoxGeometry(.5, .13, .025), SLOT_HEX = { free: 0x1d4a40, fault: 0xff455c, planned: 0xffcf6e };
+  const slotPlates = new Map(), slotGeo = new THREE.BoxGeometry(.16, .045, .025), SLOT_HEX = { free: 0x31614b, fault: 0xff455c, planned: 0xffcf6e };
+  const gpuChassis=new THREE.BoxGeometry(1.02,.39,.6),gpuFace=new THREE.PlaneGeometry(.97,.35);
+  const chassisMat=new THREE.MeshStandardMaterial({color:0x656c66,metalness:.65,roughness:.4});
+  const gpuEdges=new THREE.EdgesGeometry(gpuChassis);
+  const gpuFaces=Array.from({length:4},(_,i)=>new THREE.MeshStandardMaterial({metalness:.55,roughness:.5,map:canvasTexture(768,256,(c,w,h)=>{
+    c.fillStyle='#575e59';c.fillRect(0,0,w,h);c.strokeStyle='#a8afa5';c.lineWidth=4;c.strokeRect(3,3,w-6,h-6);
+    for(let x=185;x<610;x+=17)for(let y=28;y<225;y+=22){c.fillStyle='#1b211e';c.fillRect(x,y,10,11);}
+    c.fillStyle='#d1d6c9';c.font='bold 47px Consolas';c.fillText(`GPU ${String(i+1).padStart(2,'0')}`,20,72);
+    c.font='23px Consolas';c.fillStyle='#b7c6b8';c.fillText('COMPUTE',20,112);
+    for(const x of [12,747])for(const y of [16,237]){c.fillStyle='#212622';c.fillRect(x,y,7,7);}
+  })}));
   let slotStates = {};
   function ensureSlots(servers) {
     for (const s of servers) {
@@ -643,8 +685,11 @@ export function createScene(container, facility, onSelect, options = {}) {
       const a = facility.assets.find(x => x.id === s.rack); if (!a) continue;
       const plates = [];
       for (let i = 0; i < s.gpu; i++) {
+        const chassis=new THREE.Mesh(gpuChassis,chassisMat);chassis.position.set(a.x,.74+i*.47,a.z+.48);chassis.castShadow=true;chassis.receiveShadow=true;originalRoom.add(chassis);
+        const face=new THREE.Mesh(gpuFace,gpuFaces[i]);face.position.set(a.x,.74+i*.47,a.z+.79);originalRoom.add(face);
         const m = new THREE.Mesh(slotGeo, new THREE.MeshBasicMaterial({ color: SLOT_HEX.free, toneMapped: false }));
-        m.position.set(a.x + .2, .74 + i * .47, a.z + .735); m.userData.assetId = a.id; scene.add(m); plates.push(m);
+        m.position.set(a.x + .36, .8 + i * .47, a.z + .812); m.userData.assetId = a.id; originalRoom.add(m); plates.push(m);
+        const edge=new THREE.LineSegments(gpuEdges,new THREE.LineBasicMaterial({color:SLOT_HEX.free}));edge.position.copy(chassis.position);edge.scale.set(1.01,1.01,1.04);originalRoom.add(edge);m.userData.edge=edge;
       }
       slotPlates.set(s.rack, plates);
     }
@@ -662,7 +707,9 @@ export function createScene(container, facility, onSelect, options = {}) {
         const hex = slot.state in SLOT_HEX ? SLOT_HEX[slot.state] : new THREE.Color(ownerColor(slot.owner) || '#4fc3f7').getHex();
         m.material.color.setHex(hex);
         const k = slot.state === 'planned' ? blink : running.has(slot.owner) && slot.state !== 'fault' ? pulse : slot.state === 'free' ? .8 : 1;
-        m.material.color.multiplyScalar(k); });
+        m.material.color.multiplyScalar(k);
+        const edge=m.userData.edge;edge.visible=slot.state==='planned'||slot.state==='fault';edge.material.color.copy(m.material.color);
+      });
     }
   }
   function stopCinematic() { if (!cinematic) return false; cinematic = null; controls.enabled = true; return true; }
@@ -671,7 +718,7 @@ export function createScene(container, facility, onSelect, options = {}) {
   const previewCamera = new THREE.PerspectiveCamera(43, 2.4, .1, 100);
   function renderRackPreview(canvas, game, request, parts, rack) {
     if (!worldGeometry || !canvas.isConnected) return;
-    const w=600,h=250,dpr=renderer.getPixelRatio(),vp=renderer.getViewport(new THREE.Vector4());
+    const dpr=renderer.getPixelRatio(),w=Math.floor(Math.min(800,renderer.domElement.width/dpr,renderer.domElement.height/dpr*800/440)),h=Math.floor(w*440/800),vp=renderer.getViewport(new THREE.Vector4());
     canvas.width=w;canvas.height=h;
     const groups=[originalRoom,worldGeometry.world,worldGeometry.campus,interiors.root,separation.hall,separation.noc,
       targetHighlight,selectHighlight,targetPin,...extraHighlights];
@@ -682,9 +729,9 @@ export function createScene(container, facility, onSelect, options = {}) {
     const span=focusRack?0:Math.max(...targets.map(a=>a.z))-Math.min(...targets.map(a=>a.z));
     // The small viewport is wide: a lower lens and the service aisle show the real front-panel GPU plates.
     previewCamera.aspect=w/h;
-    if(focusRack)previewCamera.position.set(focusRack.x-2.4,3.1,z+3.3);
+    if(focusRack)previewCamera.position.set(focusRack.x-2.6,2.4,z+3.0);
     else previewCamera.position.set(-17-span*.25,5+span*.35,z+6+span*.25);
-    previewCamera.lookAt(-10.7,1.6,z);previewCamera.updateProjectionMatrix();
+    previewCamera.lookAt(focusRack?.x??-10.7,1.6,z);previewCamera.updateProjectionMatrix();
     try {
       groups.forEach(g=>g.visible=false);originalRoom.visible=separation.hall.visible=true;
       renderer.clippingPlanes=CLIP.hall;scene.fog=null;
