@@ -454,7 +454,7 @@ function modeRow(r,row,res,pv,g){
     if(!options.length)box.append(el('p','ws-warn',res.reason));
     const list=el('div','plan-options');
     options.forEach((parts,i)=>{const sel=r.selection&&r.selection.mode===row.key&&r.selection.index===i;
-      const b=button('',()=>send({type:'select_plan',rid:r.id,mode:row.key,index:i,slices:parts}),`plan-option${sel?' selected':''}`,{'data-plan-option':`${row.key}:${i}`,'aria-pressed':String(!!sel)});
+      const b=button('',()=>send({type:'select_plan',rid:r.id,mode:row.key,index:i,slices:parts},{quiet:true}),`plan-option${sel?' selected':''}`,{'data-plan-option':`${row.key}:${i}`,'aria-pressed':String(!!sel)});
       // Hover / keyboard focus previews this engine option on the rack schematic (read-only, nothing is sent).
       if(pv){const show=()=>pv.draw(g,r,parts,`${row.label} · 배정안 ${i+1} 미리보기`);b.addEventListener('pointerenter',show);b.addEventListener('focus',show);
         b.addEventListener('pointerleave',()=>pv.draw(g,r,r.selection?.slices??null,r.selection?`선택한 배정안 · ${r.selection.label} ${r.selection.index+1}`:null));}
@@ -472,8 +472,8 @@ function panePlan(outer,g,r){
     pv.draw(g,r,null,r.allocation.length?`현재 배정 · 요청 #${r.id} (서버동 01의 같은 랙·슬롯)`:null);return;}
   pv.draw(g,r,r.selection?.slices??null,r.selection?`선택한 배정안 · ${r.selection.label} ${r.selection.index+1}`:null);
   if(r.selection){const next=el('div','plan-next');next.append(el('strong','',`${r.selection.label} · 배정안 ${r.selection.index+1}`),
-    button('선택한 서버 랙으로 이동',()=>goToPlan(r.id),'primary',{'data-go-plan':String(r.id)}),
-    el('small','',`${r.selection.slices.map(p=>p.rack).join(' · ')} · 현장에서 [이 배정으로 작업 시작]`));right.append(next);}
+    el('small','',`${r.selection.slices.map(p=>p.rack).join(' · ')} · 현장에서 [이 배정으로 작업 시작]`),
+    button('선택한 서버 랙으로 이동',()=>goToPlan(r.id),'primary',{'data-go-plan':String(r.id)}));right.append(next);}
   let res=ui.plans[r.id];
   if(!plansFresh(res,g,r)){refreshPlans(r.id);res=null;}
   const head=el('div','ws-label',`요청 #${r.id} 배정 계획 · ${allowedLine(r)}${res?` · 조회 ${res.clock}`:''}`);body.append(head);

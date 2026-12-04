@@ -74,6 +74,8 @@ body.desk-view .plan-left .mode-list{grid-template-columns:1fr;gap:10px}
 .result-details summary{cursor:pointer;color:#d9e2d5;font-size:16px}.result-details[open] summary{margin-bottom:12px}
 .result-details .ops-readings{font-size:15px}.screen-actions{flex:none;position:sticky;bottom:-1px;background:#252d2e;margin:0;padding:10px 0 0;gap:8px;border-top:1px solid #56625d}
 .screen-actions button{font-size:16px;padding:12px 14px}.screen-actions button.link{margin-left:auto}
+/* Toasts sit at the bottom of the 3D view so they never cover the top place bar the guide highlights. */
+#toast{top:auto;bottom:22px}
 /* Top bar at ≤1400px (1366×768, 150% of 1920×1080): one line per control; the long mode badge truncates instead. */
 .topbar button,#clock-time{white-space:nowrap}.mode-badge{min-width:0;flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand,#clock,.top-right{flex:none}
