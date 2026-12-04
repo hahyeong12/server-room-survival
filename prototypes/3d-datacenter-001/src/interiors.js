@@ -52,8 +52,8 @@ export function createInteriors() {
     for (let x = -7; x <= 7; x += 1) box(g, mat.slab, x, .015, 0, .012, .01, 10.6);
     box(g, mat.wall, 0, 2, -5.3, 14.6, 4, .15); box(g, mat.wall, -7.3, 2, 0, .15, 4, 10.6);
     const luminaire=new THREE.MeshBasicMaterial({color:0xffefd3,toneMapped:false});
-    inst(g,boxGeo,mat.metal,[-3.8,.4,3.5].map(z=>[0,4.0,z,12,.1,.25]));
-    inst(g,boxGeo,luminaire,[-3.8,.4,3.5].map(z=>[0,3.94,z,11.7,.025,.18]));
+    inst(g,boxGeo,mat.metal,[-4.8,0,4.8].map(x=>[x,4.0,-4.6,3.5,.1,.25]));
+    inst(g,boxGeo,luminaire,[-4.8,0,4.8].map(x=>[x,3.94,-4.6,3.3,.025,.18]));
     // Marked maintenance walkway, floor drains and wall-mounted electrical conduit.
     inst(g,boxGeo,mat.fiber,[[-.6,.025,1, .04,.015,7.8],[1.2,.025,1,.04,.015,7.8]]);
     inst(g,boxGeo,mat.dark,Array.from({length:30},(_,i)=>[-6.8+i*.45,.02,-4.7,.25,.015,.15]));

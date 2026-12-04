@@ -1,6 +1,8 @@
 import './world.css';
 import './game.css';
+import './visual-polish.css';
 import './submission-ux.css';
+import {crewPortrait} from './crew-portrait.js';
 import {createScene} from './scene.js';
 import {createWorldStore,LOCATIONS,COUNTRIES,FACILITIES,breadcrumbs} from './world-store.js';
 import {readings,STATES} from './model.js';
@@ -374,7 +376,7 @@ function renderWorkstation(){
   ws.hidden=!(state.navigation.route==='noc'&&state.navigation.nocView==='desk')||openingActive||!g;
   document.body.classList.toggle('desk-view',!ws.hidden);if(ws.hidden)return;
   const active=document.activeElement,focusKey=active?.dataset?.focusKey;ws.replaceChildren();
-  const bar=el('div','ws-titlebar');bar.append(el('span','','SRS-OPS · 운영석 03 · 내 모니터'),el('span','ws-shift',`${g.modeLabel} · ${g.clock.label}`));
+  const bar=el('div','ws-titlebar');bar.append(el('span','','ULSAN AIDC · 운영석 03'),el('span','ws-shift',`${g.modeLabel} · ${g.clock.label}`),button('모니터 닫기',()=>store.setNocView('overview'),'',{'data-leave-desk':'','aria-label':'모니터 닫고 관제실 전체 보기'}));
   const tabs=el('div','ws-tabs');tabs.setAttribute('role','tablist');
   const r=focusRequest(g);
   if(ui.tab==='lab'&&!g.story?.training)ui.tab='inbox';
@@ -472,7 +474,7 @@ function panePlan(outer,g,r){
     pv.draw(g,r,null,r.allocation.length?`현재 배정 · 요청 #${r.id} (서버동 01의 같은 랙·슬롯)`:null);return;}
   pv.draw(g,r,r.selection?.slices??null,r.selection?`선택한 배정안 · ${r.selection.label} ${r.selection.index+1}`:null);
   if(r.selection){const next=el('div','plan-next');next.append(el('strong','',`${r.selection.label} · 배정안 ${r.selection.index+1}`),
-    el('small','',`${r.selection.slices.map(p=>p.rack).join(' · ')} · 현장에서 [이 배정으로 작업 시작]`),
+    el('small','',`${r.selection.slices.map(p=>p.rack).join(' · ')} · 현장 이동 후 작업 시작`),
     button('선택한 서버 랙으로 이동',()=>goToPlan(r.id),'primary',{'data-go-plan':String(r.id)}));right.append(next);}
   let res=ui.plans[r.id];
   if(!plansFresh(res,g,r)){refreshPlans(r.id);res=null;}
@@ -606,7 +608,8 @@ function renderTalk(){
   if(ui.talkKey!==t.key){ui.talkKey=t.key;ui.talkPage=0;}
   const i=Math.min(ui.talkPage,t.pages.length-1),[role,text,speaker]=t.pages[i],last=i===t.pages.length-1;
   box.replaceChildren();box.dataset.role=role;box.dataset.event=t.event||'';
-  const who=el('div','talk-who');who.append(el('span',`portrait ${role}`,PORTRAIT[role]||role),el('strong','',speaker||SPEAKER[role]||role));
+  const who=el('div','talk-who'),portrait=el('span',`portrait ${role}`,PORTRAIT[role]||role),art=crewPortrait(role);if(art)portrait.innerHTML=art;
+  who.append(portrait,el('strong','',speaker||SPEAKER[role]||role));
   const p=el('p','talk-text');p.textContent=text;
   const row=el('div','talk-row');row.append(el('span','talk-count',`${i+1} / ${t.pages.length}`));
   if(i>0)row.append(button('이전',()=>{ui.talkPage=i-1;renderTalk();},'link'));
@@ -646,7 +649,7 @@ const menu=(()=>{
     // growth tracks below; every card keeps its real start / resume / option controls (same data-* hooks), the
     // long explanation moves to the detail bar of the selected card. Icons are inline line SVG (no emoji).
     const card=el('div','menu-card menu-v2');
-    const head=el('div','menu-head');head.append(el('span','eyebrow','SERVER ROOM SURVIVAL · ULSAN AIDC'),el('h2','','근무 모드'),el('p','menu-sub','신입 운영자로 시작해 장애를 스스로 진단하는 선임 엔지니어가 되기까지. 자유 운영은 언제든 연습할 수 있습니다.'));card.append(head);
+    const head=el('div','menu-head');head.append(el('span','eyebrow','SERVER ROOM SURVIVAL · ULSAN AIDC'),el('h2','','서버실 생존기'),el('p','menu-sub','울산 AIDC 첫 출근. 오늘의 근무를 선택하세요.'));card.append(head);
     const career=lastUnlocks?.career;
     if(career){const map=el('div','career-map');map.dataset.career='';
       const who=el('div','career-who');who.append(el('strong','',`내 직무: ${career.role}`),el('small','',`교육: ${career.education}`));map.append(who);

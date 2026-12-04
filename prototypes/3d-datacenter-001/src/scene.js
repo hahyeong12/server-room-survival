@@ -443,7 +443,7 @@ export function createScene(container, facility, onSelect, options = {}) {
     if (options.worldMode && location !== 'hall' && location !== 'noc') { setLocation(location); return; }
     const a = facility.assets.find(a => a.id === facility.selectedId);
     // Approach the first-column engine racks from the service aisle; the next row must not hide their GPU face.
-    if (a) moveTo([a.x - 3.7, 2.8, a.z + 3.25], [a.x, 1.6, a.z]);
+    if (a) moveTo([a.x - 5.1, 3.2, a.z + 3.3], [a.x, 1.7, a.z]);
   }
   function hit(event) {
     const r = renderer.domElement.getBoundingClientRect(); pointer.set((event.clientX - r.left) / r.width * 2 - 1, -(event.clientY - r.top) / r.height * 2 + 1);
@@ -715,10 +715,11 @@ export function createScene(container, facility, onSelect, options = {}) {
   function stopCinematic() { if (!cinematic) return false; cinematic = null; controls.enabled = true; return true; }
   // A second camera on the SAME hall geometry and GPU plates. Render only on plan changes, copy immediately
   // to the monitor canvas, then restore every view setting. No second WebGL context or simulation action.
-  const previewCamera = new THREE.PerspectiveCamera(43, 2.4, .1, 100);
+  const previewCamera = new THREE.PerspectiveCamera(56, 20/11, .1, 100);
   function renderRackPreview(canvas, game, request, parts, rack) {
     if (!worldGeometry || !canvas.isConnected) return;
-    const dpr=renderer.getPixelRatio(),w=Math.floor(Math.min(800,renderer.domElement.width/dpr,renderer.domElement.height/dpr*800/440)),h=Math.floor(w*440/800),vp=renderer.getViewport(new THREE.Vector4());
+    const rect=canvas.getBoundingClientRect(),aspect=Math.max(.8,rect.width/Math.max(1,rect.height));
+    const dpr=renderer.getPixelRatio(),w=Math.floor(Math.min(800,renderer.domElement.width/dpr,renderer.domElement.height/dpr*aspect)),h=Math.floor(w/aspect),vp=renderer.getViewport(new THREE.Vector4());
     canvas.width=w;canvas.height=h;
     const groups=[originalRoom,worldGeometry.world,worldGeometry.campus,interiors.root,separation.hall,separation.noc,
       targetHighlight,selectHighlight,targetPin,...extraHighlights];
@@ -729,7 +730,7 @@ export function createScene(container, facility, onSelect, options = {}) {
     const span=focusRack?0:Math.max(...targets.map(a=>a.z))-Math.min(...targets.map(a=>a.z));
     // The small viewport is wide: a lower lens and the service aisle show the real front-panel GPU plates.
     previewCamera.aspect=w/h;
-    if(focusRack)previewCamera.position.set(focusRack.x-2.6,2.4,z+3.0);
+    if(focusRack)previewCamera.position.set(focusRack.x-1.2,2.2,z+2.8);
     else previewCamera.position.set(-17-span*.25,5+span*.35,z+6+span*.25);
     previewCamera.lookAt(focusRack?.x??-10.7,1.6,z);previewCamera.updateProjectionMatrix();
     try {
@@ -737,7 +738,8 @@ export function createScene(container, facility, onSelect, options = {}) {
       renderer.clippingPlanes=CLIP.hall;scene.fog=null;
       const previewGame={...game,focus:request?.id,requests:game.requests.map(r=>r.id===request?.id?{...r,selection:{...r.selection,slices:parts??[]}}:r)};
       updateEngineSlots(previewGame);
-      [targetHighlight,...extraHighlights].forEach((line,i)=>{const a=parts?.length?targets[i]:null;line.visible=!!a;if(a)line.position.set(a.x,1.75,a.z);});
+      targetHighlight.visible=!!focusRack&&!!parts?.some(p=>p.rack===focusRack.id);
+      if(targetHighlight.visible)targetHighlight.position.set(focusRack.x,1.75,focusRack.z);
       renderer.setViewport(0,0,w,h);renderer.setScissor(0,0,w,h);renderer.setScissorTest(true);
       renderer.render(scene,previewCamera);
       canvas.getContext('2d').drawImage(renderer.domElement,0,renderer.domElement.height-h*dpr,w*dpr,h*dpr,0,0,w,h);

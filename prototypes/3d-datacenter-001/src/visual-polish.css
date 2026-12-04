@@ -1,0 +1,92 @@
+/* Industrial graphite / neutral white / reserved amber. Readability rules in submission-ux.css still load last. */
+:root:root{--cyan:#9acbb4;--line:#4b5650;--muted:#bdc7be;--panel:#29312e;background:#1e2522;color:#edf1e9}
+body[data-route] .topbar,body[data-route] .routebar{background:#252d29}
+body[data-route] button:not(.primary):not(.active):not(.selected){background-color:#303b36;border-color:#5c6a60}
+body[data-route] button:hover:not(:disabled):not(.primary){background-color:#46584c;border-color:#9bbaa7}
+body[data-route] #viewport{background:radial-gradient(ellipse at 50% 40%,#505957,#242b29 85%)}
+body[data-route=world] #viewport{background:radial-gradient(ellipse at 50% 50%,#293e42,#202b2d 85%)}
+body[data-route] .scene-heading{top:23px;text-shadow:0 2px 8px #17221d,0 0 25px #17221d}
+body[data-route] .scene-heading .eyebrow{color:#d3ddcf}
+body[data-route] .scene-heading h1{font-weight:650;letter-spacing:-.5px}
+body[data-route] #places{background:#27342ee8;border-color:#66756a;backdrop-filter:blur(10px)}
+body[data-route] #places button{background:transparent;border-color:transparent}
+body[data-route] #hall-tools button,body[data-route] #noc-tools button{background:#27332eea;border-color:#5c6d60;color:#e9efe3}
+body[data-route] #panel{background:#29312e;border-left-color:#536057}
+body[data-route] .goal-head{background:#343d36;border-bottom:1px solid #637060}
+body[data-route] #goal-title{color:#f3f5e9}
+body[data-route] #coach{background:#374038;border-left-color:#adc7a9}
+body[data-route] .req-summary,body[data-route] .rack-card,body[data-route] .facility-card{background:#303a34;border-color:#58665a}
+body[data-route] .mission-strip{background:#252f29;border-color:#59675b}
+body[data-route] #stepper li{background:#2b3830;border-color:#55685a;color:#c4d2c3}
+body[data-route] #stepper li.now{background:#4b604e;border-color:#b5cda9;color:#f2f8e9}
+body[data-route] footer{background:#202923;color:#b2c0b0}
+body[data-route] footer b{color:#d5ddcd}
+body[data-route] .ws-titlebar{background:#414c42;color:#d8e2cf;gap:8px;min-height:37px}
+.ws-titlebar .ws-shift{margin-left:auto;white-space:nowrap}
+.ws-titlebar button[data-leave-desk]{padding:4px 9px;font-size:13px;white-space:nowrap;flex:none}
+body[data-route].desk-view #workstation{background:#2a332efc;border-color:#98a78f;box-shadow:0 18px 45px #101a14aa}
+body[data-route].desk-view .ws-tabs{background:#303b33;border-color:#63765f}
+body[data-route].desk-view .ws-tabs button{background:#354239;border-color:#657b66}
+body[data-route].desk-view .ws-tabs button.active{background:#536c55;color:#fff;border-color:#bfd5ae}
+body[data-route].desk-view :is(.ws-card,.mode-card,.ws-message,.ws-row){background:#333f36;border-color:#64735f}
+body[data-route].desk-view .ws-row.active{background:#4b6550;border-color:#b3c8a4}
+body[data-route].desk-view .plan-option{background:#354339;border-color:#687b63}
+body[data-route].desk-view .plan-option.selected{background:#4c6451;border-color:#c3d7ad;box-shadow:inset 3px 0 #c3d7ad}
+body[data-route].desk-view .plan-option.selected strong{color:#f4f7df}
+body[data-route].desk-view .plan-option span{color:#e0e8d9}
+body[data-route] .plan-next{background:#414f3b;border-color:#9fad83}
+body[data-route] .plan-next{padding:8px;gap:4px}
+body[data-route] .plan-next>strong{display:none}
+body[data-route] .plan-next small{font-size:13px;line-height:1.35}
+body[data-route] .plan-next button{padding:10px 6px;font-size:16px}
+body[data-route] .plan-next:has(.coach-spot){padding-bottom:19px}
+body[data-route] .rack-preview{background:#252f29;border-color:#62765d}
+#workstation .rack-preview .rp-scene{height:clamp(120px,24vh,310px);min-height:110px;flex:1 1 160px;object-fit:contain;background:#424b43;border:1px solid #6c7a65;border-radius:5px}
+#workstation .rack-preview{gap:3px;overflow:auto;padding:6px}
+#workstation .rack-preview .rp-head small{display:none}
+.rack-preview>.rp-head,.rack-preview>.rp-focus,.rack-preview>.rp-meta{flex:none}
+.rp-meta{display:flex;align-items:baseline;justify-content:space-between;gap:4px 10px;flex-wrap:wrap}
+.rp-meta:has(details[open]){display:block}
+.rp-meta .rp-detail[open]{margin-top:8px}
+body[data-route] .rp-head strong{font-size:17px;color:#f5f5df}
+body[data-route].desk-view .plan-split{grid-template-columns:minmax(0,1fr) minmax(350px,48%);gap:10px}
+body[data-route] .rp-head small{color:#c6d0bd;font-size:13px}
+body[data-route] .rp-focus button.active{background:#5c6844;color:#ffffe1;border-color:#d4daa7}
+.rp-caption{font-size:14px;line-height:1.4;color:#d2dfc6;margin:0}
+body[data-route] .gpu-slots .planned{background:#524e32;border:2px dashed #e6ca89;color:#fff2bf}
+body[data-route] #route-chain{background:#26342fe8;border-color:#65796a}
+body[data-route] #map-legend{color:#d0ddd2;text-shadow:0 1px 3px #000}
+/* Close the monitor to see the room. Large displays retain a visible frame around the workstation. */
+@media(min-width:1500px) and (min-height:920px){body[data-route].desk-view #workstation:not(.ws-expanded){left:4%!important;right:4%!important;top:98px!important;bottom:26px!important}}
+@media(max-width:1300px){body[data-route].desk-view .plan-split{grid-template-columns:minmax(0,1fr) minmax(300px,46%)}}
+@media(max-width:1000px){body[data-route].desk-view .plan-split{grid-template-columns:1fr}.plan-right{min-height:300px;overflow:visible}}
+/* Original character art stays in the existing dialogue box and never intercepts a click. */
+#talk .talk-who .portrait:has(svg){width:58px;height:64px;padding:0;background:none;border:0;flex:none;overflow:hidden;pointer-events:none}
+.portrait svg{display:block;width:100%;height:100%}
+body[data-route] #talk{background:#29372ff5;border-color:#8a9d7c;box-shadow:0 12px 30px #15241bcc}
+body[data-route] .talk-who strong{color:#dce9c8}
+body[data-route] .talk-text{font-size:18px;color:#f0f2df;line-height:1.65}
+body[data-route] #screen-dialog{background:#303b32;border-color:#9aae88}
+body[data-route] .screen-actions{background:#303b32}
+body[data-route] .screen[data-outcome=success] h2{color:#c4e6a8}
+/* Same menu actions and progression. Quiet locked tracks, stronger game title and starter cards. */
+#menu{background:#1b2523c9;backdrop-filter:blur(5px)}
+#menu .menu-card.menu-v2{background:linear-gradient(130deg,#414a45e8,#29332ff7 55%),#29302d;border-color:#82937c;box-shadow:0 20px 80px #0b160eaa}
+#menu .menu-head h2{font-size:32px;letter-spacing:-.8px;font-weight:750;color:#f4f4df;margin:3px 0 5px}
+#menu .menu-head .eyebrow{color:#c2d1ae}
+#menu .career-map{background:#29382d;border-color:#63745e}
+#menu .career-track li{background:#2b3931;border-color:#596e5b;color:#c4d3bf}
+#menu .mode-card-big{background:linear-gradient(140deg,#4a554ba0,#2d3932 90%);border-color:#6c7a64;border-radius:8px}
+#menu .mode-card-big.selected{border-color:#c1d4aa;box-shadow:0 7px 18px #10221766,inset 0 0 30px #9dac7020}
+#menu .mode-card-big.selected::before{background:#c4d2a8}
+#menu .mode-glyph{background:#384c3e;border-color:#759270;color:#c8dfb2}
+#menu .mode-card-big.selected .mode-glyph{background:#4d6546;border-color:#b5d092;color:#edf8d7}
+#menu .mode-grid.track .mode-card-big{background:#2a362e}
+#menu .mode-titles h3{color:#eef2df;font-weight:650}
+#menu :is(.mode-tagline,.zone-label,.menu-lock,.menu-detail p){color:#c5d3bc}
+#menu .mode-card-big p.mode-about{color:#d3ddc9;font-size:14px}
+#menu .mode-card-big>button.primary{font-size:16px}
+#menu :is(select,input){background:#2e3d32;border-color:#6d8164;color:#e8f1dd}
+#menu .menu-detail strong{color:#d2e6ba}
+@media(max-height:740px){#menu .menu-head h2{font-size:25px}#menu .mode-card-big p.mode-about{font-size:13px}}
+@media(prefers-reduced-motion:reduce){body[data-route] *{scroll-behavior:auto!important}}
