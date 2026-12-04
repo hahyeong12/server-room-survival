@@ -1,5 +1,6 @@
 import './world.css';
 import './game.css';
+import './submission-ux.css';
 import {createScene} from './scene.js';
 import {createWorldStore,LOCATIONS,COUNTRIES,FACILITIES,breadcrumbs} from './world-store.js';
 import {readings,STATES} from './model.js';
@@ -101,7 +102,7 @@ async function openGame(snapshotOrId){
   // Switching modes saves and releases the previous engine file (it stays on disk for 이어하기).
   if(gameId&&gameId!==res.game.id)api.close(gameId);
   gameId=res.game.id;try{sessionStorage.setItem(GAME_KEY,gameId);}catch{/* reload resume is a convenience only */}
-  ui.plans={};ui.planLoading={};ui.diagnosis={};ui.conversation={};ui.tab='inbox';ui.talkPage=0;ui.talkClosed='';ui.forecast={};ui.handoffOpen=false;
+  ui.plans={};ui.planLoading={};ui.diagnosis={};ui.conversation={};ui.tab='inbox';ui.talkPage=0;ui.talkClosed='';ui.forecast={};ui.handoffOpen=false;ui.rackPreview=null;
   autoTime?.reset();screens.reset(res.game);store.setGame(res.game);
   // Restore the place the engine journey last recorded; restoring is not a new navigation.
   const route=res.game.journey?.route||'noc';store.state.navigation.nocView='desk';store.navigate(route);history.replaceState(null,'',`#${route}`);
@@ -118,7 +119,13 @@ function navigate(route,via='tab',building){
   if(!store.navigate(route))return;
   if(location.hash!==`#${route}`)history.replaceState(null,'',`#${route}`);
   if((from==='noc'&&route==='hall')||(from==='hall'&&route==='noc'))showTransit(from,route);
-  send({type:'navigate',route,via,...(building?{building}:{})},{quiet:true});
+  return send({type:'navigate',route,via,...(building?{building}:{})},{quiet:true});
+}
+// Navigation preserves the engine's exact selection and performs no allocation.
+async function goToPlan(rid){
+  const r=requestById(game(),rid),rack=r?.selection?.slices?.[0]?.rack;if(!rack)return;
+  const res=await navigate('hall','button');if(!res?.ok||res.stale)return;
+  selectRack(rack);scene?.focus();
 }
 function enterFacility(id,via){if(!store.enterFacility(id))return;const r=store.state.navigation.route;if(location.hash!==`#${r}`)history.replaceState(null,'',`#${r}`);send({type:'navigate',route:r,via,building:id},{quiet:true});}
 function selectFacility(id,via){if(store.selectFacility(id))send({type:'select_facility',id,via},{quiet:true});}
@@ -236,7 +243,7 @@ function roleLine(g){if(!g)return '';const role=g.senior?.role||g.linux?.role||R
 function goalHead(){
   const g=game(),j=g?.journey,cur=j?.current;let step='',title='',hint='',why='',where='',pips=[];
   if(!g){step='게임 선택 전';title=engine.online===false?'Python 엔진이 꺼져 있습니다':'모드를 고르세요';hint=engine.online===false?'npm run play 로 엔진을 실행한 뒤 새로고침하세요. 3D 공간은 둘러볼 수 있습니다.':'위쪽 [메뉴 · 모드]에서 튜토리얼 / 스토리 도전 / 자유·연습을 시작합니다.';}
-  else if(j?.kind==='tutorial'&&!j.skipped&&!j.completed&&cur){step=`튜토리얼 · 목표 ${cur.goalIndex}/${j.total}`;title=`${cur.goalTitle} — ${cur.title}`;hint=cur.what;why=`왜: ${cur.why}`;where=`어디서: ${cur.where}`;pips=j.goals.map(x=>x.done?'done':x.current?'now':'');}
+  else if(j?.kind==='tutorial'&&!j.skipped&&!j.completed&&cur){step=`튜토리얼 ${cur.goalIndex}/${j.total} · ${cur.goalTitle}`;title=cur.title;hint=cur.what;why=`왜: ${cur.why}`;where=`어디서: ${cur.where}`;pips=j.goals.map(x=>x.done?'done':x.current?'now':'');}
   else if(j?.kind==='tutorial'){step=j.completed?'튜토리얼 · 실습 완료':'튜토리얼 · 안내 끔';title=j.completed?'실습을 모두 마쳤습니다':'안내 없이 자유롭게 진행 중';hint=j.completed?'[메뉴 · 모드]에서 스토리 도전을 시작하세요.':'엔진 상태는 그대로입니다. 완료하려면 실제 업무를 끝내세요.';}
   else if(isIncident(g)){const ig=incidentGoal(g);step=ig.label;title=ig.title;hint=ig.what;}
   else if(isGlobal(g)){const gg=globalGoal(g);step=gg.label;title=gg.title;hint=gg.what;where=gg.goal||'';}
@@ -309,7 +316,8 @@ function rackCard(){
   else if(!g){root.append(el('p','card-line','게임을 시작하면 이 서버의 GPU 슬롯·전력·건강 상태가 표시됩니다.'));}
   else{
     const s=g.servers.find(x=>x.key===server);
-    const slots=el('div','gpu-slots');s.slots.forEach((owner,i)=>{const d=el('span',owner?'used':'',owner?`#${owner}`:'빈');d.title=`GPU 슬롯 ${i}`;slots.append(d);});
+    const planned=r?.stage==='incoming'?r.selection?.slices?.find(p=>p.server===server)?.gpuSlots??[]:[];
+    const slots=el('div','gpu-slots');s.slots.forEach((owner,i)=>{const d=el('span',owner?'used':planned.includes(i)?'planned':'',owner?`#${owner}`:planned.includes(i)?'예정':'빈');d.title=`GPU 슬롯 ${i+1}`;slots.append(d);});
     root.append(readingsGrid([['상태',s.state==='HEALTHY'?'정상 (HEALTHY)':s.state==='FAULT'?`장애 (FAULT) · ${s.reason||''}`:`복구 중 · ${s.repairLeft}분 남음`],['GPU',`${s.usedGpu}/${s.gpu} 사용`],['전력',`${s.usedPower}/${s.power} 단위`]]),slots);
     if(r){
       const inSel=r.selection?.slices?.find(p=>p.server===server),inAlloc=r.allocation?.find(p=>p.server===server);
@@ -416,8 +424,9 @@ function paneInbox(body,g,r){
   card.append(table,el('p','ws-note',`접수 ${r.terms.received} · 완료 기한 ${r.terms.due} · 미배정 시 최종 접수 종료 ${r.terms.expires}`));
   const conv=ui.conversation[r.id];
   if(conv){const box=el('div','ws-message');for(const [who,text]of conv)box.append(el('strong','',who),el('p','',text.replace(/^\[[^\]]+\]\s*/,'')));card.append(box);}
-  const read=button(conv?'요청서 다시 읽기':'요청서 열기 · 고객 메시지 읽기',async()=>{const res=await send({type:'read_request',rid:r.id},{quiet:true});if(res?.ok){ui.conversation[r.id]=res.result.conversation;render();}},'primary',{'data-read-request':String(r.id)});read.dataset.focusKey='read';
+  const read=button(conv?'요청서 다시 읽기':'요청서 열기 · 고객 메시지 읽기',async()=>{const res=await send({type:'read_request',rid:r.id},{quiet:true});if(res?.ok){ui.conversation[r.id]=res.result.conversation;render();}},conv?'link':'primary',{'data-read-request':String(r.id)});read.dataset.focusKey='read';
   card.append(read);
+  if(conv&&r.stage==='incoming')card.insertBefore(button('배정안 비교하기',()=>openTab('plan'),'primary',{'data-open-plan':String(r.id)}),table);
   const decide=panes.decisionRow(g,r);if(decide)card.append(decide);
   if(r.stage==='incoming'&&!isLaterChapter(g)&&!(isGlobal(g)&&g.global.coaching==='none'))card.append(el('p','ws-tip','다음: [배정 계획] 탭에서 모드와 배정안을 비교하세요. 조회는 자원을 쓰지 않습니다.'));
   body.append(card);
@@ -458,10 +467,13 @@ function panePlan(outer,g,r){
   if(!r){outer.append(el('p','ws-note','요청이 없습니다.'));return;}
   // Release polish: conditions and engine options on the left, the engine's server ledger with the chosen /
   // hovered option on the right. Both halves read the same snapshot; nothing here reserves anything.
-  const split=el('div','plan-split'),body=el('div','plan-left'),right=el('div','plan-right'),pv=createRackPreview(el);split.append(body,right);outer.append(split);right.append(pv.root);
+  const split=el('div','plan-split'),body=el('div','plan-left'),right=el('div','plan-right'),pv=ui.rackPreview??=createRackPreview(el,(canvas,gg,rr,parts,rack)=>scene?.renderRackPreview(canvas,gg,rr,parts,rack));split.append(body,right);outer.append(split);right.append(pv.root);
   if(r.stage!=='incoming'){body.append(el('p','ws-note',r.allocation.length?`요청 #${r.id}은 이미 배정되었습니다: ${r.planLabel} · ${r.allocation.map(p=>`${p.server}(${p.rack})`).join(' · ')}`:`요청 #${r.id}: ${STAGE_LABEL[r.stage]}`));
     pv.draw(g,r,null,r.allocation.length?`현재 배정 · 요청 #${r.id} (서버동 01의 같은 랙·슬롯)`:null);return;}
   pv.draw(g,r,r.selection?.slices??null,r.selection?`선택한 배정안 · ${r.selection.label} ${r.selection.index+1}`:null);
+  if(r.selection){const next=el('div','plan-next');next.append(el('strong','',`${r.selection.label} · 배정안 ${r.selection.index+1}`),
+    button('선택한 서버 랙으로 이동',()=>goToPlan(r.id),'primary',{'data-go-plan':String(r.id)}),
+    el('small','',`${r.selection.slices.map(p=>p.rack).join(' · ')} · 현장에서 [이 배정으로 작업 시작]`));right.append(next);}
   let res=ui.plans[r.id];
   if(!plansFresh(res,g,r)){refreshPlans(r.id);res=null;}
   const head=el('div','ws-label',`요청 #${r.id} 배정 계획 · ${allowedLine(r)}${res?` · 조회 ${res.clock}`:''}`);body.append(head);
@@ -471,7 +483,7 @@ function panePlan(outer,g,r){
   for(const row of r.modes)list.append(modeRow(r,row,res[row.key],pv,g));
   body.append(list);
   const foot=el('div','ws-foot');foot.append(button('다시 조회',()=>openTab('plan'),'link'));
-  foot.append(el('span','ws-tip',r.selection?`선택: ${r.selection.label} 배정안 ${r.selection.index+1} → [서버동 01]에서 ${r.selection.slices.map(p=>p.rack).join('·')} 중 한 랙을 골라 시작`:'카드를 고르면 선택만 기억합니다. GPU·전력은 현장에서 시작할 때 점유됩니다.'));
+  foot.append(el('span','ws-tip','선택은 자원을 쓰지 않습니다. 현장 시작 때 점유됩니다.'));
   body.append(foot);
 }
 function paneDiagnosis(body,g,r){
@@ -535,6 +547,7 @@ function renderHeader(){
   const g=game();$('mode-badge').textContent=g?`${g.mode==='tutorial'?g.story.chapter.heading:g.story?`${g.modeLabel} · ${g.story.chapter.heading}`:isIncident(g)?`${g.modeLabel} · ${g.incident.practice?'개별 연습':`근무 ${g.incident.code}`}`:isGlobal(g)&&g.global.kind==='shift'?`${g.modeLabel} · 교대 ${g.global.shift}`:g.modeLabel} · 엔진 연결`:engine.online===false?'엔진 미연결':'게임 선택 전';$('mode-badge').dataset.mode=g?.mode||'';
   $('clock-time').textContent=g?.clock.label??'—';
   if(g?.senior)$('mode-badge').textContent=`${g.senior.role} · 선임 평가 ${g.global.shift}/2`;
+  $('mode-badge').title=$('mode-badge').textContent;
   for(const b of document.querySelectorAll('[data-advance]')){b.disabled=!g||!g.canAdvance;b.title=!g?'게임을 시작하세요':!g.canAdvance?'진행 중인 작업이 없습니다 · 먼저 작업을 시작하세요':`가상 시간 ${b.dataset.advance}분 진행`;}
   renderAuto();
 }

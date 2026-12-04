@@ -43,7 +43,7 @@ export function createScreens({ $, el, button, store, game, send, newGame, openG
     slot.replaceChildren(...nodes); slot.firstChild?.classList?.add('screen'); slot.dataset.screen = kind;
     if (!dlg.open) dlg.showModal();
     render();   // the senior's talk box waits under a result screen
-    dlg.querySelector('[data-next]')?.focus();
+    dlg.querySelector('[data-next]')?.focus({preventScroll:true});dlg.scrollTop=0;
   }
   const rows = pairs => { const d = el('dl', 'ops-readings'); for (const [k, v] of pairs) d.append(el('dt', '', k), el('dd', '', String(v))); return d; };
 
@@ -51,7 +51,8 @@ export function createScreens({ $, el, button, store, game, send, newGame, openG
     const j = g.journey, res = g.story?.result, box = el('section', 'screen');
     box.append(el('span', 'eyebrow', 'TUTORIAL · 실습 완료'), el('h2', '', '튜토리얼 실습을 모두 마쳤습니다'),
       el('p', 'screen-sub', '아래 내용은 모두 직접 조작한 실제 엔진 결과입니다. 튜토리얼 저장은 본편으로 이어지지 않으므로, 스토리 도전은 새 저장으로 시작합니다.'));
-    const ul = el('ul'); for (const t of j.learned) ul.append(el('li', '', t)); box.append(el('strong', '', '익힌 것'), ul);
+    const ul = el('ul'); for (const t of j.learned) ul.append(el('li', '', t));
+    const learned=el('details','result-details');learned.append(el('summary','','직접 익힌 조작과 진단 과정'),ul);box.append(learned);
     if (res) box.append(rows([['결과', res.summary?.map(([k, v]) => `${k} ${v}`).join(' · ') ?? '—'], ['운영 점수', `${res.score}점`], ['기한', res.on_time ? '준수' : '초과'], ['오클릭·재시도', `${j.misclicks}회 (점수와 무관)`]]));
     box.append(nextButtons(['story', 'free', 'tutorial', 'menu']));
     show('tutorial-complete', [box]);
@@ -73,14 +74,22 @@ export function createScreens({ $, el, button, store, game, send, newGame, openG
     return nextButtons(kinds);
   }
   function resultBlock(box, st) {
+    const details=el('details','result-details');details.append(el('summary','','상세 결과·사건 기록·선배 해설'));box.append(details);box=details;
     const list = resultRows(st); if (list.length) box.append(rows(list));
     const notes = resultNotes(st); if (notes.length) { const ul = el('ul', 'screen-notes'); for (const t of notes) ul.append(el('li', '', t)); box.append(ul); }
   }
+  function outcome(box,g,success,reason){
+    box.dataset.outcome=success?'success':'failed';
+    box.append(el('p','outcome-reason',reason));
+    const st=g.story,r=st?.result,score=r?.overall??r?.score;
+    box.append(rows([['점수',score!=null?`${score}점`:'엔진 최종 집계 전'],
+      ['처리 종료',`${st.jobsDone}건 / ${st.jobsTotal}건`],
+      ['현재 사용 자원',`GPU ${g.datacenter.gpuUsed}/${g.datacenter.gpuTotal} · 전력 ${g.datacenter.powerUsed}/${g.datacenter.powerTotal}`]]));
+  }
   function chapterClear(g) {
     const st = g.story, box = el('section', 'screen');
-    box.append(el('span', 'eyebrow', `STORY · ${st.chapter.heading}`), el('h2', '', `${st.chapter.label} 클리어 · ${st.chapter.title}`),
-      el('p', 'screen-sub', st.chapterKey === 1 ? `고객 업무 ${st.jobsDone}/${st.jobsTotal}건을 정상 완료했습니다 (엔진 판정: ${st.chapter.stateLabel}).`
-        : `엔진 판정: ${st.chapter.stateLabel} · ${st.chapter.text}`));
+    box.append(el('span', 'eyebrow', `STORY · ${st.chapter.heading}`), el('h2', '', `${st.chapter.label} 클리어 · ${st.chapter.title}`));
+    outcome(box,g,true,st.chapterKey===1?'고객 업무를 모두 정상 완료하고 자원을 반환했습니다.':st.result?.summary?.verdict||st.chapter.text);
     resultBlock(box, st);
     if (st.practice) box.append(el('p', 'screen-sub', '연습 저장입니다. 진급 기록에는 남지 않습니다.'));
     else if (st.next) box.append(el('p', 'screen-sub', st.next.available ? `다음 장: ${st.next.heading} — ${st.next.intro}` : `다음 장은 아직 열리지 않습니다: ${st.next.reason}`));
@@ -89,12 +98,12 @@ export function createScreens({ $, el, button, store, game, send, newGame, openG
   }
   function chapterFailed(g) {
     const st = g.story, box = el('section', 'screen');
-    box.append(el('span', 'eyebrow', `STORY · ${st.chapter.heading}`), el('h2', '', st.chapterKey === 1 ? '요청이 정상 완료되지 않았습니다' : `${st.chapter.label} 미션 실패`),
-      el('p', 'screen-sub', st.chapter.text || '엔진이 이 장의 실패를 확정했습니다.'));
+    box.append(el('span', 'eyebrow', `STORY · ${st.chapter.heading}`), el('h2', '', `${st.chapter.label} 미션 실패`));
+    outcome(box,g,false,g.requests.find(x=>x.review)?.review.why||st.result?.summary?.verdict||st.chapter.text);
     resultBlock(box, st);
-    for (const r of g.requests.filter(x => x.review).slice(-2)) box.append(reviewCard(r.review, el, { open: false }));
-    box.append(el('p', 'screen-sub', '재도전은 이 장의 시작 지점을 새 슬롯으로 복사해 시작합니다. 지금 저장과 이전 장 기록은 그대로 남습니다.'),
-      chapterActions(st, false));
+    for (const r of g.requests.filter(x => x.review)) box.querySelector('.result-details').append(reviewCard(r.review, el, { open: false }));
+    box.querySelector('.result-details').append(el('p', 'screen-sub', '재도전은 이 장의 시작 지점을 새 슬롯으로 복사합니다. 이전 저장과 기록은 보존됩니다.'));
+    box.append(chapterActions(st, false));
     show('chapter-failed', [box]);
   }
   function graduation(g) {
@@ -116,12 +125,16 @@ export function createScreens({ $, el, button, store, game, send, newGame, openG
   // Mid-chapter senior feedback the engine wants shown once: chapter 2 confirmed failure, chapter 3/4 result cards.
   function chapter2Failure(g) {
     const c2 = g.story.chapter2, box = el('section', 'screen');
-    box.append(el('span', 'eyebrow', `${g.story.chapter.heading} · 미션 실패 확정`), el('h2', '', '선배의 피드백'));
-    for (const [, speaker, text] of c2.failurePages) box.append(el('strong', '', speaker), el('p', 'screen-sub', text));
+    box.append(el('span', 'eyebrow', `${g.story.chapter.heading} · 미션 실패 확정`), el('h2', '', '제2장 · 미션 실패'));
+    outcome(box,g,false,g.requests.find(x=>x.review)?.review.why||c2.failurePages[0]?.[2]||g.story.chapter.text);
+    const details=el('details','result-details');details.append(el('summary','','사건 기록·선배의 피드백 펼치기'));
+    for (const [, speaker, text] of c2.failurePages) details.append(el('strong', '', speaker), el('p', 'screen-sub', text));
+    for(const r of g.requests.filter(x=>x.review))details.append(reviewCard(r.review,el,{open:false}));box.append(details);
     const ack = () => send({ type: 'ack_feedback', kind: 'chapter2' }, { quiet: true });
     const row = el('div', 'screen-actions');
-    row.append(button('현재 슬롯에서 계속 진행', () => close(), 'primary', { 'data-next': 'continue' }));
-    if (g.story.retry?.available) row.append(button(`${g.story.chapter.label} 재도전 (새 슬롯)`, () => retryAfter(ack), '', { 'data-next': 'retry' }));
+    if (g.story.retry?.available) row.append(button(`${g.story.chapter.label} 재도전 (새 슬롯)`, () => retryAfter(ack), 'primary', { 'data-next': 'retry' }));
+    row.append(button('현재 슬롯에서 계속 진행', () => close(), '', { 'data-next': 'continue' }));
+    row.append(button('메뉴로 돌아가기',()=>{close();showMenu();},'link',{'data-next':'menu'}));
     box.append(row);
     show('chapter2-failure', [box], ack);
   }

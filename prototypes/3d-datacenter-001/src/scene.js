@@ -55,20 +55,20 @@ export function createScene(container, facility, onSelect, options = {}) {
   const environment = pmrem.fromScene(room, .04);
   scene.environment = environment.texture; scene.environmentIntensity = .42;
   room.dispose(); pmrem.dispose();
-  scene.add(new THREE.HemisphereLight(0xc1dfff, 0x253244, 2.2));
-  const sun = new THREE.DirectionalLight(0xf2f5ff, 3.6); sun.position.set(-8, 22, 12);
+  scene.add(new THREE.HemisphereLight(0xe9e3d7, 0x30322e, 2.2));
+  const sun = new THREE.DirectionalLight(0xfff0d8, 3.6); sun.position.set(-8, 22, 12);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 19, bottom: -19, near: 1, far: 60 });
   sun.shadow.normalBias = .035; sun.shadow.bias = -.0002; scene.add(sun);
-  const fill = new THREE.DirectionalLight(0x69c8df, 1.5); fill.position.set(16, 10, -14); scene.add(fill);
+  const fill = new THREE.DirectionalLight(0xc9d6cf, 1.5); fill.position.set(16, 10, -14); scene.add(fill);
   const controlLight = new THREE.PointLight(0x63baff, 95, 22, 2); controlLight.position.set(10, 4, -3); scene.add(controlLight);
 
   const mat = {
     slab: new THREE.MeshStandardMaterial({ color: 0x283747, metalness: .35, roughness: .55 }),
-    floor: new THREE.MeshStandardMaterial({ color: 0x455563, metalness: .32, roughness: .62 }),
-    seam: new THREE.MeshStandardMaterial({ color: 0x344858, roughness: .8 }),
-    wall: new THREE.MeshStandardMaterial({ color: 0x455c71, metalness: .22, roughness: .58 }),
-    dark: new THREE.MeshStandardMaterial({ color: 0x111b25, metalness: .72, roughness: .38 }),
+    floor: new THREE.MeshStandardMaterial({ color: 0x676b65, metalness: .38, roughness: .48 }),
+    seam: new THREE.MeshStandardMaterial({ color: 0x444b49, roughness: .8 }),
+    wall: new THREE.MeshStandardMaterial({ color: 0x777d76, metalness: .22, roughness: .58 }),
+    dark: new THREE.MeshStandardMaterial({ color: 0x222725, metalness: .72, roughness: .38 }),
     rail: new THREE.MeshStandardMaterial({ color: 0x4b5d6d, metalness: .8, roughness: .3 }),
     blade: new THREE.MeshStandardMaterial({ color: 0x3c4a59, metalness: .65, roughness: .44 }),
     blue: new THREE.MeshStandardMaterial({ color: 0x243a58, metalness: .5, roughness: .38 }),
@@ -410,7 +410,8 @@ export function createScene(container, facility, onSelect, options = {}) {
   function focus() {
     if (options.worldMode && location !== 'hall' && location !== 'noc') { setLocation(location); return; }
     const a = facility.assets.find(a => a.id === facility.selectedId);
-    if (a) moveTo([a.x + 3.8, 4.4, a.z + 6], [a.x, 1.5, a.z]);
+    // Approach the first-column engine racks from the service aisle; the next row must not hide their GPU face.
+    if (a) moveTo([a.x - 3.6, 4.1, a.z + 2.45], [a.x, 1.5, a.z]);
   }
   function hit(event) {
     const r = renderer.domElement.getBoundingClientRect(); pointer.set((event.clientX - r.left) / r.width * 2 - 1, -(event.clientY - r.top) / r.height * 2 + 1);
@@ -665,7 +666,44 @@ export function createScene(container, facility, onSelect, options = {}) {
     }
   }
   function stopCinematic() { if (!cinematic) return false; cinematic = null; controls.enabled = true; return true; }
-  return { renderer, animate, view, focus, snapshot, beginGpuTimer, endGpuTimer, pollGpuTimer, projectAsset, setLocation, playCinematic, stopCinematic,
+  // A second camera on the SAME hall geometry and GPU plates. Render only on plan changes, copy immediately
+  // to the monitor canvas, then restore every view setting. No second WebGL context or simulation action.
+  const previewCamera = new THREE.PerspectiveCamera(43, 2.4, .1, 100);
+  function renderRackPreview(canvas, game, request, parts, rack) {
+    if (!worldGeometry || !canvas.isConnected) return;
+    const w=600,h=250,dpr=renderer.getPixelRatio(),vp=renderer.getViewport(new THREE.Vector4());
+    canvas.width=w;canvas.height=h;
+    const groups=[originalRoom,worldGeometry.world,worldGeometry.campus,interiors.root,separation.hall,separation.noc,
+      targetHighlight,selectHighlight,targetPin,...extraHighlights];
+    const saved=groups.map(g=>({visible:g.visible,position:g.position.clone()})),clip=renderer.clippingPlanes,fog=scene.fog;
+    const scissor=renderer.getScissor(new THREE.Vector4()),scissorTest=renderer.getScissorTest();
+    const targets=(parts?.length?parts:game.servers.map(s=>({rack:s.rack}))).map(p=>facility.assets.find(a=>a.id===p.rack)).filter(Boolean);
+    const focusRack=facility.assets.find(a=>a.id===rack),z=focusRack?.z??targets.reduce((sum,a)=>sum+a.z,0)/Math.max(1,targets.length);
+    const span=focusRack?0:Math.max(...targets.map(a=>a.z))-Math.min(...targets.map(a=>a.z));
+    // The small viewport is wide: a lower lens and the service aisle show the real front-panel GPU plates.
+    previewCamera.aspect=w/h;
+    if(focusRack)previewCamera.position.set(focusRack.x-2.4,3.1,z+3.3);
+    else previewCamera.position.set(-17-span*.25,5+span*.35,z+6+span*.25);
+    previewCamera.lookAt(-10.7,1.6,z);previewCamera.updateProjectionMatrix();
+    try {
+      groups.forEach(g=>g.visible=false);originalRoom.visible=separation.hall.visible=true;
+      renderer.clippingPlanes=CLIP.hall;scene.fog=null;
+      const previewGame={...game,focus:request?.id,requests:game.requests.map(r=>r.id===request?.id?{...r,selection:{...r.selection,slices:parts??[]}}:r)};
+      updateEngineSlots(previewGame);
+      [targetHighlight,...extraHighlights].forEach((line,i)=>{const a=parts?.length?targets[i]:null;line.visible=!!a;if(a)line.position.set(a.x,1.75,a.z);});
+      renderer.setViewport(0,0,w,h);renderer.setScissor(0,0,w,h);renderer.setScissorTest(true);
+      renderer.render(scene,previewCamera);
+      canvas.getContext('2d').drawImage(renderer.domElement,0,renderer.domElement.height-h*dpr,w*dpr,h*dpr,0,0,w,h);
+      canvas.dataset.previewSlots=JSON.stringify(slotStates);
+      canvas.dataset.previewRacks=JSON.stringify(parts?.map(p=>p.rack)??[]);
+      canvas.dataset.focusRack=rack??'';
+    } finally {
+      groups.forEach((g,i)=>{g.visible=saved[i].visible;g.position.copy(saved[i].position);});
+      renderer.clippingPlanes=clip;scene.fog=fog;renderer.setViewport(vp);renderer.setScissor(scissor);renderer.setScissorTest(scissorTest);
+      updateEngineSlots(game);
+    }
+  }
+  return { renderer, animate, view, focus, snapshot, beginGpuTimer, endGpuTimer, pollGpuTimer, projectAsset, setLocation, playCinematic, stopCinematic, renderRackPreview,
     cinematicState: () => cinematic && { index: cinematic.index, t: cinematic.t, location },
     slotVisual: () => JSON.parse(JSON.stringify(slotStates)),
     coolingVisual: () => worldGeometry?.coolingVisual() ?? null,

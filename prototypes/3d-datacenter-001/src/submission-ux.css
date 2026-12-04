@@ -1,0 +1,86 @@
+/* Issue #12: readable decisions at 1366×768, with one next action and optional detail. */
+:root{--muted:#b9c3c9;--panel:#202629;--line:#465052;color:#f0f2ef;background:#171c1e}
+button,select{font-size:16px}button.primary{background:#e4c58d;color:#22281f;border-color:#f0d7ac;font-weight:700}
+button.primary:hover:not(:disabled){background:#f0d9ac;color:#20261f;border-color:#fff0cf}
+button.active{background:#334847;color:#e2f6ed;border-color:#7b9e96}
+.topbar,.routebar{background:#20272a}.route-note{display:none}.brand-sub{color:#adb8bc}
+.topbar{gap:12px}.top-right{gap:8px}.top-right button{font-size:14px;letter-spacing:0}
+#clock{background:#171e21;border-color:#55605f}.time-btns button{font-size:16px;padding:7px 10px}.brand{font-size:16px}
+#panel{background:#20272a;padding:0;width:350px}#viewport,.mission-strip{right:350px}
+#panel-body>*{flex-shrink:0}.goal-head{background:#252e31}
+.goal-head{padding-bottom:12px;margin-bottom:10px}#goal-title{font-size:23px;line-height:1.35;font-weight:650;margin:8px 0}
+#goal-hint{font-size:16px;line-height:1.6;color:#e1e7e6}#goal-why,#goal-where{font-size:14px;line-height:1.5}
+#goal-role{font-size:12px;color:#b8c6c1}#goal-step{font-size:13px}#goal-pips i{width:12px}
+#coach{padding:8px 10px;background:#2c332c;border-left-color:#9fbead}#coach .coach-step{font-size:14px;color:#d9e6dc}
+#coach .coach-row{justify-content:space-between}#coach button{font-size:13px;color:#d4e4df}#coach .coach-say{font-size:15px}
+.req-row strong{font-size:16px}.req-terms,.card-line,.card-tip{font-size:15px;line-height:1.5}.card-sub{font-size:14px}
+.status-chips{font-size:13px}.ops-readings{font-size:15px;gap:7px 12px}.fc-head strong{font-size:19px}
+.rack-card button.primary{font-size:17px;width:100%;padding:13px 10px}.gpu-slots span{font-size:14px}
+.gpu-slots .planned{border:2px dashed #d4e9f2;background:#304953;color:#fff}
+body.desk-view #context-card,body.desk-view #req-summary{display:none}
+#action-feedback{font-size:14px;line-height:1.5}body.desk-view #action-feedback{display:none}
+.mission-strip{height:68px;padding:0 18px;gap:14px}.mission-strip .mission-title,.mission-strip .mission-id{display:none}
+#viewport{bottom:68px}#stepper{width:100%;justify-content:center;gap:5px}#stepper li{font-size:13px;padding:7px 9px}
+#stepper li.now{background:#304c48;border-color:#7aa196;color:#e5fff7}
+body.desk-view #places button,body.desk-view #noc-tools button{font-size:15px;padding:6px 10px}
+body.desk-view #workstation{top:51px!important;background:#1b2326fa;border-color:#6e7c7b;box-shadow:0 15px 40px #0008}
+body.desk-view .ws-tabs{padding:6px 12px 0}body.desk-view .ws-tabs button{font-size:17px;padding:9px 16px}
+.ws-titlebar{background:#252e31;color:#c4d0ce}.ws-tabs{background:#20292c}.ws-tabs button{background:#293438;border-color:#4d6364}
+.ws-tabs button.active{background:#3b514f;color:#fff;border-color:#99b1a7}
+body.desk-view .ws-pane:not(.linux-pane){font-size:16px;padding:10px 12px;gap:8px}
+body.desk-view :is(.ws-note,.ws-tip,.ws-warn,.terms-table,.ws-message,.plan-option,.ws-row){font-size:16px}
+body.desk-view .ws-message strong,body.desk-view .ws-card>strong{font-size:16px}
+body.desk-view .ws-label{font-size:14px;line-height:1.4;color:#c4d0ce}
+.ws-card,.mode-card{background:#252e31;border-color:#53615f}.ws-note,.ws-tip,.plan-option span{color:#d2dcd9}
+.ws-message{background:#1b2426;color:#eef1eb;line-height:1.6}
+.ws-row{background:#273336}.ws-row.active{background:#354d49;border-color:#8aada1}
+.ws-row>span:nth-child(3){color:#bccbc7}.terms-table td,.terms-table th{padding:8px 9px;border-color:#53615f}
+.inbox-cols{grid-template-columns:minmax(200px,28%) minmax(0,1fr);gap:10px}.inbox-right{min-width:0}
+.inbox-left .ws-row{padding:10px}.inbox-left .flag{font-size:13px}.inbox-left .chip{font-size:12px}
+.deadline-bar{padding:22px 8px 26px}.dl-mark small{font-size:12px;color:#c7d4ce}
+.req-detail>.ws-note:has(+.ws-message){display:none}.req-detail>.ws-tip{display:none}
+.plan-split{grid-template-columns:minmax(0,1fr) minmax(350px,42%);gap:12px}.plan-left,.plan-right{gap:8px}
+body.desk-view .plan-left .mode-list{grid-template-columns:1fr;gap:10px}
+.mode-card{padding:10px}.mode-head strong{font-size:18px}.mode-card.blocked{order:2;background:#242b2d}
+.mode-card.blocked .ws-note,.mode-card.blocked small{display:none}.mode-list{display:flex!important;flex-direction:column}
+.mode-card .ws-note{margin:6px 0;line-height:1.45}.mode-card.blocked .ws-warn{font-size:14px;margin:6px 0}
+.plan-option{padding:9px 10px;background:#293a3e;border-color:#5d7472;gap:3px}.plan-option strong{font-size:17px}
+.plan-option.selected{border-color:#cbe8f2;background:#344b53;box-shadow:inset 3px 0 #cbe8f2}
+.plan-option span{line-height:1.45}.plan-option .impact-line{font-size:14px}
+.ws-foot{font-size:14px}.ws-foot .ws-tip{font-size:14px!important}.ws-foot button{font-size:14px}
+.rack-preview{min-height:0;padding:10px;gap:8px;background:#202c2f;border-color:#536d68;flex:none}
+.rp-head strong{font-size:16px;color:#eff6f0}.rp-head small{font-size:12px;color:#bccbc7}
+#workstation .rp-scene{display:block;width:100%;height:180px;object-fit:cover;border-radius:6px;background:#282e2c}
+.rp-sum{font-size:16px;gap:6px 12px}.rp-legend{display:none}.rp-detail{font-size:14px;color:#d7e1dc}
+.rp-detail summary{cursor:pointer;padding:5px 0}.rp-racks{margin-top:8px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.rp-focus{display:flex;gap:5px}.rp-focus button{flex:1;font-size:14px;padding:5px;background:#27363a}.rp-focus button.active{border-color:#bde4f2;color:#fff}
+.rp-slot .rp-gpu{font-size:12px}.rp-slot .rp-owner{font-size:14px}.rp-rack.targeted{border-color:#b7dceb;box-shadow:none}
+.rp-slot.planned{border-color:#c2e9f7;border-left-color:#c2e9f7;background:#284954;animation:none}.rp-slot.planned .rp-owner{color:#fff}
+.plan-next{display:flex;flex-direction:column;gap:7px;padding:12px;background:#2f3c35;border:1px solid #82947b;border-radius:8px}
+.plan-next>strong{font-size:16px}.plan-next button{font-size:17px;padding:12px 6px}.plan-next small{font-size:13px;color:#d0dccc}
+.plan-next{order:-1;flex:none}.plan-right>.rack-preview{flex:1;overflow:auto;min-height:0}.coach-head{display:none}
+.diag-grid .ops-readings{font-size:15px}.responses button{font-size:16px;padding:10px}.responses .ws-note{font-size:14px!important}
+.talk-text{font-size:17px}.talk-row button{font-size:16px}
+/* Outcome, exact engine reason and metrics first. Details scroll; next actions stay in view. */
+#screen-dialog{width:min(820px,94vw);max-height:88dvh;padding:24px;background:#252d2e;color:#f1f4ec;border-color:#8c9a8f;overflow:auto}
+.screen{display:flex;flex-direction:column;gap:10px;max-height:calc(88dvh - 50px);min-height:0}
+.screen h2{font-size:27px;font-weight:700;margin:0;line-height:1.35}.screen .screen-sub{font-size:16px;margin:0;color:#d0dad3;line-height:1.55}
+.screen[data-outcome=success] h2{color:#b2efcb}.screen[data-outcome=failed] h2{color:#ffb7aa}
+.outcome-reason{font-size:18px;font-weight:600;line-height:1.5;margin:0;border-left:4px solid #e0bd80;padding:8px 12px;background:#343a32}
+.screen .outcome-reason{color:#f5efdb}
+.screen>.ops-readings{font-size:17px;padding:12px;background:#1c2525;border-radius:6px;margin:0;grid-template-columns:140px 1fr}
+.screen>.ops-readings dd{text-align:left;font-family:inherit}.screen li{font-size:16px}
+.result-details{min-height:0;overflow:auto;font-size:16px;flex:0 1 auto;border:1px solid #55635b;border-radius:6px;padding:10px 12px}
+.result-details summary{cursor:pointer;color:#d9e2d5;font-size:16px}.result-details[open] summary{margin-bottom:12px}
+.result-details .ops-readings{font-size:15px}.screen-actions{flex:none;position:sticky;bottom:-1px;background:#252d2e;margin:0;padding:10px 0 0;gap:8px;border-top:1px solid #56625d}
+.screen-actions button{font-size:16px;padding:12px 14px}.screen-actions button.link{margin-left:auto}
+/* Top bar at ≤1400px (1366×768, 150% of 1920×1080): one line per control; the long mode badge truncates instead. */
+.topbar button,#clock-time{white-space:nowrap}.mode-badge{min-width:0;flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand,#clock,.top-right{flex:none}
+@media(max-width:1400px){.time-btns button{font-size:15px;padding:6px 9px}.top-right button{font-size:14px;padding:7px 9px}.top-right{gap:6px}.mode-badge{font-size:13px;padding:6px 10px}}
+@media(max-width:1300px){.brand-sub{display:none}}
+@media(min-width:1500px){#panel{width:380px}#viewport,.mission-strip{right:380px}#workstation .rp-scene{height:240px}.plan-split{grid-template-columns:minmax(0,1fr) minmax(400px,45%)}}
+@media(max-width:1200px){.brand{font-size:13px}.topbar{padding:0 14px;gap:8px}.brand-sub{display:none}.mode-badge{font-size:12px;padding:6px}.top-right #opening-replay{display:none}.plan-split{grid-template-columns:minmax(0,1fr) minmax(280px,40%)}.inbox-cols{grid-template-columns:200px minmax(0,1fr)}}
+@media(max-width:800px){.plan-split,.inbox-cols{grid-template-columns:1fr}.plan-right{overflow:visible}.mission-strip{height:auto}#panel{width:100%}#viewport{right:auto}.screen h2{font-size:23px}.screen>.ops-readings{grid-template-columns:100px 1fr}}
+/* Preserve the expanded Linux terminal and compact operational tabs on short screens. */
+@media(max-height:860px){body.desk-view #workstation.ws-expanded .ws-tabs,:is(body[data-mode=global],body[data-mode=incident],body[data-mode=linux]).desk-view .ws-tabs{padding:4px 8px 0;gap:4px}body.desk-view #workstation.ws-expanded .ws-tabs button,:is(body[data-mode=global],body[data-mode=incident],body[data-mode=linux]).desk-view .ws-tabs button{padding:4px 9px;font-size:12px}}

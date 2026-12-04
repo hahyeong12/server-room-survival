@@ -6,7 +6,7 @@ import {focusRequest,primaryRack,planRacks} from './game-view.js';
 import {focusPath} from './network-data.js';
 
 // When a target lives in a monitor tab that is not open, point at the tab instead.
-const TAB_OF = { '[data-read-request]': 'inbox', '[data-plan-list]': 'plan', '[data-responses]': 'diagnosis' };
+const TAB_OF = { '[data-read-request]': 'inbox', '[data-plan-list]': 'plan', '[data-responses]': 'diagnosis', '[data-go-plan]': 'plan', '[data-report]':'result' };
 const PLACE = route => `#places [data-route=${route}]`;
 
 export function createCoach({ $, el, button, store, game, getScene, isBlocked, send, toast }) {
@@ -54,7 +54,7 @@ export function createCoach({ $, el, button, store, game, getScene, isBlocked, s
     const on = active(), j = journey(), cur = j?.current;
     document.body.classList.toggle('coach-folded', on && folded);
     if (!on) { box.hidden = true; ringEl.hidden = true; tagEl.hidden = true; clearSpot(); ring = null; return; }
-    if (cur.id !== lastStep) { lastStep = cur.id; folded = false; document.body.classList.remove('coach-folded'); }
+    if (cur.id !== lastStep) { lastStep = cur.id; folded = true; last = null; document.body.classList.add('coach-folded'); }
     if (actionStep === null) actionStep = cur.id;
     const target = resolve();
     clearSpot(); ring = null; tag = '';
@@ -65,7 +65,7 @@ export function createCoach({ $, el, button, store, game, getScene, isBlocked, s
     box.hidden = false;
     box.replaceChildren();
     const head = el('div', 'coach-head'); head.append(el('span', 'portrait mentor', '선배'), el('span', 'coach-step', `선배의 안내 · ${cur.title}`)); box.append(head);
-    box.append(el('p', 'coach-say', last || (cur.id === 'briefing' ? '화면 아래 대화를 끝까지 읽고 [근무 시작]을 눌러요.' : target?.label ? `금색 테두리: ${target.label}` : '오른쪽 목표를 따라가 보세요.')));
+    if(last)box.append(el('p', 'coach-say', last));
     const row = el('div', 'coach-row');
     row.append(button(folded ? '이유·위치 펼치기' : '이유·위치 접기', () => { folded = !folded; render(); }, 'link', { id: 'coach-fold' }),
       button('튜토리얼 건너뛰기', () => { if (confirm('튜토리얼 안내를 끌까요? 실습 완료로 기록되지 않고, 게임 상태는 그대로입니다.')) send({ type: 'skip_tutorial' }); }, 'link', { id: 'coach-skip' }));
@@ -91,9 +91,9 @@ export function createCoach({ $, el, button, store, game, getScene, isBlocked, s
     const j = game()?.journey;
     if (j?.kind !== 'tutorial') return;
     if (!res?.ok) last = `↺ ${res?.message || '다시 시도하세요'}${res?.hint ? ` · ${res.hint}` : ''}`;
+    else if (actionStep && j.current?.id !== actionStep) last = null;
     else if (res.hint) last = `↺ ${res.hint}`;
-    else if (actionStep && j.current?.id !== actionStep) { const done = j.goals.flatMap(g => g.steps).find(s => s.id === actionStep); last = `✓ ${done?.title || '이전 단계'} 완료${res.message ? ` · ${res.message}` : ''}`; }
-    else if (res.message && !['navigate', 'select_facility', 'inspect_rack'].includes(action.type)) last = res.message;
+    else last = null;
     actionStep = j.current?.id ?? null;
     render();
   }

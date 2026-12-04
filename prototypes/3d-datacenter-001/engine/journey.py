@@ -79,7 +79,7 @@ TUTORIAL = (
          'done': lambda f, ev: f['reviewed'] and f['selected']},
     )),
     ('site', '현장 시작', (
-        {'id': 'hall', 'title': '서버동 이동', 'what': '배정 계획의 [선택한 서버 랙으로 이동 →]을 누르세요.',
+        {'id': 'hall', 'title': '서버동 이동', 'what': '배정 계획의 [선택한 서버 랙으로 이동]을 누르세요.',
          'why': '작업은 실제 서버가 있는 현장 건물에서 시작합니다.', 'where': '위쪽 [서버동 01]',
          'target': {'kind': 'dom', 'selector': '[data-go-plan]', 'route': 'noc'},
          'done': lambda f, ev: bool(_after(ev, f['since'], 'navigate', route='hall'))},
@@ -122,7 +122,7 @@ TUTORIAL = (
          'done': lambda f, ev: f['finished']},
         {'id': 'report', 'title': '결과 보고 확인', 'what': '내 모니터 [결과] 탭에서 고객 회신과 결과를 확인하세요.',
          'why': '원래 조건·실행 조건·자원 반환·점수를 한 번에 대조합니다.', 'where': '내 모니터 → [결과] 탭',
-         'target': {'kind': 'dom', 'selector': '[data-ws-tab=result]', 'route': 'noc'},
+         'target': {'kind': 'dom', 'selector': '[data-report]', 'route': 'noc'},
          'done': lambda f, ev: f['reported']},
     )),
 )

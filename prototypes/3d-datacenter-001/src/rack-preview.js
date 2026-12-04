@@ -1,17 +1,30 @@
-// Allocation preview (Issue #11 P1-4). DOM only. It draws the engine's own server ledger (who holds which GPU slot,
+// Allocation preview: shared Three.js hall camera plus the engine's own server ledger (who holds which GPU slot,
 // power in use, server health) and lays ONE engine-computed plan option over it. Nothing here picks servers: the
 // option comes from the engine's view_plans answer, and showing it changes no time, resource or contract.
 import {slotView,ownerColor} from './game-view.js';
 
 const STATE_WORD = Object.freeze({ HEALTHY: '정상', FAULT: '장애', REPAIRING: '복구 중' });
 
-export function createRackPreview(el) {
+export function createRackPreview(el, render3D) {
   const root = el('section', 'rack-preview'); root.dataset.rackPreview = '';
-  function draw(game, r, parts, label) {
+  let focusedRack=null,lastParts=null,lastRid=null;
+  function draw(game, r, parts, label, rack) {
+    const changed=parts?.find(p=>JSON.stringify(lastParts?.find(x=>x.rack===p.rack))!==JSON.stringify(p));
+    if(lastRid!==r?.id)focusedRack=null;
+    focusedRack=rack??changed?.rack??focusedRack??parts?.[0]?.rack??'A-01';
+    if(parts?.length&&!parts.some(p=>p.rack===focusedRack))focusedRack=parts[0].rack;
+    lastRid=r?.id;lastParts=parts;
     const view = slotView(game, r?.id, parts), names = new Map((game?.requests || []).map(x => [x.id, x.company]));
     root.replaceChildren();
     const head = el('div', 'rp-head'); head.append(el('strong', '', label || '서버 배치 미리보기'), el('small', '', parts ? '엔진이 계산한 배정안 · 조회 전용 (자원 미점유)' : '현재 서버 원장 · 배정안을 고르면 예정 슬롯이 표시됩니다'));
     root.append(head);
+    if(render3D){const canvas=el('canvas','rp-scene');canvas.setAttribute('aria-label','서버동 01 실제 3D 랙 · 선택한 배정의 GPU 슬롯 미리보기');root.append(canvas);
+      requestAnimationFrame(()=>{if(canvas.isConnected)render3D(canvas,game,r,parts,focusedRack);});
+      const picks=el('div','rp-focus');
+      for(const s of view){if(parts?.length&&!parts.some(p=>p.rack===s.rack))continue;
+        const b=el('button',focusedRack===s.rack?'active':'',s.rack);b.type='button';b.dataset.previewRack=s.rack;b.setAttribute('aria-pressed',String(focusedRack===s.rack));
+        b.addEventListener('click',()=>draw(game,r,parts,label,s.rack));picks.append(b);}
+      root.append(picks);}
     const racks = el('div', 'rp-racks');
     for (const s of view) {
       const box = el('div', `rp-rack${s.planGpu ? ' targeted' : ''}`); box.dataset.server = s.key; box.dataset.state = s.state;
@@ -34,7 +47,7 @@ export function createRackPreview(el) {
       if (s.planGpu) box.append(el('em', 'rp-take', `+ GPU ${s.planGpu} · 전력 ${s.planPower}`));
       racks.append(box);
     }
-    root.append(racks);
+    const detail=el('details','rp-detail');detail.append(el('summary','','서버별 GPU 슬롯·전력 상세'),racks);root.append(detail);
     const d = game?.datacenter;
     if (d) {
       const g = parts?.reduce((n, p) => n + p.gpu, 0) || 0, p = parts?.reduce((n, x) => n + x.power, 0) || 0;
@@ -44,7 +57,6 @@ export function createRackPreview(el) {
       const leg = sum.lastChild; for (const [cls, t] of [['planned', '이번 배정 예정'], ['other', '다른 고객 사용 중'], ['free', '비어 있음'], ['fault', '장애·복구']]) { const k = el('i', `rp-key ${cls}`); leg.append(k, el('small', '', t)); }
       root.append(sum);
     }
-    if (parts?.length) root.append(el('p', 'rp-note', `확정하려면 서버동 01에서 ${parts.map(x => x.rack).join(' · ')} 중 한 랙을 골라 [작업 시작]. 시작할 때 엔진이 같은 슬롯을 다시 확인합니다.`));
     return root;
   }
   return { root, draw };
