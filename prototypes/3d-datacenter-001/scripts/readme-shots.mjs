@@ -17,7 +17,9 @@ await mkdir(out,{recursive:true});await mkdir(frames,{recursive:true});
 const stack=await startStack({enginePort:8805,vitePort:5205});
 const browser=await chromium.launch({...qaLaunch(),headless:process.env.SRS_SHOTS_HEADED!=='1'});
 const W=1600,H=900;let ctx,page;
-const still=async name=>{await page.waitForTimeout(500);await page.screenshot({path:join(out,name),type:'jpeg',quality:82});console.log('still',name);};
+// Let the real UI dismiss its transient message; never hide or edit game content for a capture.
+const clearToast=()=>page.waitForFunction(()=>document.getElementById('toast')?.hidden!==false,null,{timeout:10000});
+const still=async name=>{await clearToast();await page.waitForTimeout(500);await page.screenshot({path:join(out,name),type:'jpeg',quality:82});console.log('still',name);};
 const frame=async(set,i)=>{await page.screenshot({path:join(frames,`${set}-${String(i).padStart(3,'0')}.png`)});};
 async function open(motion='no-preference'){await ctx?.close().catch(()=>{});ctx=await browser.newContext({viewport:{width:W,height:H},reducedMotion:motion});
   await ctx.addInitScript(()=>{localStorage.setItem('srs3d.opening.seen.v1','1');localStorage.setItem('srs3d.autotime.v1','off');});
@@ -34,7 +36,7 @@ try{
   for(let i=0;i<14;i++){await frame('route',i);await page.waitForTimeout(100);}
   await page.keyboard.press('Escape');
   await U.planTab(page,rid);await page.waitForSelector('[data-plan-option="performance:0"]');
-  let n=0;for(const opt of ['performance:0','performance:1','performance:2']){if(!await page.locator(`[data-plan-option="${opt}"]`).count())continue;await U.click(page,`[data-plan-option="${opt}"]`);await page.waitForTimeout(250);for(let k=0;k<4;k++){await frame('allocation',n++);await page.waitForTimeout(180);}}
+  let n=0;for(const opt of ['performance:0','performance:1','performance:2']){if(!await page.locator(`[data-plan-option="${opt}"]`).count())continue;await U.click(page,`[data-plan-option="${opt}"]`);await clearToast();await page.waitForTimeout(250);for(let k=0;k<4;k++){await frame('allocation',n++);await page.waitForTimeout(180);}}
   await U.click(page,'[data-plan-option="performance:1"]');await still('04-gpu-plan.jpg');
   await U.startHall(page,rid);await U.click(page,'#focus-rack').catch(()=>{});await page.waitForTimeout(1800);await still('05-server-hall.jpg');
   // 06 recovery (ToR uplink re-route) + recovery GIF, 07 cooling plant (engine facilities, standby pump)
@@ -44,7 +46,7 @@ try{
   await I.ack(page,id);await I.observe(page,id,'tor_port');await I.hypothesis(page,id,'tor_uplink');await I.act(page,id,'reroute_uplink');
   await I.incidentTab(page,id);await page.locator(`.inc-card[data-incident="${id}"] [data-recovery]`).scrollIntoViewIfNeeded();await still('06-recovery.jpg');
   let f=0;for(let k=0;k<6;k++){await frame('recovery',f++);await page.waitForTimeout(200);}
-  for(let s=0;s<2;s++){await I.advance(page,10);await I.incidentTab(page,id);await page.locator(`.inc-card[data-incident="${id}"] [data-recovery]`).scrollIntoViewIfNeeded().catch(()=>{});for(let k=0;k<6;k++){await frame('recovery',f++);await page.waitForTimeout(200);}}
+  for(let s=0;s<2;s++){await I.advance(page,10);await I.incidentTab(page,id);await page.locator(`.inc-card[data-incident="${id}"] [data-recovery]`).scrollIntoViewIfNeeded().catch(()=>{});await clearToast();for(let k=0;k<6;k++){await frame('recovery',f++);await page.waitForTimeout(200);}}
   await open();await menu();await page.selectOption('[data-incident-practice]','cooling');await U.click(page,'[data-new=incident_practice]');await page.waitForTimeout(700);
   await I.talkThrough(page);r=(await G()).requests[0].id;await I.startJob(page,r,'performance');
   await I.until(page,g=>g.incident.records[0].state!=='armed');id=(await I.incs(page))[0].id;
