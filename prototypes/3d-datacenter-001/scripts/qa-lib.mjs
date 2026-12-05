@@ -23,7 +23,10 @@ export function tempSaveDir() { return mkdtempSync(join(tmpdir(), 'srs3d-qa-'));
 async function requireFreePort(port) {
   await new Promise((accept,reject)=>{const s=createServer();s.once('error',()=>reject(new Error(`QA port ${port} is already in use; another server is never reused or killed`)));s.listen({port,host:'127.0.0.1',exclusive:true},()=>s.close(accept));});
 }
-export async function startStack({ enginePort = 8775, vitePort = 5175, log = () => {}, saveDir = tempSaveDir() } = {}) {
+// Suites without their own ports (phase4/phase5) default to 8775/5175. When that port belongs to a running game (run_game.py
+// can pick it), SRS_QA_DEFAULT_ENGINE_PORT / SRS_QA_DEFAULT_VITE_PORT move them elsewhere; a busy port is still refused, never reused.
+const DEFAULT_ENGINE_PORT = Number(process.env.SRS_QA_DEFAULT_ENGINE_PORT) || 8775, DEFAULT_VITE_PORT = Number(process.env.SRS_QA_DEFAULT_VITE_PORT) || 5175;
+export async function startStack({ enginePort = DEFAULT_ENGINE_PORT, vitePort = DEFAULT_VITE_PORT, log = () => {}, saveDir = tempSaveDir() } = {}) {
   await requireFreePort(enginePort);await requireFreePort(vitePort);
   const procs = [];
   const spawnEngine = () => spawn(python(), ['-m', 'engine.server', '--port', String(enginePort), '--save-dir', saveDir], { cwd: ROOT, env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });

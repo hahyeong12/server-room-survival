@@ -16,7 +16,7 @@ const report={checks:[],errors:[],notes:[],startedAt:new Date().toISOString()};
 let ctx,page;
 async function open(mode,auto=false){
   await ctx?.close();ctx=await browser.newContext({viewport:{width:1600,height:900}});
-  await ctx.addInitScript(a=>{localStorage.setItem('srs3d.opening.seen.v1','1');if(!a)localStorage.setItem('srs3d.autotime.v1','off');},auto);
+  await ctx.addInitScript(a=>{(localStorage.setItem('srs3d.opening.seen.v1','1'),localStorage.setItem('srs3d.qa.skip-opening','1'));if(!a)localStorage.setItem('srs3d.autotime.v1','off');},auto);
   page=await ctx.newPage();page.on('pageerror',e=>report.errors.push(e.message));
   page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text());});
   await page.goto(stack.url);await page.waitForFunction(()=>window.worldQA);

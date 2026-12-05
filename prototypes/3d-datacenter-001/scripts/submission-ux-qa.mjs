@@ -41,7 +41,7 @@ async function goPlan(rid){
 async function check(name,fn){try{await fn();report.checks.push({name,pass:true});console.log(`PASS ${name}`);}catch(e){report.checks.push({name,pass:false,error:e.stack});await shot(`FAIL-${report.checks.length}`);await log(name);console.log(`FAIL ${name}: ${e.message}`);throw e;}}
 async function open(mode){
   const ctx=await browser.newContext({viewport:{width:1366,height:768},deviceScaleFactor:1});
-  await ctx.addInitScript(()=>{localStorage.setItem('srs3d.opening.seen.v1','1');localStorage.setItem('srs3d.autotime.v1','off');});
+  await ctx.addInitScript(()=>{(localStorage.setItem('srs3d.opening.seen.v1','1'),localStorage.setItem('srs3d.qa.skip-opening','1'));localStorage.setItem('srs3d.autotime.v1','off');});
   page=await ctx.newPage();page.on('pageerror',e=>report.errors.push(e.message));page.on('dialog',d=>d.accept());
   page.on('response',async r=>{if(r.url().includes('/actions'))try{const b=await r.json();report.responses.push({action:r.request().postDataJSON(),ok:b.ok,current:b.game?.journey?.current?.id,stages:b.game?.requests?.map(x=>x.stage)});}catch{}});
   await page.goto(stack.url);await page.waitForFunction(()=>!!window.worldQA);await click(page,`[data-new=${mode}]`);await page.waitForTimeout(600);

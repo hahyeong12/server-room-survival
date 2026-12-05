@@ -19,7 +19,7 @@ async function open({width=1920,height=1080,dpr=1,opening=false}={}){
   const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr});
   // Release polish: these checks click each 10 minutes themselves, so automatic time stays off.
   await ctx.addInitScript(()=>{try{localStorage.setItem('srs3d.autotime.v1','off');}catch{}});
-  if(!opening)await ctx.addInitScript(()=>{try{localStorage.setItem('srs3d.opening.seen.v1','1');}catch{}});
+  if(!opening)await ctx.addInitScript(()=>{try{(localStorage.setItem('srs3d.opening.seen.v1','1'),localStorage.setItem('srs3d.qa.skip-opening','1'));}catch{}});
   const page=await ctx.newPage();page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.consoleErrors.push(m.text());});
   page.on('dialog',d=>d.accept());
   await page.goto(stack.url,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>!!window.worldQA);await page.waitForTimeout(1200);
@@ -102,18 +102,21 @@ try{
   stack=await startStack();report.url=stack.url;report.saveDir='(temporary, removed after QA)';
   browser=await chromium.launch(qaLaunch(['--window-size=1920,1080']));report.browserVersion=browser.version();
 
-  await check('neutral opening: no game, no lit path or request badge, whatever is selected; first request lights only its own path',async()=>{
+  await check('neutral opening: no game at first load; a new game plays the opening first with nothing lit, then the briefing; first request lights only its own path',async()=>{
     const {ctx,page,shot}=await open({opening:true});
-    await page.waitForFunction(()=>worldQA.snapshot().opening.active);const samples=[];
-    for(let i=0;i<5;i++){await page.waitForTimeout(500);const s=await S(page);samples.push(s.network);}
+    let s=await S(page);assert.equal(s.opening.active,false,'no browser-wide opening before a mode is chosen');assert.equal(s.ui.menu,true);assert.equal(s.opening.replayVisible,false,'no replay before a first viewing');
+    // Browse the world with a selected country before any game: still nothing lit.
+    await page.evaluate(()=>document.querySelector('#menu').hidden=true);await places(page,'world');for(const c of ['SG','JP','US'])await canvasClick(page,'world',c);
+    s=await S(page);assert.deepEqual(s.network.lit,[]);assert.equal(s.state.navigation.country,'US');
+    await page.evaluate(()=>document.querySelector('#menu-open').click());await page.waitForSelector('[data-new=tutorial]');await clickSel(page,'[data-new=tutorial]');
+    await page.waitForFunction(()=>worldQA.snapshot().opening.active);assert.equal(await page.locator('#talk').isVisible(),false,'the briefing waits for the opening');
+    const samples=[];for(let i=0;i<5;i++){await page.waitForTimeout(500);const x=await S(page);samples.push(x.network);}
     await shot('opening-world-neutral.png');
     for(const n of samples.filter(Boolean)){assert.deepEqual(n.lit,[]);assert.deepEqual(n.requestBadges,[]);assert.equal(n.packetsVisible,false);assert.equal(n.faultBadge,false);for(const c of ['SG','JP','US'])assert.equal(n.markers[c],'#6d8ea3',`${c} marker neutral`);}
     const text=await page.locator('#opening-sub').textContent();assert.ok(!/싱가포르|일본|미국/.test(text));
-    await page.keyboard.press('Escape');await page.waitForTimeout(800);assert.equal((await S(page)).ui.menu,true,'opening ends at the mode menu');
-    // Browse the world with a selected country before any game: still nothing lit.
-    await page.evaluate(()=>document.querySelector('#menu').hidden=true);await places(page,'world');for(const c of ['SG','JP','US'])await canvasClick(page,'world',c);
-    let s=await S(page);assert.deepEqual(s.network.lit,[]);assert.equal(s.state.navigation.country,'US');
-    await page.evaluate(()=>document.querySelector('#menu-open').click());await page.waitForSelector('[data-new=tutorial]');await startMode(page,'tutorial');
+    await page.keyboard.press('Escape');await page.waitForTimeout(800);s=await S(page);
+    assert.equal(s.opening.active,false);assert.equal(s.ui.menu,false,'opening ends at the briefing, not the menu');assert.equal(await page.locator('#talk').isVisible(),true);
+    while(await page.locator('#talk-next').count())await clickSel(page,'#talk-next');
     await places(page,'world');s=await S(page);assert.deepEqual(s.network.lit,['SG']);assert.deepEqual(s.network.requestBadges,['SG']);assert.equal(s.network.markers.JP,'#6d8ea3');assert.equal(s.network.markers.US,'#6d8ea3');
     await shot('world-request-arrived.png');await ctx.close();
   });

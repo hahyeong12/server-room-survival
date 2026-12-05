@@ -22,7 +22,7 @@ const clearToast=()=>page.waitForFunction(()=>document.getElementById('toast')?.
 const still=async name=>{await clearToast();await page.waitForTimeout(500);await page.screenshot({path:join(out,name),type:'jpeg',quality:82});console.log('still',name);};
 const frame=async(set,i)=>{await page.screenshot({path:join(frames,`${set}-${String(i).padStart(3,'0')}.png`)});};
 async function open(motion='no-preference'){await ctx?.close().catch(()=>{});ctx=await browser.newContext({viewport:{width:W,height:H},reducedMotion:motion});
-  await ctx.addInitScript(()=>{localStorage.setItem('srs3d.opening.seen.v1','1');localStorage.setItem('srs3d.autotime.v1','off');});
+  await ctx.addInitScript(()=>{(localStorage.setItem('srs3d.opening.seen.v1','1'),localStorage.setItem('srs3d.qa.skip-opening','1'));localStorage.setItem('srs3d.autotime.v1','off');});
   page=await ctx.newPage();page.on('pageerror',e=>console.log('pageerror',e.message));await page.goto(stack.url);await page.waitForFunction(()=>window.worldQA);await page.waitForTimeout(600);}
 async function menu(){if(!await page.locator('#menu:not([hidden])').count())await U.click(page,'#menu-open');await page.waitForSelector('#menu:not([hidden])');}
 const G=()=>U.G(page);

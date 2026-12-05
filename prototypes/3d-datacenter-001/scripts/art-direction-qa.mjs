@@ -32,7 +32,7 @@ async function slots(){
 try{
   stack=await startStack({enginePort:8816,vitePort:5216});browser=await chromium.launch({executablePath:CHROME,headless:true,args:GPU_ARGS});
   const ctx=await browser.newContext({viewport:{width:1366,height:768},deviceScaleFactor:1});
-  await ctx.addInitScript(()=>{localStorage.setItem('srs3d.opening.seen.v1','1');localStorage.setItem('srs3d.autotime.v1','off');});
+  await ctx.addInitScript(()=>{(localStorage.setItem('srs3d.opening.seen.v1','1'),localStorage.setItem('srs3d.qa.skip-opening','1'));localStorage.setItem('srs3d.autotime.v1','off');});
   page=await ctx.newPage();page.on('pageerror',e=>report.errors.push(e.message));page.on('dialog',d=>d.accept());
   await page.goto(stack.url);await page.waitForFunction(()=>!!window.worldQA);await shot('01-modes');
   await click(page,'[data-new=tutorial]');await page.waitForTimeout(600);

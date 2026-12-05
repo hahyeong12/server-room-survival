@@ -32,7 +32,7 @@ async function check(name,fn){if(only&&!only.includes(name.split(' ')[0]))return
 async function open({auto=true,viewport={width:1920,height:1080},scale=1}={}){
   await ctx?.close().catch(()=>{});
   ctx=await browser.newContext({viewport,deviceScaleFactor:scale,reducedMotion:'reduce'});
-  await ctx.addInitScript(a=>{localStorage.setItem('srs3d.opening.seen.v1','1');if(!a)localStorage.setItem('srs3d.autotime.v1','off');},auto);
+  await ctx.addInitScript(a=>{(localStorage.setItem('srs3d.opening.seen.v1','1'),localStorage.setItem('srs3d.qa.skip-opening','1'));if(!a)localStorage.setItem('srs3d.autotime.v1','off');},auto);
   page=await ctx.newPage();
   page.on('pageerror',e=>report.consoleErrors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.consoleErrors.push(m.text());});
   await page.goto(stack.url);await page.waitForFunction(()=>window.worldQA);await page.waitForTimeout(400);

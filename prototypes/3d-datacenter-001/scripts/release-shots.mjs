@@ -21,7 +21,7 @@ const errors=[];
 try{
   for(const vp of vps){
     const ctx=await browser.newContext({viewport:{width:vp.width,height:vp.height},deviceScaleFactor:vp.scale,reducedMotion:'reduce'});
-    await ctx.addInitScript(()=>localStorage.setItem('srs3d.opening.seen.v1','1'));
+    await ctx.addInitScript(()=>(localStorage.setItem('srs3d.opening.seen.v1','1'),localStorage.setItem('srs3d.qa.skip-opening','1')));
     const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
     await page.goto(stack.url);await page.waitForFunction(()=>window.worldQA);await page.waitForSelector('[data-new=tutorial]');await page.waitForTimeout(500);
     const tag=`${vp.width}x${vp.height}${vp.scale!==1?`@${vp.scale}`:''}`;
