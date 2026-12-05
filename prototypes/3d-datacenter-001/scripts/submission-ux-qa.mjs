@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {startStack,settle,snap,CHROME,GPU_ARGS} from './qa-lib.mjs';
-import {click,places,canvasClick,readRequest,choosePlan,startInHall,tab,advance,readAllTalk,drainScreens,advanceUntil,screenOpen} from './phase5-ui.mjs';
+import {click,places,canvasClick,readRequest,choosePlan,startInHall,tab,advance,readAllTalk,drainScreens,advanceUntil,screenOpen,toastText} from './phase5-ui.mjs';
 
 const tag=process.argv.find(x=>x.startsWith('--tag='))?.slice(6)||'before';
 const out=resolve(`../../docs/3d-world-expansion/qa/submission-ux/${tag}`);await mkdir(out,{recursive:true});
@@ -100,10 +100,24 @@ try{
   await check('out-of-order UI: finish work before visiting request origin',async()=>{
     await open('tutorial');await explore();assert.equal(await step(),'world');
     await readRequest(page,1);await choosePlan(page,1,'performance',1);await shot('01-plan');await startInHall(page,1);await shot('02-start');await repairAndFinish();
-    await places(page,'world');await canvasClick(page,'world','SG');await tab(page,'plan');await log('completed-job-reentered-plan');await shot('03-completed-job-plan');
-    if(tag==='before'){assert.equal(await step(),'compare');return;}
-    assert.equal(await step(),'report');await tab(page,'result');await click(page,'[data-report]');assert.ok((await S()).game.journey.completed);
-    await shot('out-of-order-complete');
+    if(tag==='before'){await places(page,'world');await canvasClick(page,'world','SG');await tab(page,'plan');await shot('03-completed-job-plan');assert.equal(await step(),'compare');return;}
+    // The creator's real save: job #1 done (100 points, resources back) and the customer reply read, origin never looked up.
+    let g=(await S()).game;assert.equal(g.requests[0].stage,'done');assert.equal(g.datacenter.gpuUsed,0);assert.equal(g.story.result?.score??100,100);
+    await tab(page,'result');await click(page,'[data-report]');await shot('02b-reported-before-origin');
+    assert.equal(await step(),'world');assert.match(await page.locator('#goal-hint').innerText(),/이미 정상 완료/,'the world step does not announce a new request');
+    await places(page,'world');await page.waitForTimeout(900);
+    // The path is dark (no fake lighting) yet the screen alone says which country to click.
+    g=(await S()).game;let s=await S();assert.equal(await step(),'origin');assert.deepEqual(g.world.paths,[],'a finished request is not re-lit');
+    const hint=await page.locator('#goal-hint').innerText();assert.match(hint,/싱가포르\(SG\)/);assert.doesNotMatch(hint,/빛나는 경로/);
+    assert.equal(s.coach.ring?.id,'SG','3D ring on the real origin country');assert.match(s.coach.spotSelector||'',/data-country=SG/,'the clickable [SG] button is marked too');
+    const progress=await page.locator('#goal-progress').innerText();assert.match(progress,/고객 업무 · 요청 #1 정상 완료/);assert.match(progress,/남은 튜토리얼 실습 1개: 요청 출처 찾기/);
+    assert.match(await page.locator('#context-card').innerText(),/출발 국가는 싱가포르\(SG\)/);
+    await visible('#goal-progress');await visible('[data-country=SG]');await log('origin-guide-dark-path');await shot('03-origin-guide-dark-path');await largeShot('03-origin-guide-dark-path');
+    const misclicks=g.journey.misclicks;await canvasClick(page,'world','SG');await settle(page,300);
+    assert.match(await toastText(page),/요청 #1 .*출발 국가입니다/,'a correct look-up is confirmed, not called a misclick');assert.doesNotMatch(await toastText(page),/도착한 요청이 없습니다/);
+    g=(await S()).game;assert.equal(g.journey.misclicks,misclicks,'the real origin is not counted as a misclick');assert.ok(g.journey.completed,'earlier real work is kept: nothing else is asked');
+    assert.equal(g.requests[0].stage,'done');assert.equal(g.datacenter.gpuUsed,0);
+    await visible('[data-next=story]');assert.match(await page.locator('#screen-dialog[open]').innerText(),/튜토리얼 실습을 모두 마쳤습니다/);await shot('out-of-order-complete');
   });
   if(tag!=='before'){
     await check('normal tutorial: actual UI, exact slots, gold targets, recovery and final report',async()=>{await open('tutorial');await tutorial();});
