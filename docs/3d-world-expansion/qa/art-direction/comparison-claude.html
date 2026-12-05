@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><title>서버실 생존기 · 아트디렉션 3단계 비교 (인계 후)</title>
+<style>
+body{font:15px/1.6 system-ui,"Malgun Gothic",sans-serif;background:#20242a;color:#edf1f5;margin:20px}
+header{position:sticky;top:0;background:#20242af5;padding:10px 0;z-index:1}
+select,button{font:inherit;color:#e3ecf7;background:#343b47;border:1px solid #657285;padding:7px 10px}
+a{color:#b9d4f5}main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+figure{margin:0}figcaption{font-weight:600;margin-bottom:6px}img{width:100%;border:1px solid #4b5563;display:block}
+.missing{padding:40px 10px;border:1px dashed #657285;color:#aab4c0;text-align:center}
+</style>
+<header><h1>세 단계 비교: 2차 최종 → Codex 아트디렉션 → 인계 후 최종</h1>
+<select id="scene" aria-label="비교 장면"></select> <button id="previous">이전</button> <button id="next">다음</button>
+<p>모두 같은 실제 UI 경로(<code>art-direction-qa.mjs</code> 또는 이전 <code>visual-polish-qa.mjs</code>)의 원본 캡처이며 편집·합성하지 않았습니다.
+<a href="../visual-polish/claude-final/report.json">2차 최종</a> · <a href="final/report.json">Codex final</a> · <a href="claude-pass1/report.json">인계 후 1차</a> · <a href="claude-final/report.json">인계 후 최종</a></p></header>
+<main>
+<figure><figcaption>2차 최종 · visual-polish/claude-final</figcaption><div id="a"></div></figure>
+<figure><figcaption>Codex 아트디렉션 · art-direction/final</figcaption><div id="b"></div></figure>
+<figure><figcaption>인계 후 최종 · art-direction/claude-final</figcaption><div id="c"></div></figure>
+</main>
+<script>
+const names=[['01-modes','모드 선택'],['02-world','세계지도'],['03-campus','울산 캠퍼스'],['04-noc','관제실 전체'],['05-desk','내 자리'],['06-plan-a','배정안 A'],['06-plan-b','배정안 B'],['06-plan-1920','배정 미리보기 1920'],['06-plan-zoom150-equivalent','배정 미리보기 1280'],['07-selected-rack','실제 선택 랙'],['07-gpu-running','GPU 점유'],['07-aisle-walk','통로 이동'],['07-hall-ceiling','서버동 전체'],['08-cooling','냉각 플랜트'],['08-network','네트워크동'],['08-power','전력동'],['08-ups','UPS실'],['09-fault','장애'],['09-recovered','복구'],['10-success','결과']];
+const dirs={a:'../visual-polish/claude-final/',b:'final/',c:'claude-final/'};
+const scene=document.querySelector('#scene');for(const [n,t] of names)scene.add(new Option(t,n));
+function show(){const n=scene.value;for(const [id,dir] of Object.entries(dirs)){const box=document.getElementById(id),url=dir+n+'.png';
+  box.innerHTML='';const img=new Image();img.alt=n;img.src=url;img.onerror=()=>{box.innerHTML='<div class="missing">이 단계에서는 캡처하지 않은 장면입니다</div>';};
+  const link=document.createElement('a');link.href=url;link.append(img);box.append(link);}}
+scene.onchange=show;for(const [id,d] of [['previous',-1],['next',1]])document.getElementById(id).onclick=()=>{scene.selectedIndex=(scene.selectedIndex+d+scene.length)%scene.length;show();};show();
+</script></html>

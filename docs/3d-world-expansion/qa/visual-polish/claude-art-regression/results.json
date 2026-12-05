@@ -1,0 +1,30 @@
+{
+  "tag": "claude-art-regression",
+  "startedAt": "2026-12-05T05:04:05.045Z",
+  "checks": [
+    {
+      "name": "submission-ux",
+      "pass": true,
+      "code": 0,
+      "ms": 142299,
+      "total": 4,
+      "errors": []
+    },
+    {
+      "name": "release",
+      "pass": true,
+      "code": 0,
+      "ms": 99421,
+      "total": 7,
+      "errors": []
+    },
+    {
+      "name": "linux",
+      "pass": true,
+      "code": 0,
+      "ms": 117663,
+      "total": 10,
+      "errors": []
+    }
+  ]
+}

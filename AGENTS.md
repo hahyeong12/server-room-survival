@@ -93,6 +93,14 @@
 - 검증: `scripts/visual-polish-qa.mjs --tag=새이름`(8814/5214, 19장·슬롯 대조), `visual-detail-qa.mjs --tag=새이름`(8815/5215, 초상화·모니터 닫기·미리보기 자원 재사용·안정 FPS), 직렬 회귀 `visual-regression.mjs --tag=새이름`, 보호 `scripts/protect_visual.py check`(3,176개)·`protect_submission.py check`(2,698개). 같은 태그는 덮어쓰지 않습니다. 기록: `docs/3d-world-expansion/QA_REPORT_VISUAL_POLISH.md`·`VISUAL_POLISH_DESIGN.md`·`WORK_LOG_VISUAL_POLISH.md`, 비교 `qa/visual-polish/comparison.html`(Codex)·`comparison-claude.html`(인계 후).
 - 3차 최종 제출 검수·main 병합은 사용자 요청 없이 시작하지 않습니다. README의 제작 동기·교육 철학 본문은 제작자가 편집합니다.
 
+## 최종 3D 아트디렉션 방향 수정 인계 (Issue #12)
+
+- 같은 브랜치 `experiment/pre-submission-visual-polish` (Codex 착수 `202ef41` → 사용량 한도로 중단 → Claude Code 완료). 제작자 플레이 평가: 전체 회녹색 기조는 잘못된 방향이고, 장소 용도에 맞는 자연스러운 색·재질·조명이 목표입니다(단순히 파랑으로 다시 칠하지 않음).
+- 원칙: 시설이 먼저, 상태는 국소 표시. 녹색은 잔디·정상 LED·정상 계기·완료 칩·냉각 ON에만 쓰고, 탐색·선택·진행 강조는 강철 파랑(`visual-polish.css`)입니다. GPU 예정 앰버·고객 점유색·장애 빨강은 `slotView()`/`ownerColor()` 그대로입니다.
+- 장소별 값: `ART_DIRECTION_DESIGN.md`. 시설 내부 네 방은 `interiors.js`의 `LOOK`/`shell(g, id)`로 바닥·벽·걸레받이를 따로 갖고, 조명은 `scene.js` `lightSpace()`에서 공간별(`world`/`campus`/`noc`/`hall`/`room`)로 바뀝니다. 미리보기는 서버동 조명으로 그린 뒤 현재 공간 조명을 복원합니다.
+- 검증: `scripts/art-direction-qa.mjs --tag=새이름`(8816/5216, 23장·슬롯·조명 복원), `art-direction-detail-qa.mjs --tag=새이름`(8817/5217), 직렬 회귀 `visual-regression.mjs --tag=새이름`, 보호 `protect_art_direction.py check`(3,892개, 실행 중 게임의 `.db.lock`은 잠긴 동안 크기·시각만 기록되므로 게임 종료 후 해시 불일치로 보일 수 있음: 크기·시각·DB 본체로 확인)·`protect_visual.py check`·`protect_submission.py check`. 기록: `QA_REPORT_ART_DIRECTION.md`·`WORK_LOG_ART_DIRECTION.md`, 비교 `qa/art-direction/comparison.html`(Codex)·`comparison-claude.html`(3단계).
+- 3차 최종 제출 검수·main 병합은 사용자 요청 없이 시작하지 않습니다.
+
 ## 프로젝트 정보
 
 - 프로젝트명: 서버실 생존기 (Server Room Survival)

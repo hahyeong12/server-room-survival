@@ -1,0 +1,173 @@
+{
+ "kind": "release",
+ "headless": true,
+ "checks": [
+  {
+   "name": "1 rejected alternative keeps the original plan selectable and startable; 3D slots = engine allocation",
+   "pass": true,
+   "ms": 15974
+  },
+  {
+   "name": "2 expired request shows the engine failure review (beginner level) in the result tab",
+   "pass": true,
+   "ms": 7547
+  },
+  {
+   "name": "3 plan options differ and the rack preview / selection match the engine option",
+   "pass": true,
+   "ms": 4912
+  },
+  {
+   "name": "4 automatic time: start, hold on menu/route map, stop on a new request, reload off, double-click books once",
+   "pass": true,
+   "ms": 27950
+  },
+  {
+   "name": "5 route modal is read-only: lit segments, Esc closes, no action and no clock change",
+   "pass": true,
+   "ms": 3323
+  },
+  {
+   "name": "6 recovery schematic follows engine minutes (cooling practice) and shows no 100% before verification",
+   "pass": true,
+   "ms": 19581
+  },
+  {
+   "name": "7 layouts: no page scroll for the menu and the monitor (with saves listed)",
+   "pass": true,
+   "ms": 20066
+  }
+ ],
+ "consoleErrors": [],
+ "layouts": [
+  {
+   "w": 1920,
+   "h": 1080,
+   "s": 1,
+   "menu": {
+    "page": 0,
+    "menu": 0
+   },
+   "monitor": {
+    "page": 0,
+    "inView": true
+   }
+  },
+  {
+   "w": 1366,
+   "h": 768,
+   "s": 1,
+   "menu": {
+    "page": 0,
+    "menu": 0
+   },
+   "monitor": {
+    "page": 0,
+    "inView": true
+   }
+  },
+  {
+   "w": 1280,
+   "h": 720,
+   "s": 1.5,
+   "menu": {
+    "page": 0,
+    "menu": 0
+   },
+   "monitor": {
+    "page": 0,
+    "inView": true
+   }
+  }
+ ],
+ "notes": [
+  {
+   "check": 1,
+   "server": "A",
+   "rack": "A-01",
+   "gpuSlots": [
+    0,
+    1,
+    2
+   ],
+   "visual": [
+    "mine",
+    "mine",
+    "mine",
+    "free"
+   ]
+  },
+  {
+   "check": 1,
+   "server": "B",
+   "rack": "B-01",
+   "gpuSlots": [
+    0
+   ],
+   "visual": [
+    "mine",
+    "free",
+    "free"
+   ]
+  },
+  {
+   "check": 3,
+   "plan": 0,
+   "slots": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "B0",
+    "B1",
+    "C0"
+   ]
+  },
+  {
+   "check": 3,
+   "plan": 1,
+   "slots": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "B0",
+    "C0",
+    "C1"
+   ]
+  },
+  {
+   "check": 3,
+   "plan": 2,
+   "slots": [
+    "A0",
+    "A1",
+    "A2",
+    "B0",
+    "B1",
+    "B2",
+    "C0"
+   ]
+  },
+  {
+   "check": 4,
+   "stopped": "정지 · 새 고객 요청 도착 · #2"
+  },
+  {
+   "check": 6,
+   "left": 20,
+   "total": 20,
+   "pct": 0
+  },
+  {
+   "check": 6,
+   "left": 10,
+   "total": 20,
+   "pct": 50
+  }
+ ],
+ "startedAt": "2026-12-05T05:17:26.953Z",
+ "finishedAt": "2026-12-05T05:19:07.861Z",
+ "passed": 7,
+ "total": 7
+}
