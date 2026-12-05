@@ -1,0 +1,4 @@
+PASS out-of-order UI: finish work before visiting request origin
+PASS normal tutorial: actual UI, exact slots, gold targets, recovery and final report
+PASS story chapters 1 and 2: requests → decisions → direct hall → engine results
+PASS chapter 2 failure and retry: accurate review folded, actions visible

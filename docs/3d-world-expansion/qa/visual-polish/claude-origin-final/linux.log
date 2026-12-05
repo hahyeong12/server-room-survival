@@ -1,0 +1,15 @@
+PASS menu separates regular Linux training and ten ungraded incident practices
+PASS keyboard typing, errors, Enter, history, max length and clipboard in terminal
+PASS real click targets at 1366x768, 1920x1080 and 150 percent emulation
+PASS wrong interpretation and wrong node cannot create fake success
+PASS delayed command response keeps input and context locked until the result arrives
+  expanded 1366x768@1: terminal 179→248px
+  expanded 1920x1080@1: terminal 441→514px
+  expanded 1280x720@1.5: terminal 131→200px
+  expanded 911x512@1.5: terminal 123→140px
+PASS expanded terminal at 1366x768, 1920x1080 and 150 percent: mouse/keyboard toggle keeps draft, history and records
+PASS all 28 catalog commands execute through actual controls in a virtual Kubernetes workload
+PASS failed UPS practice retries into a new slot and preserves the source DB byte for byte
+PASS repeat world/campus/NOC/hall visits retain WebGL resources and reduced motion
+PASS no page errors or renderer crashes
+Phase8 QA 10/10

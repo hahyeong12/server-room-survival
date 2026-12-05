@@ -107,6 +107,12 @@
 - 재생 중(`openingActive`)에는 대화·코치·메뉴·결과 창·자동 시간을 막고 지도는 게임 없는 중립 상태로 그립니다. 끝나면 `openingReturn`(경로·관제실 보기·방·시설)으로 돌아갑니다. [오프닝 다시 보기]는 `srs3d.opening.played.v2`(실제 재생·건너뛰기 기록)가 있을 때만 보입니다. 옛 `srs3d.opening.seen.v1`은 지우지 않고 무시합니다.
 - 회귀 QA는 `srs3d.qa.skip-opening=1`로만 오프닝을 생략합니다(기존 스크립트에 반영). 오프닝 자체 검증은 생략 없는 `scripts/opening-qa.mjs --tag=새이름`(8820/5220, A~E 5개, 프레임 추적)입니다. `qa-lib`의 기본 포트(8775/5175)를 실행 중인 게임이 쓰면 `SRS_QA_DEFAULT_ENGINE_PORT`/`SRS_QA_DEFAULT_VITE_PORT`로 옮깁니다(사용 중인 포트는 여전히 거부). 기록: `docs/3d-world-expansion/QA_REPORT_OPENING.md`.
 
+## 튜토리얼 요청 출처 안내 수정 인계 (Issue #12)
+
+- `fix/tutorial-origin-guidance` (Claude Code). 완료 판정은 `journey.py` 그대로입니다. 어댑터 `_journey_view()`가 튜토리얼 요청이 끝난 뒤의 `world`/`origin` 단계 문구를 실제 출발 국가로 바꾸고 대상 `world-origin`(코드), `request`·`remaining`을 보기에 더합니다. `do_select_country`는 튜토리얼 요청의 실제 출발 국가만 오클릭에서 제외합니다(다른 나라·다른 모드는 기존 그대로).
+- 코치 `world-origin`은 3D 국가 고리와 `[data-country=코드]` 버튼을 함께 강조하고(`alt`), 목표 카드 `#goal-progress`가 고객 업무 완료와 남은 튜토리얼 실습을 구분합니다. 끝난 요청은 다시 점등하지 않습니다.
+- 검증: `engine/tests/test_submission_ux.py`(출처 안내·오클릭·저장 이어하기), `scripts/submission-ux-qa.mjs`의 비정상 순서 검사(문구·고리·버튼·카드·토스트·완료 화면). 기록: `docs/3d-world-expansion/QA_REPORT_TUTORIAL_ORIGIN.md`.
+
 ## 프로젝트 정보
 
 - 프로젝트명: 서버실 생존기 (Server Room Survival)

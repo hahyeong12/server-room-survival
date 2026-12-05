@@ -1,0 +1,1063 @@
+{
+  "issue": 9,
+  "mode": "real Chrome mouse/select/typing; no seed/no API progression; OS temporary saves",
+  "developmentOnly": true,
+  "checks": [
+    {
+      "name": "menu separates regular Linux training and ten ungraded incident practices",
+      "pass": true,
+      "ms": 146
+    },
+    {
+      "name": "keyboard typing, errors, Enter, history, max length and clipboard in terminal",
+      "pass": true,
+      "ms": 13202
+    },
+    {
+      "name": "real click targets at 1366x768, 1920x1080 and 150 percent emulation",
+      "pass": true,
+      "ms": 3112
+    },
+    {
+      "name": "wrong interpretation and wrong node cannot create fake success",
+      "pass": true,
+      "ms": 1147
+    },
+    {
+      "name": "delayed command response keeps input and context locked until the result arrives",
+      "pass": true,
+      "ms": 1670
+    },
+    {
+      "name": "expanded terminal at 1366x768, 1920x1080 and 150 percent: mouse/keyboard toggle keeps draft, history and records",
+      "pass": true,
+      "ms": 9986
+    },
+    {
+      "name": "all 28 catalog commands execute through actual controls in a virtual Kubernetes workload",
+      "pass": true,
+      "ms": 37444
+    },
+    {
+      "name": "failed UPS practice retries into a new slot and preserves the source DB byte for byte",
+      "pass": true,
+      "ms": 12510
+    },
+    {
+      "name": "repeat world/campus/NOC/hall visits retain WebGL resources and reduced motion",
+      "pass": true,
+      "ms": 34039
+    },
+    {
+      "name": "no page errors or renderer crashes",
+      "pass": true,
+      "ms": 1
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "commands": [
+    {
+      "id": "INC-LP1",
+      "command": "ping",
+      "line": "ping -c 3 10.20.0.15",
+      "node": "noc",
+      "code": 0,
+      "after": false,
+      "seq": 1
+    },
+    {
+      "id": "INC-LP1",
+      "command": "ping",
+      "line": "ping -c 3 10.20.0.15",
+      "node": "noc",
+      "code": 0,
+      "after": false,
+      "seq": 1
+    },
+    {
+      "id": "INC-LP1",
+      "command": "ip_addr",
+      "line": "ip addr",
+      "node": "noc",
+      "code": 0,
+      "after": false,
+      "seq": 2
+    },
+    {
+      "id": "INC-LP1",
+      "command": "ip_route",
+      "line": "ip route",
+      "node": "noc",
+      "code": 0,
+      "after": false,
+      "seq": 3
+    },
+    {
+      "id": "INC-LP1",
+      "command": "ip_link",
+      "line": "ip link show",
+      "node": "network",
+      "code": 0,
+      "after": false,
+      "seq": 4
+    },
+    {
+      "id": "INC-LP1",
+      "command": "ss",
+      "line": "ss -tuln",
+      "node": "server-A",
+      "code": 0,
+      "after": false,
+      "seq": 5
+    },
+    {
+      "id": "INC-LP1",
+      "command": "getent",
+      "line": "getent hosts storage-api.aidc.internal",
+      "node": "noc",
+      "code": 0,
+      "after": false,
+      "seq": 6
+    },
+    {
+      "id": "INC-LP1",
+      "command": "dig",
+      "line": "dig storage-api.aidc.internal",
+      "node": "noc",
+      "code": 0,
+      "after": false,
+      "seq": 7
+    },
+    {
+      "id": "INC-LP1",
+      "command": "resolvectl",
+      "line": "resolvectl status",
+      "node": "noc",
+      "code": 0,
+      "after": false,
+      "seq": 8
+    },
+    {
+      "id": "INC-LP1",
+      "command": "ethtool",
+      "line": "ethtool swp1",
+      "node": "network",
+      "code": 0,
+      "after": false,
+      "seq": 9
+    },
+    {
+      "id": "INC-LP1",
+      "command": "curl",
+      "line": "curl -I http://storage-api.aidc.internal/health",
+      "node": "noc",
+      "code": 0,
+      "after": false,
+      "seq": 10
+    },
+    {
+      "id": "INC-LP1",
+      "command": "traceroute",
+      "line": "traceroute 10.20.0.15",
+      "node": "noc",
+      "code": 0,
+      "after": false,
+      "seq": 11
+    },
+    {
+      "id": "INC-LP1",
+      "command": "systemctl",
+      "line": "systemctl status worker.service",
+      "node": "server-A",
+      "code": 3,
+      "after": false,
+      "seq": 12
+    },
+    {
+      "id": "INC-LP1",
+      "command": "journalctl",
+      "line": "journalctl -u worker.service -n 3",
+      "node": "server-A",
+      "code": 0,
+      "after": false,
+      "seq": 13
+    },
+    {
+      "id": "INC-LP1",
+      "command": "ps",
+      "line": "ps aux",
+      "node": "server-A",
+      "code": 0,
+      "after": false,
+      "seq": 14
+    },
+    {
+      "id": "INC-LP1",
+      "command": "free",
+      "line": "free -h",
+      "node": "server-A",
+      "code": 0,
+      "after": false,
+      "seq": 15
+    },
+    {
+      "id": "INC-LP1",
+      "command": "top",
+      "line": "top -b -n 1",
+      "node": "server-A",
+      "code": 0,
+      "after": false,
+      "seq": 16
+    },
+    {
+      "id": "INC-LP1",
+      "command": "nvidia_smi",
+      "line": "nvidia-smi",
+      "node": "server-A",
+      "code": 0,
+      "after": false,
+      "seq": 17
+    },
+    {
+      "id": "INC-LP1",
+      "command": "nvidia_query",
+      "line": "nvidia-smi -q",
+      "node": "server-A",
+      "code": 0,
+      "after": false,
+      "seq": 18
+    },
+    {
+      "id": "INC-LP1",
+      "command": "dcgm",
+      "line": "dcgmi health --check",
+      "node": "server-A",
+      "code": 0,
+      "after": false,
+      "seq": 19
+    },
+    {
+      "id": "INC-LP1",
+      "command": "df",
+      "line": "df -h",
+      "node": "server-A",
+      "code": 0,
+      "after": false,
+      "seq": 20
+    },
+    {
+      "id": "INC-LP1",
+      "command": "df_inode",
+      "line": "df -i",
+      "node": "server-A",
+      "code": 0,
+      "after": false,
+      "seq": 21
+    },
+    {
+      "id": "INC-LP1",
+      "command": "du",
+      "line": "du -sh /data/work",
+      "node": "server-A",
+      "code": 0,
+      "after": false,
+      "seq": 22
+    },
+    {
+      "id": "INC-LP1",
+      "command": "lsblk",
+      "line": "lsblk -f",
+      "node": "server-A",
+      "code": 0,
+      "after": false,
+      "seq": 23
+    },
+    {
+      "id": "INC-LP1",
+      "command": "iostat",
+      "line": "iostat -xz",
+      "node": "server-A",
+      "code": 0,
+      "after": false,
+      "seq": 24
+    },
+    {
+      "id": "INC-LP1",
+      "command": "findmnt",
+      "line": "findmnt",
+      "node": "server-A",
+      "code": 0,
+      "after": false,
+      "seq": 25
+    },
+    {
+      "id": "INC-LP1",
+      "command": "pods",
+      "line": "kubectl get pods -n aidc",
+      "node": "cluster",
+      "code": 0,
+      "after": false,
+      "seq": 26
+    },
+    {
+      "id": "INC-LP1",
+      "command": "pod_describe",
+      "line": "kubectl describe pod worker-0 -n aidc",
+      "node": "cluster",
+      "code": 0,
+      "after": false,
+      "seq": 27
+    },
+    {
+      "id": "INC-LP1",
+      "command": "pod_logs",
+      "line": "kubectl logs worker-0 -n aidc --previous",
+      "node": "cluster",
+      "code": 0,
+      "after": false,
+      "seq": 28
+    }
+  ],
+  "actions": [],
+  "shifts": [],
+  "truth": [],
+  "resumes": [
+    {
+      "label": "retry source bytes preserved",
+      "source": "aidc_3d_linux_003",
+      "newSlot": "aidc_3d_linux_004"
+    }
+  ],
+  "layouts": [
+    {
+      "width": 1366,
+      "height": 768,
+      "dpr": 1,
+      "emulation": true,
+      "boxes": [
+        {
+          "selector": "[data-linux-input]",
+          "x": 54.6875,
+          "y": 533.25,
+          "w": 872.3125,
+          "h": 31,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-run]",
+          "x": 933,
+          "y": 531.25,
+          "w": 58,
+          "h": 35,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-back]",
+          "x": 25,
+          "y": 621,
+          "w": 109.40625,
+          "h": 25,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-node]",
+          "x": 511,
+          "y": 218,
+          "w": 480,
+          "h": 30,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-output]",
+          "x": 25,
+          "y": 291,
+          "w": 966,
+          "h": 179.25,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-ws-tab=incident]",
+          "x": 90.765625,
+          "y": 184,
+          "w": 53.765625,
+          "h": 25,
+          "visible": true,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "emulation": true,
+      "boxes": [
+        {
+          "selector": "[data-linux-input]",
+          "x": 56.6875,
+          "y": 843.25,
+          "w": 1392.3125,
+          "h": 31,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-run]",
+          "x": 1455,
+          "y": 841.25,
+          "w": 58,
+          "h": 35,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-back]",
+          "x": 27,
+          "y": 931,
+          "w": 109.40625,
+          "h": 25,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-node]",
+          "x": 773,
+          "y": 266,
+          "w": 740,
+          "h": 30,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-output]",
+          "x": 27,
+          "y": 339,
+          "w": 1486,
+          "h": 441.25,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-ws-tab=incident]",
+          "x": 129.828125,
+          "y": 213,
+          "w": 81.828125,
+          "h": 42,
+          "visible": true,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "dpr": 1.5,
+      "emulation": true,
+      "boxes": [
+        {
+          "selector": "[data-linux-input]",
+          "x": 54.6875,
+          "y": 485.25,
+          "w": 786.3125,
+          "h": 31,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-run]",
+          "x": 847,
+          "y": 483.25,
+          "w": 58,
+          "h": 35,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-back]",
+          "x": 25,
+          "y": 573,
+          "w": 109.40625,
+          "h": 25,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-node]",
+          "x": 468,
+          "y": 218,
+          "w": 437,
+          "h": 30,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-output]",
+          "x": 25,
+          "y": 291,
+          "w": 880,
+          "h": 131.25,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-ws-tab=incident]",
+          "x": 90.765625,
+          "y": 184,
+          "w": 53.765625,
+          "h": 25,
+          "visible": true,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "width": 911,
+      "height": 512,
+      "dpr": 1.5,
+      "emulation": true,
+      "boxes": [
+        {
+          "selector": "[data-linux-input]",
+          "x": 21,
+          "y": 403.5,
+          "w": 515,
+          "h": 25,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-run]",
+          "x": 542,
+          "y": 398.5,
+          "w": 58,
+          "h": 35,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-back]",
+          "x": 21,
+          "y": 479,
+          "w": 105.40625,
+          "h": 23,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-node]",
+          "x": 313.5,
+          "y": 149,
+          "w": 286.5,
+          "h": 30,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-linux-output]",
+          "x": 21,
+          "y": 220,
+          "w": 579,
+          "h": 122.5,
+          "visible": true,
+          "hit": true
+        },
+        {
+          "selector": "[data-ws-tab=incident]",
+          "x": 90.765625,
+          "y": 117,
+          "w": 53.765625,
+          "h": 25,
+          "visible": true,
+          "hit": true
+        }
+      ]
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "dpr": 1,
+      "emulation": true,
+      "expanded": {
+        "collapsedTerminal": 179,
+        "expandedTerminal": 248,
+        "boxes": [
+          {
+            "selector": "[data-linux-input]",
+            "x": 54.6875,
+            "y": 537.25,
+            "w": 884.3125,
+            "h": 31,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-run]",
+            "x": 945,
+            "y": 535.25,
+            "w": 58,
+            "h": 35,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-back]",
+            "x": 25,
+            "y": 625,
+            "w": 109.40625,
+            "h": 25,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-node]",
+            "x": 517,
+            "y": 143,
+            "w": 486,
+            "h": 30,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-incident]",
+            "x": 25,
+            "y": 143,
+            "w": 486,
+            "h": 30,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-output]",
+            "x": 25,
+            "y": 226,
+            "w": 978,
+            "h": 248.25,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-expand]",
+            "x": 901.796875,
+            "y": 197,
+            "w": 101.203125,
+            "h": 23,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-ws-tab=incident]",
+            "x": 90.765625,
+            "y": 109,
+            "w": 53.765625,
+            "h": 25,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": ".linux-incident-summary",
+            "x": 25,
+            "y": 201,
+            "w": 870.796875,
+            "h": 15,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "#goal-title",
+            "x": 1035,
+            "y": 163.796875,
+            "w": 313,
+            "h": 31.046875,
+            "visible": true,
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "emulation": true,
+      "expanded": {
+        "collapsedTerminal": 441,
+        "expandedTerminal": 514,
+        "boxes": [
+          {
+            "selector": "[data-linux-input]",
+            "x": 56.6875,
+            "y": 847.25,
+            "w": 1404.3125,
+            "h": 31,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-run]",
+            "x": 1467,
+            "y": 845.25,
+            "w": 58,
+            "h": 35,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-back]",
+            "x": 27,
+            "y": 935,
+            "w": 109.40625,
+            "h": 25,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-node]",
+            "x": 779,
+            "y": 187,
+            "w": 746,
+            "h": 30,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-incident]",
+            "x": 27,
+            "y": 187,
+            "w": 746,
+            "h": 30,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-output]",
+            "x": 27,
+            "y": 270,
+            "w": 1498,
+            "h": 514.25,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-expand]",
+            "x": 1423.796875,
+            "y": 241,
+            "w": 101.203125,
+            "h": 23,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-ws-tab=incident]",
+            "x": 112.390625,
+            "y": 140,
+            "w": 69.390625,
+            "h": 36,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": ".linux-incident-summary",
+            "x": 27,
+            "y": 245,
+            "w": 1390.796875,
+            "h": 15,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "#goal-title",
+            "x": 1563,
+            "y": 196.796875,
+            "w": 335,
+            "h": 31.046875,
+            "visible": true,
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "dpr": 1.5,
+      "emulation": true,
+      "expanded": {
+        "collapsedTerminal": 131,
+        "expandedTerminal": 200,
+        "boxes": [
+          {
+            "selector": "[data-linux-input]",
+            "x": 54.6875,
+            "y": 489.25,
+            "w": 798.3125,
+            "h": 31,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-run]",
+            "x": 859,
+            "y": 487.25,
+            "w": 58,
+            "h": 35,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-back]",
+            "x": 25,
+            "y": 577,
+            "w": 109.40625,
+            "h": 25,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-node]",
+            "x": 474,
+            "y": 143,
+            "w": 443,
+            "h": 30,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-incident]",
+            "x": 25,
+            "y": 143,
+            "w": 443,
+            "h": 30,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-output]",
+            "x": 25,
+            "y": 226,
+            "w": 892,
+            "h": 200.25,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-expand]",
+            "x": 815.796875,
+            "y": 197,
+            "w": 101.203125,
+            "h": 23,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-ws-tab=incident]",
+            "x": 90.765625,
+            "y": 109,
+            "w": 53.765625,
+            "h": 25,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": ".linux-incident-summary",
+            "x": 25,
+            "y": 201,
+            "w": 784.796875,
+            "h": 15,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "#goal-title",
+            "x": 949,
+            "y": 163.796875,
+            "w": 313,
+            "h": 31.046875,
+            "visible": true,
+            "hit": true
+          }
+        ]
+      }
+    },
+    {
+      "width": 911,
+      "height": 512,
+      "dpr": 1.5,
+      "emulation": true,
+      "expanded": {
+        "collapsedTerminal": 123,
+        "expandedTerminal": 140,
+        "boxes": [
+          {
+            "selector": "[data-linux-input]",
+            "x": 21,
+            "y": 400.5,
+            "w": 527,
+            "h": 25,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-run]",
+            "x": 554,
+            "y": 395.5,
+            "w": 58,
+            "h": 35,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-back]",
+            "x": 21,
+            "y": 476,
+            "w": 105.40625,
+            "h": 23,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-node]",
+            "x": 319.5,
+            "y": 119,
+            "w": 292.5,
+            "h": 30,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-incident]",
+            "x": 21,
+            "y": 119,
+            "w": 292.5,
+            "h": 30,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-output]",
+            "x": 21,
+            "y": 200,
+            "w": 591,
+            "h": 139.5,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-linux-expand]",
+            "x": 510.796875,
+            "y": 172,
+            "w": 101.203125,
+            "h": 23,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "[data-ws-tab=incident]",
+            "x": 90.765625,
+            "y": 87,
+            "w": 53.765625,
+            "h": 25,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": ".linux-incident-summary",
+            "x": 21,
+            "y": 176,
+            "w": 483.796875,
+            "h": 15,
+            "visible": true,
+            "hit": true
+          },
+          {
+            "selector": "#goal-title",
+            "x": 636,
+            "y": 135.796875,
+            "w": 261,
+            "h": 21.59375,
+            "visible": true,
+            "hit": true
+          }
+        ]
+      }
+    }
+  ],
+  "performance": [
+    {
+      "i": 0,
+      "fps": 236.05319065229202,
+      "p95": 4.30000000000291,
+      "geometries": 542,
+      "textures": 101,
+      "heap": 40128317
+    },
+    {
+      "i": 1,
+      "fps": 236.07176581681045,
+      "p95": 4.30000000000291,
+      "geometries": 542,
+      "textures": 101,
+      "heap": 53784957
+    },
+    {
+      "i": 2,
+      "fps": 236.07176581680778,
+      "p95": 4.30000000000291,
+      "geometries": 542,
+      "textures": 101,
+      "heap": 51935079
+    },
+    {
+      "i": 3,
+      "fps": 235.2941176470588,
+      "p95": 4.30000000000291,
+      "geometries": 542,
+      "textures": 101,
+      "heap": 38034921
+    },
+    {
+      "i": 4,
+      "fps": 236.05319065229202,
+      "p95": 4.30000000000291,
+      "geometries": 542,
+      "textures": 101,
+      "heap": 61568225
+    },
+    {
+      "i": 5,
+      "fps": 236.8358727401916,
+      "p95": 4.30000000000291,
+      "geometries": 542,
+      "textures": 101,
+      "heap": 51818697
+    }
+  ],
+  "screenshots": [
+    "p8-menu.png",
+    "p8-keyboard.png",
+    "p8-layout-1366x768-1.png",
+    "p8-layout-1920x1080-1.png",
+    "p8-layout-1280x720-1.5.png",
+    "p8-layout-911x512-1.5.png",
+    "p8-expanded-1366x768-1.png",
+    "p8-expanded-1920x1080-1.png",
+    "p8-expanded-1280x720-1.5.png",
+    "p8-expanded-911x512-1.5.png",
+    "p8-all-commands.png",
+    "p8-failed-practice.png",
+    "p8-performance.png"
+  ],
+  "startedAt": "2026-12-05T08:22:32.171Z",
+  "url": "http://127.0.0.1:5208/",
+  "browserVersion": "158.0.8127.108",
+  "finishedAt": "2026-12-05T08:24:29.214Z",
+  "summary": {
+    "pass": 10,
+    "total": 10
+  }
+}
