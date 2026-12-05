@@ -6,7 +6,7 @@ const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const COLORS={normal:0x68dfce,fault:0xff657d,repairing:0xf8be68,awaiting:0x89baff,request:0xf3c37b};
 export function createWorldGeometry() {
   const world=new THREE.Group(),campus=new THREE.Group(),pickables={world:[],campus:[]},markers={},buildings={},routes=[];
-  const materials={ dark:new THREE.MeshStandardMaterial({color:0x313936,roughness:.66,metalness:.42}), metal:new THREE.MeshStandardMaterial({color:0x8e968c,roughness:.45,metalness:.55}), roof:new THREE.MeshStandardMaterial({color:0x58635d,roughness:.56,metalness:.52}), road:new THREE.MeshStandardMaterial({color:0x343a38,roughness:.95}), ground:new THREE.MeshStandardMaterial({color:0x626b5a,roughness:.82}), glass:new THREE.MeshStandardMaterial({color:0x547c7b,roughness:.22,metalness:.7}), green:new THREE.MeshStandardMaterial({color:0x465e43,roughness:.9}), light:new THREE.MeshBasicMaterial({color:0xffefd2,toneMapped:false}), gold:new THREE.MeshBasicMaterial({color:0xc1a46e}), cyan:new THREE.MeshBasicMaterial({color:0x62dacd,toneMapped:false}) };
+  const materials={ dark:new THREE.MeshStandardMaterial({color:0x363e4b,roughness:.66,metalness:.42}), metal:new THREE.MeshStandardMaterial({color:0xb1b7c1,roughness:.45,metalness:.55}), roof:new THREE.MeshStandardMaterial({color:0x68788e,roughness:.56,metalness:.52}), road:new THREE.MeshStandardMaterial({color:0x3c424b,roughness:.95}), ground:new THREE.MeshStandardMaterial({color:0xa6a7a6,roughness:.82}), glass:new THREE.MeshStandardMaterial({color:0x628db4,roughness:.22,metalness:.7}), green:new THREE.MeshStandardMaterial({color:0x465e43,roughness:.9}), light:new THREE.MeshBasicMaterial({color:0xfff4df,toneMapped:false}), gold:new THREE.MeshBasicMaterial({color:0xc1a46e}), cyan:new THREE.MeshBasicMaterial({color:0x62dacd,toneMapped:false}) };
   const geo=new THREE.BoxGeometry(1,1,1),batches=new Map();
   function box(root,mat,x,y,z,w,h,d,batched=true){
     if(batched){const key=mat.uuid;if(!batches.has(key))batches.set(key,{root,mat,items:[]});batches.get(key).items.push([x,y,z,w,h,d]);return;}
@@ -35,20 +35,28 @@ export function createWorldGeometry() {
   for(let x=-15;x<16;x+=2.5){box(campus,materials.metal,x,.8,-11.3,.035,1.6,.035);box(campus,materials.metal,x,.8,11.3,.035,1.6,.035);}
   for(const z of[-11.3,11.3])for(const y of[.45,.9,1.35])box(campus,materials.metal,0,y,z,32,.023,.025);
   const outlines=[];
+  // Facilities use painted cladding appropriate to their role, while roofs and service roads stay neutral.
+  const facade={ 'HALL-01':0xbfc5cf, NOC:0xd6caba, COOLING:0xb7c5cf, POWER:0xd0bc9c, UPS:0xb9bdc6, NETWORK:0x919fad };
+  const roofPaint={ 'HALL-01':0x717e91, NOC:0x53677f, COOLING:0x8c99a5, POWER:0x938577, UPS:0x7d8795, NETWORK:0x626c7e };
   for(const [id,f] of Object.entries(FACILITIES)){
     const w=id==='HALL-01'?8.3:id==='NOC'?6:id==='COOLING'?5.5:4.6,d=id==='HALL-01'?12:id==='NOC'?3.1:3.2,h=id==='HALL-01'?2.8:id==='NOC'?2.1:1.9;
     box(campus,materials.dark,f.x,.15,f.z,w+.4,.25,d+.4);
-    const body=box(campus,(id==='NOC'?materials.roof:materials.metal).clone(),f.x,h/2+.22,f.z,w,h,d,false);body.userData.pickId=`facility:${id}`;pickables.campus.push(body);
-    box(campus,materials.roof,f.x,h+.26,f.z,w+.1,.12,d+.1);
+    const skin=new THREE.MeshStandardMaterial({color:facade[id]??0xb1b7c1,roughness:.72,metalness:.18});
+    const body=box(campus,skin,f.x,h/2+.22,f.z,w,h,d,false);body.userData.pickId=`facility:${id}`;pickables.campus.push(body);
+    const roof=new THREE.MeshStandardMaterial({color:roofPaint[id]??0x68788e,roughness:.7,metalness:.3});
+    box(campus,roof,f.x,h+.26,f.z,w+.1,.12,d+.1);
+    // Concrete apron, raised curb and separate facade ribs read as an industrial site at the overview scale.
+    box(campus,materials.metal,f.x,.075,f.z+d/2+.3,w+.25,.08,.38);
+    for(let x=f.x-w/2+.25;x<f.x+w/2;x+=1.3)box(campus,materials.roof,x,h/2+.22,f.z+d/2+.04,.045,h,.055);
     for(let z=f.z-d/2+.3;z<f.z+d/2;z+=.65)box(campus,materials.dark,f.x,h+.34,z,w-.3,.035,.025);
-    const rimMaterial=new THREE.LineBasicMaterial({color:0x6fe7d2});
+    const rimMaterial=new THREE.LineBasicMaterial({color:0x8abfff});
     const rim=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(w+.6,.09,d+.6)),rimMaterial);rim.position.set(f.x,.24,f.z);campus.add(rim);outlines.push({id,rim});
     for(let x=f.x-w/2+.45;x<f.x+w/2-.2;x+=.75){
       box(campus,id==='NOC'?materials.glass:materials.dark,x,1.35,f.z+d/2+.025,.48,.7,.04);
       if(id==='NOC')box(campus,materials.light,x,1.08,f.z+d/2+.055,.38,.035,.015);
     }
     box(campus,materials.dark,f.x,.8,f.z+d/2+.04,.7,1.3,.05);
-    const name=label(campus,f.code,id==='HALL-01'?'SG-2026-001 / D-06':id==='NOC'?'OPERATIONS CENTER':f.name==='냉각 플랜트'?'THERMAL PLANT':id,f.x,h+1,f.z+d/2,5,id==='HALL-01'?'#8af0d4':'#b1c9d6');
+    const name=label(campus,f.code,id==='HALL-01'?'SG-2026-001 / D-06':id==='NOC'?'OPERATIONS CENTER':f.name==='냉각 플랜트'?'THERMAL PLANT':id,f.x,h+1,f.z+d/2,5,id==='HALL-01'?'#b5d7ff':'#b1c9d6');
     buildings[id]={body,baseColor:body.material.color.clone(),point:V(f.x,h/2,f.z),rim,name};
     if(id==='HALL-01')for(let row=0;row<2;row++)for(let k=0;k<6;k++){
       const x=f.x-2+row*4,z=f.z-4.8+k*1.8;
@@ -89,15 +97,15 @@ export function createWorldGeometry() {
   box(campus,materials.roof,-5.1,1.65,4,2.3,.12,1.1);box(campus,materials.glass,-5.1,1.3,4,2.2,.62,1);box(campus,materials.dark,-5.1,.95,4,2.3,.1,1.1);
   for(const x of[-5.9,-4.3])box(campus,materials.metal,x,.45,4,.12,.9,.12);
   const bridgeLight=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x8af0d4,toneMapped:false}));bridgeLight.position.set(-5.1,1.02,4.56);bridgeLight.scale.set(2.2,.04,.03);campus.add(bridgeLight);
-  label(campus,'LINK BRIDGE','관제동 ↔ 서버동 01 연결 통로',-5.1,2.6,4.6,3.4,'#8af0d4');
+  label(campus,'LINK BRIDGE','관제동 ↔ 서버동 01 연결 통로',-5.1,2.6,4.6,3.4,'#b5d7ff');
 
   // Surrounding industrial district: an ORIGINAL low-poly reconstruction inspired by the public
   // description of the Ulsan Mipo national industrial complex (Nam-gu, Hwangseong-dong / Yongyeon).
   // Not a site boundary, not a copy of any rendering or photo.
   const district=new THREE.Group();campus.add(district);
-  const dm={ground:new THREE.MeshStandardMaterial({color:0x131d27,roughness:.95}),sea:new THREE.MeshStandardMaterial({color:0x0d2133,roughness:.35,metalness:.55}),
-    shed:new THREE.MeshStandardMaterial({color:0x1f2e3c,roughness:.75,metalness:.35}),tank:new THREE.MeshStandardMaterial({color:0x56656f,roughness:.5,metalness:.5}),
-    stack:new THREE.MeshStandardMaterial({color:0x44525d,roughness:.6,metalness:.4}),road:new THREE.MeshStandardMaterial({color:0x151f2a,roughness:1}),
+  const dm={ground:new THREE.MeshStandardMaterial({color:0x353e4a,roughness:.95}),sea:new THREE.MeshStandardMaterial({color:0x183e67,roughness:.35,metalness:.55}),
+    shed:new THREE.MeshStandardMaterial({color:0x858a92,roughness:.75,metalness:.35}),tank:new THREE.MeshStandardMaterial({color:0xc4c9d0,roughness:.5,metalness:.5}),
+    stack:new THREE.MeshStandardMaterial({color:0x929ba8,roughness:.6,metalness:.4}),road:new THREE.MeshStandardMaterial({color:0x3b424e,roughness:1}),
     beacon:new THREE.MeshBasicMaterial({color:0xff5a5a,toneMapped:false})};
   box(district,dm.ground,-5,-1.05,0,140,.3,110);box(district,dm.sea,96,-1.2,0,92,.2,130);box(district,materials.metal,50.2,-.95,0,.6,.5,110);
   for(const z of[-17,18,40])box(district,dm.road,-5,-.88,z,140,.04,2.4);
@@ -120,14 +128,14 @@ export function createWorldGeometry() {
   for(let i=0;i<3;i++){const z=-30+i*22;box(district,materials.metal,53,4,z,1,8,1);box(district,materials.metal,53,8.2,z+1.5,1,.6,9);}
   label(district,'MIPO INDUSTRIAL COMPLEX','울산미포국가산단 · 남구 황성동·용연 (가상 재구성)',-34,7,-8,12,'#b1c9d6');
   label(district,'ULSAN BAY','바다 · 실제 해안선·부지 경계 아님',70,3,22,8,'#7fa5bd');
-  label(campus,'ULSAN AIDC · 2026+','미래 가상 시설 · 실제 조감도 복제 아님',1,5.6,-14,9,'#8af0d4');
+  label(campus,'ULSAN AIDC · 2026+','미래 가상 시설 · 실제 조감도 복제 아님',1,5.6,-14,9,'#b5d7ff');
   for(let k=0;k<4;k++){
     const x=-14.6+k*.95;
     box(campus,materials.roof,x,.8,2.8,.7,1.5,1.4);box(campus,materials.dark,x,1,3.52,.35,.24,.025);
     for(let vent=0;vent<5;vent++)box(campus,materials.metal,x,.4+vent*.12,3.52,.45,.025,.025);
   }
   pipe(campus,[[-9,.15,-4],[-5.6,.15,-4],[-5.6,.15,-7],[-4.3,.15,-7]],materials.gold,.05);
-  const campusLinkMat=new THREE.MeshBasicMaterial({color:0x65d9d0,toneMapped:false});
+  const campusLinkMat=new THREE.MeshBasicMaterial({color:0x78b9ef,toneMapped:false});
   pipe(campus,[[9,.15,4],[6.2,.15,4],[6.2,.15,1],[4.3,.15,1]],campusLinkMat,.05);
   for(let x=-14;x<15;x+=2.1){
     box(campus,materials.dark,x,.1,10.4,.035,.025,1.3);

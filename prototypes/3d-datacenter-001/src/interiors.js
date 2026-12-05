@@ -20,7 +20,7 @@ function canvasPanel(w, h) {
   const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace; texture.anisotropy = 4;
   return { canvas, texture, ctx: canvas.getContext('2d') };
 }
-function signTexture(text, sub, color = '#8af0d4') {
+function signTexture(text, sub, color = '#b9d8ff') {
   const p = canvasPanel(512, 128), c = p.ctx; c.fillStyle = '#0c1928'; c.fillRect(0, 0, 512, 128); c.fillStyle = color; c.fillRect(0, 0, 6, 128);
   c.font = '600 44px Consolas, "Malgun Gothic", monospace'; c.fillText(text, 22, 56); c.font = '26px "Malgun Gothic", sans-serif'; c.fillStyle = '#a9bccb'; c.fillText(sub, 24, 102); return p.texture;
 }
@@ -28,11 +28,14 @@ function signTexture(text, sub, color = '#8af0d4') {
 export function createInteriors() {
   const root = new THREE.Group(), rooms = {}, anim = { cooling: { rotors: [], dots: [], curves: [], beacon: null, dotMat: null }, ups: {}, network: {}, power: {} };
   const mat = {
-    floor: new THREE.MeshStandardMaterial({ color: 0x898d84, metalness: .15, roughness: .75 }), slab: new THREE.MeshStandardMaterial({ color: 0x454b46, metalness: .35, roughness: .6 }),
-    wall: new THREE.MeshStandardMaterial({ color: 0xa5a79a, metalness: .1, roughness: .75 }), dark: new THREE.MeshStandardMaterial({ color: 0x272f2c, metalness: .6, roughness: .4 }),
-    metal: new THREE.MeshStandardMaterial({ color: 0x939b93, metalness: .8, roughness: .35 }), blue: new THREE.MeshStandardMaterial({ color: 0x4a6666, metalness: .5, roughness: .4 }),
-    supply: new THREE.MeshStandardMaterial({ color: 0x398b83, metalness: .4, roughness: .45 }), ret: new THREE.MeshStandardMaterial({ color: 0xa27349, metalness: .6, roughness: .4 }),
-    cabinet: new THREE.MeshStandardMaterial({ color: 0x727c70, metalness: .45, roughness: .55 }), fiber: new THREE.MeshStandardMaterial({ color: 0xbba657, metalness: .3, roughness: .5 }),
+    floor: new THREE.MeshStandardMaterial({ color: 0x8d96a2, metalness: .05, roughness: .85 }), slab: new THREE.MeshStandardMaterial({ color: 0x525965, metalness: .35, roughness: .6 }),
+    wall: new THREE.MeshStandardMaterial({ color: 0xc1c5cc, metalness: .05, roughness: .85 }), dark: new THREE.MeshStandardMaterial({ color: 0x282e39, metalness: .6, roughness: .4 }),
+    metal: new THREE.MeshStandardMaterial({ color: 0x99a6b8, metalness: .8, roughness: .35 }), blue: new THREE.MeshStandardMaterial({ color: 0x3467a0, metalness: .5, roughness: .4 }),
+    supply: new THREE.MeshStandardMaterial({ color: 0x9aafc5, metalness: .4, roughness: .45 }), ret: new THREE.MeshStandardMaterial({ color: 0xaeb4bc, metalness: .6, roughness: .4 }),
+    cabinet: new THREE.MeshStandardMaterial({ color: 0xa8b1be, metalness: .45, roughness: .55 }), fiber: new THREE.MeshStandardMaterial({ color: 0xe3b841, metalness: .3, roughness: .5 }),
+    guard: new THREE.MeshStandardMaterial({ color: 0xe9b632, metalness: .25, roughness: .5 }),
+    coldBand: new THREE.MeshStandardMaterial({ color: 0x397bc1, metalness: .25, roughness: .5 }),
+    warmBand: new THREE.MeshStandardMaterial({ color: 0xce7145, metalness: .25, roughness: .5 }),
   };
   const boxGeo = new THREE.BoxGeometry(1, 1, 1);
   const box = (g, m, x, y, z, w, h, d) => { const mesh = new THREE.Mesh(boxGeo, m); mesh.position.set(x, y, z); mesh.scale.set(w, h, d); mesh.castShadow = mesh.receiveShadow = true; g.add(mesh); return mesh; };
@@ -51,9 +54,12 @@ export function createInteriors() {
     box(g, mat.slab, 0, -.3, 0, 15, .5, 11); box(g, mat.floor, 0, -.02, 0, 14.6, .06, 10.6);
     for (let x = -7; x <= 7; x += 1) box(g, mat.slab, x, .015, 0, .012, .01, 10.6);
     box(g, mat.wall, 0, 2, -5.3, 14.6, 4, .15); box(g, mat.wall, -7.3, 2, 0, .15, 4, 10.6);
-    const luminaire=new THREE.MeshBasicMaterial({color:0xffefd3,toneMapped:false});
+    const luminaire=new THREE.MeshBasicMaterial({color:0xf4f7ff,toneMapped:false});
     inst(g,boxGeo,mat.metal,[-4.8,0,4.8].map(x=>[x,4.0,-4.6,3.5,.1,.25]));
     inst(g,boxGeo,luminaire,[-4.8,0,4.8].map(x=>[x,3.94,-4.6,3.3,.025,.18]));
+    // Ceiling edges stay cut away for an unobstructed camera; the work lights in scene.js illuminate below them.
+    inst(g,boxGeo,mat.metal,[[-6.8,3.85,-1.6,.3,.12,5.8]]);
+    inst(g,boxGeo,luminaire,[[-6.8,3.77,-1.6,.2,.025,5.6]]);
     // Marked maintenance walkway, floor drains and wall-mounted electrical conduit.
     inst(g,boxGeo,mat.fiber,[[-.6,.025,1, .04,.015,7.8],[1.2,.025,1,.04,.015,7.8]]);
     inst(g,boxGeo,mat.dark,Array.from({length:30},(_,i)=>[-6.8+i*.45,.02,-4.7,.25,.015,.15]));
@@ -70,6 +76,8 @@ export function createInteriors() {
       box(g, mat.dark, -3.5, .2, z, 3, .3, 1.4);
       const motor = new THREE.Mesh(new THREE.CylinderGeometry(.45, .45, 1.3, 24), mat.blue); motor.rotation.z = Math.PI / 2; motor.position.set(-4.3, .85, z); motor.castShadow = true; g.add(motor);
       const volute = new THREE.Mesh(new THREE.CylinderGeometry(.6, .6, .5, 24), mat.metal); volute.rotation.x = Math.PI / 2; volute.position.set(-2.8, .9, z); g.add(volute);
+      // Yellow coupling guard, blue motor paint, bare metal housing: mechanical parts keep distinct materials.
+      box(g, mat.guard, -3.45, .84, z, .4, .67, .74);
       const rotor = new THREE.Group(); rotor.position.set(-5.02, .85, z); g.add(rotor); anim.cooling.rotors.push(rotor);
       for (let b = 0; b < 4; b++) { const blade = new THREE.Mesh(boxGeo, mat.metal); blade.scale.set(.04, .7, .1); blade.rotation.x = b * Math.PI / 4; rotor.add(blade); }
       sign(g, `PUMP P-${i + 1}`, i === 2 ? '예비 펌프 (대기)' : '순환 펌프', -3.5, 1.9, z + .75, 1.8, 0, i === 2 ? '#e0b067' : undefined);
@@ -109,6 +117,11 @@ export function createInteriors() {
     sign(g, 'HEAT EXCHANGER', '판형 열교환기', 2.4, 2.75, -1, 2.2);
     const sup = tube(g, [[-2.2, .9, 1.4], [0, .9, 1.4], [0, .9, -.6], [1.4, .9, -.6], [1.4, 2.0, -1.8], [6.6, 2.0, -1.8], [6.6, 3.4, -1.8]], mat.supply);
     const ret = tube(g, [[6.2, 3.4, -3.6], [6.2, 2.4, -3.6], [1.4, 2.4, -3.6], [1.4, .9, -3.1], [-2.2, .9, -3.1], [-2.2, .9, -1.4]], mat.ret);
+    // Coloured identification bands on silver supply/return pipes, not a colour wash over the entire room.
+    inst(g,cylGeo,mat.coldBand,[2.8,4.3,5.8].map(x=>[x,2,-1.8,.31,.14,.31,0,0,Math.PI/2]));
+    inst(g,cylGeo,mat.warmBand,[2.8,4.3,5.8].map(x=>[x,2.4,-3.6,.31,.14,.31,0,0,Math.PI/2]));
+    sign(g,'SUPPLY →','공급 · 파랑 식별띠',5.1,2.3,-1.55,1.6,0,'#9bcaff');
+    sign(g,'← RETURN','환수 · 주황 식별띠',4.6,2.9,-3.35,1.6,0,'#f0b68e');
     anim.cooling.curves = [sup, ret]; anim.cooling.dotMat = new THREE.MeshBasicMaterial({ color: 0x6fe7d2, toneMapped: false });
     for (let c = 0; c < 2; c++) for (let k = 0; k < 10; k++) { const d = new THREE.Mesh(new THREE.SphereGeometry(.09, 8, 6), anim.cooling.dotMat); g.add(d); anim.cooling.dots.push({ d, c, offset: k / 10 }); }
     sign(g, '→ 서버동 01', '공급 (차가운 물)', 6, 3.7, -1.2, 2.2, 0, '#6fe7d2'); sign(g, '← 환수', '서버동에서 돌아온 물', 5.6, 3.7, -3.2, 2.2, 0, '#e0b067');
@@ -170,6 +183,13 @@ export function createInteriors() {
     inst(g,boxGeo,mat.metal,Array.from({length:5},(_,k)=>[-4.6+k*1.4,1.46,-2.73,.94,1.85,.02]));
     inst(g,boxGeo,mat.dark,Array.from({length:5},(_,k)=>[-4.6+k*1.4,1.46,-2.72,.89,1.79,.02]));
     inst(g,boxGeo,mat.metal,Array.from({length:5},(_,k)=>Array.from({length:8},(_,j)=>[-4.6+k*1.4,.65+j*.2,-2.71,.86,.025,.025])).flat());
+    // Short patch leads between the existing panel and switch rows. They are physical dressing, never state links.
+    const patchBlue=new THREE.MeshStandardMaterial({color:0x367dce,roughness:.65});
+    const patchOrange=new THREE.MeshStandardMaterial({color:0xdd8144,roughness:.65});
+    for(let k=0;k<5;k++)for(let p=0;p<3;p++){
+      const x=-4.6+k*1.4-.27+p*.24;
+      tube(g,[[x,2.08,-2.65],[x,1.92,-2.48],[x+.1,1.76,-2.48],[x+.1,1.7,-2.65]],p===0?mat.fiber:p===1?patchBlue:patchOrange,.012);
+    }
     anim.network.display = display(g, 3.2, 1.9, -5.15, 4, 2);
   }
   for (const [id, g] of Object.entries(rooms)) { g.visible = false; g.userData.room = id; root.add(g); }

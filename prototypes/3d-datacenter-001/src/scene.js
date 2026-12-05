@@ -55,37 +55,42 @@ export function createScene(container, facility, onSelect, options = {}) {
   const environment = pmrem.fromScene(room, .04);
   scene.environment = environment.texture; scene.environmentIntensity = .42;
   room.dispose(); pmrem.dispose();
-  scene.add(new THREE.HemisphereLight(0xe9e3d7, 0x30322e, 2.2));
-  const sun = new THREE.DirectionalLight(0xfff0d8, 3.6); sun.position.set(-8, 22, 12);
+  const ambient = new THREE.HemisphereLight(0xf3f6ff, 0x34363b, 1.25); scene.add(ambient);
+  const sun = new THREE.DirectionalLight(0xffffff, 3.1); sun.position.set(-8, 22, 12);
   sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
   Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 19, bottom: -19, near: 1, far: 60 });
   sun.shadow.normalBias = .035; sun.shadow.bias = -.0002; scene.add(sun);
-  const fill = new THREE.DirectionalLight(0xc9d6cf, 1.5); fill.position.set(16, 10, -14); scene.add(fill);
-  const controlLight = new THREE.PointLight(0xffedd1, 60, 22, 2); controlLight.position.set(10, 4, -3); scene.add(controlLight);
+  const fill = new THREE.DirectionalLight(0xe4edff, .85); fill.position.set(16, 10, -14); scene.add(fill);
+  // Two shared, non-shadow task lights sit below the visible ceiling fixtures. Moving them between spaces
+  // preserves the light count and does not allocate a second scene/context for the plan preview.
+  const controlLight = new THREE.PointLight(0xffffff, 65, 18, 2); controlLight.position.set(8, 3.85, -4); scene.add(controlLight);
+  const taskLight = new THREE.PointLight(0xffffff, 55, 18, 2); taskLight.position.set(11, 3.85, 3); scene.add(taskLight);
 
   const mat = {
-    slab: new THREE.MeshStandardMaterial({ color: 0x393b3b, metalness: .35, roughness: .55 }),
-    floor: new THREE.MeshStandardMaterial({ color: 0x8b8d85, metalness: .18, roughness: .62 }),
-    seam: new THREE.MeshStandardMaterial({ color: 0x444b49, roughness: .8 }),
-    wall: new THREE.MeshStandardMaterial({ color: 0x9c9e94, metalness: .12, roughness: .7 }),
-    dark: new THREE.MeshStandardMaterial({ color: 0x222725, metalness: .72, roughness: .38 }),
-    rail: new THREE.MeshStandardMaterial({ color: 0x747c7c, metalness: .8, roughness: .34 }),
-    blade: new THREE.MeshStandardMaterial({ color: 0x515858, metalness: .65, roughness: .44 }),
-    blue: new THREE.MeshStandardMaterial({ color: 0x3d494e, metalness: .5, roughness: .38 }),
-    duct: new THREE.MeshStandardMaterial({ color: 0x677d88, metalness: .82, roughness: .38 }),
+    slab: new THREE.MeshStandardMaterial({ color: 0x42464d, metalness: .35, roughness: .55 }),
+    floor: new THREE.MeshStandardMaterial({ color: 0xb1b6bc, metalness: .18, roughness: .62 }),
+    seam: new THREE.MeshStandardMaterial({ color: 0x717983, roughness: .8 }),
+    wall: new THREE.MeshStandardMaterial({ color: 0xbfc3c9, metalness: .05, roughness: .85 }),
+    dark: new THREE.MeshStandardMaterial({ color: 0x242831, metalness: .72, roughness: .38 }),
+    rail: new THREE.MeshStandardMaterial({ color: 0xa3abb5, metalness: .8, roughness: .34 }),
+    blade: new THREE.MeshStandardMaterial({ color: 0x555d69, metalness: .65, roughness: .44 }),
+    blue: new THREE.MeshStandardMaterial({ color: 0x45546c, metalness: .5, roughness: .38 }),
+    duct: new THREE.MeshStandardMaterial({ color: 0xa5b0bd, metalness: .82, roughness: .38 }),
     cable: new THREE.MeshStandardMaterial({ color: 0xd5a155, metalness: .55, roughness: .42 }),
     black: new THREE.MeshStandardMaterial({ color: 0x090f17, roughness: .6 }),
-    teal: new THREE.MeshStandardMaterial({ color: 0x3f797e, metalness: .7, roughness: .4 }),
-    light: new THREE.MeshBasicMaterial({ color: 0xfff4dc, toneMapped: false }),
+    teal: new THREE.MeshStandardMaterial({ color: 0x547ba4, metalness: .7, roughness: .4 }),
+    light: new THREE.MeshBasicMaterial({ color: 0xf5f8ff, toneMapped: false }),
     cyan: new THREE.MeshBasicMaterial({ color: 0x58cfd3, toneMapped: false }),
     amber: new THREE.MeshBasicMaterial({ color: 0xd9ae65, toneMapped: false }),
-    chair: new THREE.MeshStandardMaterial({ color: 0x3e4140, roughness: .9 }),
+    chair: new THREE.MeshStandardMaterial({ color: 0x373c45, roughness: .9 }),
+    carpet: new THREE.MeshStandardMaterial({ color: 0x343d4b, metalness: 0, roughness: .98 }),
+    desk: new THREE.MeshStandardMaterial({ color: 0xc4c8ce, metalness: .15, roughness: .55 }),
   };
   // Original procedural surfaces: one shared floor texture, no downloaded assets.
   const floorTex = canvasTexture(256, 256, (c,w,h) => {
-    c.fillStyle='#a2a49a';c.fillRect(0,0,w,h);
-    for(let y=0;y<h;y+=4)for(let x=0;x<w;x+=4){c.fillStyle=((x*17+y*31)%19)<9?'#96998f':'#aaaCA3';c.globalAlpha=.23;c.fillRect(x,y,2,1);}
-    c.globalAlpha=1;c.strokeStyle='#73776f';c.lineWidth=2;c.strokeRect(1,1,w-2,h-2);
+    c.fillStyle='#c0c4ca';c.fillRect(0,0,w,h);
+    for(let y=0;y<h;y+=4)for(let x=0;x<w;x+=4){c.fillStyle=((x*17+y*31)%19)<9?'#aeb5bf':'#ccd0d6';c.globalAlpha=.23;c.fillRect(x,y,2,1);}
+    c.globalAlpha=1;c.strokeStyle='#858e9b';c.lineWidth=2;c.strokeRect(1,1,w-2,h-2);
   });
   floorTex.wrapS=floorTex.wrapT=THREE.RepeatWrapping;floorTex.repeat.set(32,21);mat.floor.map=floorTex;
 
@@ -137,19 +142,19 @@ export function createScene(container, facility, onSelect, options = {}) {
 
   // Rack fronts use a detailed, shared procedural metal panel texture.
   const faceTexture = canvasTexture(1024, 256, (c, w, h) => {
-    c.fillStyle = '#424847'; c.fillRect(0, 0, w, h);
-    const grad = c.createLinearGradient(0, 0, 0, h); grad.addColorStop(0, '#92968f'); grad.addColorStop(.08, '#555c59'); grad.addColorStop(.8, '#303734'); grad.addColorStop(1, '#1c2321'); c.fillStyle = grad; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#3c424c'; c.fillRect(0, 0, w, h);
+    const grad = c.createLinearGradient(0, 0, 0, h); grad.addColorStop(0, '#8e98a8'); grad.addColorStop(.08, '#566172'); grad.addColorStop(.8, '#303844'); grad.addColorStop(1, '#1b2028'); c.fillStyle = grad; c.fillRect(0, 0, w, h);
     for (let x = 95; x < 820; x += 17) for (let y = 38; y < 218; y += 18) { c.fillStyle = '#101923'; c.fillRect(x, y, 10, 9); }
     c.fillStyle = '#9aaab4'; c.fillRect(22, 38, 12, 180); c.fillRect(980, 38, 12, 180);
     c.fillStyle = '#141e28'; for (const x of [52, 947]) for (const y of [32, 221]) { c.beginPath(); c.arc(x, y, 7, 0, Math.PI * 2); c.fill(); }
-    c.fillStyle = '#aebcb6'; c.font = '15px Consolas'; c.fillText('COMPUTE MODULE', 88, 25);
-    c.fillStyle = '#6c8c9f'; c.fillRect(856, 82, 54, 20); c.fillStyle = '#88ada9'; c.fillRect(856, 125, 54, 18);
+    c.fillStyle = '#cad6e6'; c.font = '15px Consolas'; c.fillText('COMPUTE MODULE', 88, 25);
+    c.fillStyle = '#6c8c9f'; c.fillRect(856, 82, 54, 20); c.fillStyle = '#9ec8ff'; c.fillRect(856, 125, 54, 18);
   });
   const faceMaterial = new THREE.MeshStandardMaterial({ map: faceTexture, metalness: .6, roughness: .48 });
   const frontGeo = new THREE.PlaneGeometry(.98, .22), frontMatrices = [];
   const selectionBox = new THREE.BoxGeometry(1, 1, 1);
   const selectionGeometry = new THREE.EdgesGeometry(selectionBox); selectionBox.dispose();
-  const selectionMaterial = new THREE.LineBasicMaterial({ color: 0x83ffe4 });
+  const selectionMaterial = new THREE.LineBasicMaterial({ color: 0x88c9ff });
   const selectable = [], visuals = new Map(), netLayer = new THREE.Group(), powerLayer = new THREE.Group(), coolLayer = new THREE.Group();
   scene.add(netLayer, powerLayer, coolLayer);
   const networkMaterial = new THREE.MeshBasicMaterial({ color: 0x497caa, transparent: true, opacity: .65 });
@@ -239,8 +244,8 @@ export function createScene(container, facility, onSelect, options = {}) {
     // Visible bundles inside the ladder tray; no animated or imaginary links are added.
     for(let bundle=0;bundle<5;bundle++)box(bundle<2?mat.cable:mat.teal,-5.9,4.12,z-1.98+bundle*.075,16.3,.035,.045);
     for(const dz of [-.28,.28])box(mat.rail,-5.9,4.08,z-1.8+dz,16.4,.17,.035);
-    box(mat.light, -6.6, 4.33, z + .2, 10.3, .036, .055);
-    box(mat.dark, -6.6, 4.38, z + .2, 10.6, .07, .15);
+    box(mat.light, -6.6, 4.33, z + .2, 10.3, .036, .22);
+    box(mat.rail, -6.6, 4.38, z + .2, 10.6, .07, .32);
     for (const supportX of [-11.8, -.6]) box(mat.rail, supportX, 4.22, z - 1.8, .025, .6, .025);
     for (let f = 0; f < 9; f++) {
       const mesh = new THREE.Mesh(new THREE.ConeGeometry(.04, .17, 5), new THREE.MeshBasicMaterial({ color: 0x79dce5, transparent: true, opacity: .48, depthWrite: false }));
@@ -261,11 +266,11 @@ export function createScene(container, facility, onSelect, options = {}) {
   sign('A / B POWER', 'REDUNDANT FEEDS / DIAGRAM', -13.9, 3.5, -10.21, 3, .65, 0, '#e4bf7d');
 
   // Control room: glazing, mullions, monitor wall, workstations and task chairs.
-  box(mat.dark, 9.9, .09, -.5, 11.6, .08, 15);
+  box(mat.carpet, 9.9, .09, -.5, 11.6, .08, 15);
   for (let x = 4.2; x < 15.8; x += .9) box(mat.seam, x, .14, -.5, .012, .01, 15);
   box(mat.rail, 4.15, .22, -.6, .12, .3, 15.3);
   box(mat.rail, 4.15, 3.4, -.6, .11, .13, 15.3);
-  const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xc7d1c7, metalness: .05, roughness: .1, transparent: true, opacity: .1, side: THREE.DoubleSide, depthWrite: false });
+  const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xd0e2f2, metalness: .05, roughness: .1, transparent: true, opacity: .1, side: THREE.DoubleSide, depthWrite: false });
   for (let z = -7.2; z < 6.6; z += 2.3) {
     // One open doorway in the partition.
     if (z > 3) continue;
@@ -284,7 +289,7 @@ export function createScene(container, facility, onSelect, options = {}) {
   box(mat.rail, 9.4, 1.98, -7.49, 9.6, .035, .035);
   for (let row = 0; row < 2; row++) for (let col = 0; col < 3; col++) {
     const x = 6.2 + col * 3.1, z = -3.8 + row * 4;
-    box(mat.blade, x, 1.04, z, 2.6, .11, 1.2);
+    box(mat.desk, x, 1.04, z, 2.6, .11, 1.2);
     box(mat.dark, x, .95, z + .57, 2.65, .19, .07);
     box(mat.dark, x - 1.03, .53, z, .13, 1, .85); box(mat.dark, x + 1.03, .53, z, .13, 1, .85);
     for (const dx of [-.58, .58]) {
@@ -292,10 +297,10 @@ export function createScene(container, facility, onSelect, options = {}) {
       box(mat.rail, x + dx, 1.3, z - .3, .06, .35, .06);
       box(mat.dark, x + dx, 1.12, z - .3, .4, .04, .28);
       const consoleTexture=canvasTexture(512,292,(c,w,h)=>{
-        c.fillStyle='#182220';c.fillRect(0,0,w,h);c.fillStyle=['#86bc9a','#d0ba89','#9ebdca'][(row+col)%3];
+        c.fillStyle='#111b2b';c.fillRect(0,0,w,h);c.fillStyle=['#93c6ff','#e1bd7d','#d6e5f5'][(row+col)%3];
         c.font='22px Consolas';c.fillText(['FACILITY WATCH','SHIFT LOG','NETWORK MAP'][(row+col)%3],20,35);
-        c.strokeStyle='#52695e';c.lineWidth=2;
-        for(let n=0;n<6;n++){c.fillStyle='#83998e';c.fillRect(20,65+n*30,100,7);c.fillStyle=n===col?'#d0ba89':'#6fa98b';c.fillRect(190,65+n*30,100+(n*37+col*29)%180,9);}
+        c.strokeStyle='#354c69';c.lineWidth=2;
+        for(let n=0;n<6;n++){c.fillStyle='#8297b4';c.fillRect(20,65+n*30,100,7);c.fillStyle=n===col?'#d0ba89':'#72a9eb';c.fillRect(190,65+n*30,100+(n*37+col*29)%180,9);}
       });
       const screen = new THREE.Mesh(new THREE.PlaneGeometry(.98, .56), new THREE.MeshBasicMaterial({map:consoleTexture,toneMapped:false}));
       screen.position.set(x + dx, 1.67, z - .254); scene.add(screen);
@@ -317,12 +322,13 @@ export function createScene(container, facility, onSelect, options = {}) {
   box(mat.light, 9.8, .16, 7.14, 10.5, .025, .04);
   box(mat.light, 9.8, 4.15, -5.5, 8, .035, .07);
   box(mat.light, 9.8, 4.15, 3.5, 8, .035, .07);
-  // Ceiling baffles, warm timber consoles and acoustic wall treatment establish an occupied workplace.
-  const wood=new THREE.MeshStandardMaterial({color:0x82715a,roughness:.8,metalness:0});
+  // Ceiling fixtures, warm timber consoles and acoustic wall treatment establish an occupied workplace.
+  const wood=new THREE.MeshStandardMaterial({color:0xa78664,roughness:.8,metalness:0});
   for(let row=0;row<2;row++)for(let col=0;col<3;col++)box(wood,6.2+col*3.1,1.105,-3.8+row*4,2.6,.035,1.2);
   for(let k=0;k<11;k++)box(mat.dark,4.5+k,3.3,-10.15,.035,1.8,.15);
   for(const z of [-5.5,3.5]){
     box(mat.rail,9.8,4.21,z,8.2,.11,.24);
+    box(mat.light,9.8,4.13,z,7.9,.035,.2);
     for(let n=0;n<12;n++)box(mat.dark,6.05+n*.68,4.12,z,.035,.13,.28);
   }
 
@@ -348,10 +354,11 @@ export function createScene(container, facility, onSelect, options = {}) {
   const CLIP = { hall: [HALL_WALL, CEILING], noc: [new THREE.Plane(V(1, 0, 0), -4.12), NO_CLIP], none: [NO_CLIP, NO_CLIP_2] };
   let interiors = null, targetHighlight = null, selectHighlight = null, targetPin = null, drawPin = null, pinKey = '';
   const extraHighlights = [];
-  const campusFog = new THREE.Fog(0x0b111b, 85, 230);
+  const campusFog = new THREE.Fog(0x606e80, 115, 270);
   if (options.worldMode) {
     for (const child of [...scene.children]) if (!child.isDirectionalLight && !child.isHemisphereLight) originalRoom.add(child);
     scene.add(originalRoom);
+    scene.add(controlLight, taskLight);
     const targetId = options.getState?.().request.rackId;
     const asset = facility.assets.find(a => a.id === targetId);
     if(asset) {
@@ -364,12 +371,12 @@ export function createScene(container, facility, onSelect, options = {}) {
     camera.far = 320; camera.updateProjectionMatrix();
     // The original room holds both spaces behind a glass partition at x = 4.15. In the world they are
     // separate buildings: each view clips away the other side and shows a solid boundary wall instead.
-    const wallMat = new THREE.MeshStandardMaterial({ color: 0x777e76, metalness: .15, roughness: .72 });
+    const wallMat = new THREE.MeshStandardMaterial({ color: 0xb6bbc3, metalness: .15, roughness: .72 });
     const makeWall = (x, signX, rot, text, sub) => {
       const g = new THREE.Group(), w = new THREE.Mesh(boxGeo, wallMat); w.scale.set(.1, 4.3, 21); w.position.set(x, 2.15, 0); w.receiveShadow = true; g.add(w);
       const s = new THREE.Mesh(new THREE.PlaneGeometry(3.6, .9), new THREE.MeshBasicMaterial({ map: labelTexture(text, sub, '#8af0d4'), toneMapped: false }));
       s.position.set(signX, 2.9, 4.2); s.rotation.y = rot; g.add(s);
-      const door = new THREE.Mesh(boxGeo, new THREE.MeshBasicMaterial({ color: 0x2f6f66, toneMapped: false })); door.scale.set(.02, 2.3, 1.6); door.position.set(signX, 1.15, 6.4); g.add(door);
+      const door = new THREE.Mesh(boxGeo, new THREE.MeshBasicMaterial({ color: 0x475a72, toneMapped: false })); door.scale.set(.02, 2.3, 1.6); door.position.set(signX, 1.15, 6.4); g.add(door);
       originalRoom.add(g); return g;
     };
     separation.hall = makeWall(4.07, 4.0, -Math.PI / 2, 'LINK → NOC', '연결 통로 · 관제동 (별도 건물)');
@@ -390,7 +397,7 @@ export function createScene(container, facility, onSelect, options = {}) {
     // Rack visibility: x-ray outlines drawn on top (depthTest off) for the request rack and the selection,
     // a floating pin above the request rack, and larger invisible pick volumes for every rack.
     const xray = color => { const m = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.42, 3.2, 1.55)), new THREE.LineBasicMaterial({ color, depthTest: false, transparent: true, opacity: .95 })); m.renderOrder = 20; originalRoom.add(m); return m; };
-    targetHighlight = xray(0xf3c37b); selectHighlight = xray(0x83ffe4);
+    targetHighlight = xray(0xf3c37b); selectHighlight = xray(0x88c9ff);
     // Release polish: a job split over several servers outlines every rack of its plan / allocation, not only the first.
     for (let i = 0; i < 3; i++) { const m = xray(0xf3c37b); m.material.opacity = .7; m.visible = false; extraHighlights.push(m); }
     const pinCanvas = document.createElement('canvas'); pinCanvas.width = 512; pinCanvas.height = 160;
@@ -404,7 +411,7 @@ export function createScene(container, facility, onSelect, options = {}) {
     for (const id of ['A-01', 'B-01', 'C-01', 'D-01']) { const a = facility.assets.find(x => x.id === id); if (!a) continue; const pr = new THREE.Mesh(boxGeo, new THREE.MeshBasicMaterial({ visible: false })); pr.scale.set(1.5, 3.25, 1.6); pr.position.set(a.x, 1.66, a.z); pr.userData.assetId = a.id; originalRoom.add(pr); selectable.push(pr); }
     // Colleagues at four other consoles: abstract silhouettes, so the room reads as staffed.
     const seats = [[6.2, -3.8], [9.3, -3.8], [12.4, -3.8], [6.2, .2]];
-    const personMat = new THREE.MeshStandardMaterial({ color: 0x46554d, roughness: .85, metalness: .1 });
+    const personMat = new THREE.MeshStandardMaterial({ color: 0x405575, roughness: .85, metalness: .1 });
     const bodies = new THREE.InstancedMesh(new THREE.CapsuleGeometry(.22, .45, 4, 10), personMat, seats.length), heads = new THREE.InstancedMesh(new THREE.SphereGeometry(.14, 14, 10), new THREE.MeshStandardMaterial({color:0xb89375,roughness:.9}), seats.length);
     seats.forEach(([x, z], i) => { bodies.setMatrixAt(i, new THREE.Matrix4().makeTranslation(x, 1.08, z + 1.08)); heads.setMatrixAt(i, new THREE.Matrix4().makeTranslation(x, 1.6, z + 1.0)); });
     bodies.castShadow = heads.castShadow = true; originalRoom.add(bodies, heads);
@@ -417,7 +424,7 @@ export function createScene(container, facility, onSelect, options = {}) {
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   const ao = new SSAOPass(scene, camera, 1, 1); ao.kernelRadius = 8; ao.minDistance = .001; ao.maxDistance = .06; composer.addPass(ao);
-  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), .2, .45, 1.05); composer.addPass(bloom);
+  const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), .12, .3, 1.15); composer.addPass(bloom);
   composer.addPass(new OutputPass());
   const fxaa = new ShaderPass(FXAAShader); composer.addPass(fxaa);
 
@@ -487,13 +494,13 @@ export function createScene(container, facility, onSelect, options = {}) {
     ctx.strokeStyle = '#1c3749'; ctx.lineWidth = 2;
     for (let x = 0; x < w; x += 80) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
     for (let y = 0; y < h; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-    ctx.fillStyle = '#9ee9e4'; ctx.font = '36px Consolas'; ctx.fillText('ULSAN / LIVE OPERATIONS', 50, 66);
+    ctx.fillStyle = '#bcdcff'; ctx.font = '36px Consolas'; ctx.fillText('ULSAN / LIVE OPERATIONS', 50, 66);
     ctx.fillStyle = '#7996ac'; ctx.font = '20px Consolas'; ctx.fillText('SIMULATED TELEMETRY   /   PROTOTYPE 001', 53, 108);
     ctx.fillStyle = t.faults ? '#ff667c' : '#6de5c4'; ctx.font = '52px Consolas'; ctx.fillText(t.faults ? `INCIDENTS / ${t.faults}` : t.awaiting ? 'VERIFICATION REQUIRED' : 'SYSTEMS NOMINAL', 1050, 72);
     const labels = ['GPU ONLINE', 'POWER / kW', 'INLET / C'];
     [t.gpu, t.power.toFixed(1), t.temp.toFixed(1)].forEach((v, i) => {
       ctx.fillStyle = '#759ab4'; ctx.font = '22px Consolas'; ctx.fillText(labels[i], 60 + i * 320, 185);
-      ctx.fillStyle = '#b9e5eb'; ctx.font = '66px Consolas'; ctx.fillText(String(v), 60 + i * 320, 265);
+      ctx.fillStyle = '#d6e8ff'; ctx.font = '66px Consolas'; ctx.fillText(String(v), 60 + i * 320, 265);
     });
     facility.assets.slice(0, 24).forEach((a, i) => {
       const x = 1090 + (i % 6) * 145, y = 170 + Math.floor(i / 6) * 120;
@@ -501,7 +508,7 @@ export function createScene(container, facility, onSelect, options = {}) {
       ctx.fillStyle = '#b2dbeb'; ctx.font = '22px Consolas'; ctx.fillText(a.id, x + 18, y + 43);
     });
     for (let line = 0; line < 3; line++) {
-      ctx.strokeStyle = ['#64d9c9', '#89a1e8', '#e1b96a'][line]; ctx.lineWidth = 3; ctx.beginPath();
+      ctx.strokeStyle = ['#6fbaff', '#a6b5ed', '#e1b96a'][line]; ctx.lineWidth = 3; ctx.beginPath();
       for (let x = 50; x < 965; x += 8) {
         const y = 410 + line * 105 + Math.sin(x * .015 + line + facility.elapsed * .15) * 18 + Math.sin(x * .051 + line) * 9;
         if (x === 50) ctx.moveTo(x, y); else ctx.lineTo(x, y);
@@ -511,7 +518,7 @@ export function createScene(container, facility, onSelect, options = {}) {
     if (options.getState) {
       const request = options.getState().request;
       ctx.fillStyle = '#071a29'; ctx.fillRect(40, 295, 950, 58);
-      ctx.fillStyle = '#a0e4d4'; ctx.font = '25px Consolas';
+      ctx.fillStyle = '#bfdcff'; ctx.font = '25px Consolas';
       ctx.fillText(`${request.id} / ${request.rackId} / ${request.phase.toUpperCase()} / ${request.progress}%   AUX COOLING ${({on:'ON',off:'OFF',warn:'WARN'})[options.getState().ops?.cooling.mode] || '-'}`, 55, 333);
     }
     const event = facility.events[0]; ctx.fillText(`${Math.floor(event.time)}s / ${event.text.replace(/[^\x00-\x7F]/g, '').slice(0, 75)}`, 1050, 735);
@@ -526,13 +533,13 @@ export function createScene(container, facility, onSelect, options = {}) {
       c.font = '22px Consolas, monospace'; c.fillStyle = '#7fa3bb';
       if (side === 'left') {
         c.fillText(`MY INBOX / ${open} OPEN`, 22, 44);
-        c.fillStyle = r.phase === 'new' ? '#f3c37b' : ['fault','repairing'].includes(r.phase) ? '#ff8a9a' : '#b9f0e0'; c.font = '40px Consolas, monospace'; c.fillText(r.id, 22, 110);
+        c.fillStyle = r.phase === 'new' ? '#f3c37b' : ['fault','repairing'].includes(r.phase) ? '#ff8a9a' : '#d5e7ff'; c.font = '40px Consolas, monospace'; c.fillText(r.id, 22, 110);
         c.font = '26px Consolas, monospace'; c.fillStyle = '#c8dbe7'; c.fillText(`${r.customerId} / ${r.rackId}`, 22, 156); c.fillText(`${r.phase.toUpperCase()} · ${r.progress}%`, 22, 200);
         c.fillStyle = '#1f3a4a'; c.fillRect(22, 232, 468, 16); c.fillStyle = '#6fe7d2'; c.fillRect(22, 232, 468 * r.progress / 100, 16);
       } else {
         c.fillText('FACILITY WATCH', 22, 44); c.font = '27px Consolas, monospace';
         const hw = ['hw_fault', 'hw_repair', 'migration'].includes(r.stage), net = r.stage === 'net_fault';
-        const rows = [['ENGINE GPU', gpuText, '#b9f0e0'], ['SERVER', hw ? (r.stage === 'hw_fault' ? 'FAULT' : 'REPAIR') : 'OK', hw ? '#ff8a9a' : '#b9f0e0'], ['NETWORK', net ? 'DEGRADED' : 'OK', net ? '#ff8a9a' : '#b9f0e0'], ['AUX COOLING', cool === 'on' ? 'ON' : cool === 'warn' ? 'WARN' : 'OFF', cool === 'on' ? '#6fe7d2' : cool === 'warn' ? '#ffad5c' : '#8796a3']];
+        const rows = [['ENGINE GPU', gpuText, '#d5e7ff'], ['SERVER', hw ? (r.stage === 'hw_fault' ? 'FAULT' : 'REPAIR') : 'OK', hw ? '#ff8a9a' : '#d5e7ff'], ['NETWORK', net ? 'DEGRADED' : 'OK', net ? '#ff8a9a' : '#d5e7ff'], ['AUX COOLING', cool === 'on' ? 'ON' : cool === 'warn' ? 'WARN' : 'OFF', cool === 'on' ? '#6fe7d2' : cool === 'warn' ? '#ffad5c' : '#8796a3']];
         rows.forEach(([k, v, col], i) => { c.fillStyle = '#9fb6c6'; c.fillText(k, 22, 100 + i * 48); c.fillStyle = col; c.fillText(v, 300, 100 + i * 48); });
       }
       texture.needsUpdate = true;
@@ -583,14 +590,16 @@ export function createScene(container, facility, onSelect, options = {}) {
     for (const a of facility.assets) {
       const v = visuals.get(a.id), color = C[a.state], bad = a.state === 'fault', fixing = a.state === 'repairing';
       v.strip.material.color.setHex(color); v.ring.visible = a.id === facility.selectedId;
-      v.halo.color.setHex(color); v.halo.intensity = bad ? 3 + Math.sin(visualElapsed * 6) : fixing ? 1.5 + Math.sin(visualElapsed * 4)*.5 : .08;
+      v.halo.color.setHex(color); v.halo.intensity = bad ? 3 + Math.sin(visualElapsed * 6) : fixing ? 1.5 + Math.sin(visualElapsed * 4)*.5 : 0;
       v.strip.material.color.multiplyScalar(bad ? .7 + Math.sin(visualElapsed * 6) * .25 : 1);
       v.netMat.color.setHex((bad || fixing) && a.fault === 'network' ? C[a.state] : 0x497caa);
       v.pwrMat.color.setHex((bad || fixing) && a.fault === 'power' ? C[a.state] : 0xc29d5c);
     }
     const ledState = facility.assets.map(a => a.state + a.fault).join('|');
     if (ledState !== lastLedState) {
-      facility.assets.slice(0, 24).forEach((a, index) => { for (let i = 0; i < 20; i++) leds.setColorAt(index * 20 + i, new THREE.Color(readings(a).power === 0 ? 0x16232b : C[a.state])); });
+      // Blue identification pixels and white activity pixels in healthy equipment; abnormal colours still
+      // follow the engine's state. The separate status indicator retains normal green.
+      facility.assets.slice(0, 24).forEach((a, index) => { for (let i = 0; i < 20; i++) leds.setColorAt(index * 20 + i, new THREE.Color(readings(a).power === 0 ? 0x16232b : a.state === 'normal' ? (i % 2 ? 0xc5ddff : 0x62aaff) : C[a.state])); });
       leds.instanceColor.needsUpdate = true; lastLedState = ledState;
     }
     for (const p of particles) {
@@ -613,6 +622,8 @@ export function createScene(container, facility, onSelect, options = {}) {
       webgl: gl.getParameter(gl.VERSION), width: renderer.domElement.width, height: renderer.domElement.height, dpr: renderer.getPixelRatio(),
       calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures,
       camera: camera.position.toArray(), target: controls.target.toArray(), contextLost, location,
+      illumination: { ambient: ambient.intensity, key: sun.intensity, fill: fill.intensity,
+        task: [controlLight, taskLight].map(l => ({ color: l.color.getHexString(), intensity: l.intensity, position: l.position.toArray() })) },
       quality: 'Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2',
       layers: { network: netLayer.visible, cooling: coolLayer.visible, power: powerLayer.visible },
       nocView, clip: renderer.clippingPlanes.filter(p => p.constant < 1e5).map(p => ({ normal: p.normal.toArray(), constant: p.constant })), clipSlots: renderer.clippingPlanes.length, fog: !!scene.fog, cinematic: !!cinematic };
@@ -647,6 +658,19 @@ export function createScene(container, facility, onSelect, options = {}) {
     interiors.root.visible = next === 'room'; if (next === 'room') interiors.show(currentRoom);
     separation.hall.visible = next === 'hall'; separation.noc.visible = next === 'noc';
     scene.fog = next === 'campus' ? campusFog : null;
+    lightSpace(next);
+  }
+  function lightSpace(space) {
+    const outdoors = space === 'campus', map = space === 'world';
+    ambient.color.setHex(outdoors ? 0xe6efff : 0xf3f6ff);
+    ambient.groundColor.setHex(0x353841); ambient.intensity = map ? 1.1 : outdoors ? 1.55 : 1.15;
+    sun.color.setHex(outdoors ? 0xfff1df : 0xffffff); sun.intensity = map ? 2 : outdoors ? 3.2 : 2.5;
+    fill.color.setHex(0xe5eeff); fill.intensity = map ? .65 : outdoors ? .9 : .7;
+    controlLight.intensity = map || outdoors ? 0 : space === 'noc' ? 55 : space === 'room' ? 40 : 70;
+    taskLight.intensity = map || outdoors ? 0 : space === 'room' ? 35 : 50;
+    if (space === 'noc') { controlLight.position.set(8,3.85,-5.5); taskLight.position.set(11,3.85,3.5); }
+    else if (space === 'room') { controlLight.position.set(-3.5,3.85,-2.8); taskLight.position.set(4.5,3.85,-1.8); }
+    else { controlLight.position.set(-8,4.15,-4.25); taskLight.position.set(-5,4.15,2.25); }
   }
   let currentRoom = 'COOLING', ceilingShown = false;
   function setLocation(next, immediate = false, view = nocView, room = currentRoom) {
@@ -678,14 +702,14 @@ export function createScene(container, facility, onSelect, options = {}) {
   // chose (not yet started) blinks gold; slots of a running job pulse; a FAULT server shows red. Display only.
   const slotPlates = new Map(), slotGeo = new THREE.BoxGeometry(.16, .045, .025), SLOT_HEX = { free: 0x31614b, fault: 0xff455c, planned: 0xffcf6e };
   const gpuChassis=new THREE.BoxGeometry(1.02,.39,.6),gpuFace=new THREE.PlaneGeometry(.97,.35);
-  const chassisMat=new THREE.MeshStandardMaterial({color:0x656c66,metalness:.65,roughness:.4});
+  const chassisMat=new THREE.MeshStandardMaterial({color:0x667383,metalness:.65,roughness:.4});
   const gpuEdges=new THREE.EdgesGeometry(gpuChassis);
   const gpuFaces=Array.from({length:4},(_,i)=>new THREE.MeshStandardMaterial({metalness:.55,roughness:.5,map:canvasTexture(768,256,(c,w,h)=>{
-    c.fillStyle='#575e59';c.fillRect(0,0,w,h);c.strokeStyle='#a8afa5';c.lineWidth=4;c.strokeRect(3,3,w-6,h-6);
-    for(let x=185;x<610;x+=17)for(let y=28;y<225;y+=22){c.fillStyle='#1b211e';c.fillRect(x,y,10,11);}
-    c.fillStyle='#d1d6c9';c.font='bold 47px Consolas';c.fillText(`GPU ${String(i+1).padStart(2,'0')}`,20,72);
-    c.font='23px Consolas';c.fillStyle='#b7c6b8';c.fillText('COMPUTE',20,112);
-    for(const x of [12,747])for(const y of [16,237]){c.fillStyle='#212622';c.fillRect(x,y,7,7);}
+    c.fillStyle='#515e71';c.fillRect(0,0,w,h);c.strokeStyle='#aebed2';c.lineWidth=4;c.strokeRect(3,3,w-6,h-6);
+    for(let x=185;x<610;x+=17)for(let y=28;y<225;y+=22){c.fillStyle='#171e29';c.fillRect(x,y,10,11);}
+    c.fillStyle='#e5edfa';c.font='bold 47px Consolas';c.fillText(`GPU ${String(i+1).padStart(2,'0')}`,20,72);
+    c.font='23px Consolas';c.fillStyle='#b7c9e2';c.fillText('COMPUTE',20,112);
+    for(const x of [12,747])for(const y of [16,237]){c.fillStyle='#232b36';c.fillRect(x,y,7,7);}
   })}));
   let slotStates = {};
   function ensureSlots(servers) {
@@ -754,6 +778,7 @@ export function createScene(container, facility, onSelect, options = {}) {
     previewCamera.updateProjectionMatrix();
     try {
       groups.forEach(g=>g.visible=false);originalRoom.visible=separation.hall.visible=true;
+      lightSpace('hall');
       renderer.clippingPlanes=focusRack?[PREVIEW_FRONT,CLIP.hall[1]]:CLIP.hall;scene.fog=null;
       const previewGame={...game,focus:request?.id,requests:game.requests.map(r=>r.id===request?.id?{...r,selection:{...r.selection,slices:parts??[]}}:r)};
       updateEngineSlots(previewGame);
@@ -769,6 +794,7 @@ export function createScene(container, facility, onSelect, options = {}) {
       groups.forEach((g,i)=>{g.visible=saved[i].visible;g.position.copy(saved[i].position);});
       renderer.clippingPlanes=clip;scene.fog=fog;renderer.setViewport(vp);renderer.setScissor(scissor);renderer.setScissorTest(scissorTest);
       updateEngineSlots(game);
+      lightSpace(location);
     }
   }
   return { renderer, animate, view, focus, snapshot, beginGpuTimer, endGpuTimer, pollGpuTimer, projectAsset, setLocation, playCinematic, stopCinematic, renderRackPreview,

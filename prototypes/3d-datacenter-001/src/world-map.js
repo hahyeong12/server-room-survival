@@ -29,10 +29,10 @@ const CLUSTER_OFFSET = { 'us-west': [1.6, 1.3, -1.9], 'us-east': [-1.4, 1.3, -2.
 export function createWorldMap() {
   const group = new THREE.Group(), pickables = [], markers = {};
   const clip = [new THREE.Plane(V(-1, 0, 0), HALF_WIDTH), new THREE.Plane(V(1, 0, 0), HALF_WIDTH)];
-  const base = new THREE.Mesh(new THREE.BoxGeometry(HALF_WIDTH * 2 + 1.4, .5, Z_BOTTOM - Z_TOP + 1.6), new THREE.MeshStandardMaterial({ color: 0x1f2d30, roughness: .8, metalness: .25 }));
+  const base = new THREE.Mesh(new THREE.BoxGeometry(HALF_WIDTH * 2 + 1.4, .5, Z_BOTTOM - Z_TOP + 1.6), new THREE.MeshStandardMaterial({ color: 0x081e38, roughness: .8, metalness: .25 }));
   base.position.set(0, -.3, (Z_TOP + Z_BOTTOM) / 2); base.receiveShadow = true; group.add(base);
-  const landMaterial = new THREE.MeshStandardMaterial({ color: 0x53665d, metalness: .2, roughness: .74, clippingPlanes: clip });
-  const coastMaterial = new THREE.LineBasicMaterial({ color: 0x91a99b, transparent: true, opacity: .6, clippingPlanes: clip });
+  const landMaterial = new THREE.MeshStandardMaterial({ color: 0x648773, metalness: .2, roughness: .74, clippingPlanes: clip });
+  const coastMaterial = new THREE.LineBasicMaterial({ color: 0xa6bcaa, transparent: true, opacity: .6, clippingPlanes: clip });
   const land = JSON.parse(landSource);
   for (const feature of land.features) {
     const polygons = feature.geometry.type === 'MultiPolygon' ? feature.geometry.coordinates : [feature.geometry.coordinates];
@@ -47,7 +47,7 @@ export function createWorldMap() {
       }
     }
   }
-  const gridMat = new THREE.LineBasicMaterial({ color: 0x223a4b, transparent: true, opacity: .55 });
+  const gridMat = new THREE.LineBasicMaterial({ color: 0x315276, transparent: true, opacity: .55 });
   for (let k = -5; k <= 5; k++) { const x = k * 30 * SCALE; group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(x, .015, Z_TOP), V(x, .015, Z_BOTTOM)]), gridMat)); }
   for (let lat = -40; lat <= 80; lat += 30) { const z = -lat * SCALE; group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([V(-HALF_WIDTH, .015, z), V(HALF_WIDTH, .015, z)]), gridMat)); }
 
@@ -61,7 +61,7 @@ export function createWorldMap() {
     const path=new THREE.CatmullRomCurve3(pts.map((p,i)=>p.clone().add(V(0,Math.sin(i/Math.max(1,pts.length-1)*Math.PI)*.65,0))));
     const sample=path.getPoints(20);for(let i=1;i<sample.length;i++)arcPoints.push(sample[i-1],sample[i]);
   }
-  group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(arcPoints),new THREE.LineBasicMaterial({color:0x72939a,transparent:true,opacity:.18,clippingPlanes:clip})));
+  group.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(arcPoints),new THREE.LineBasicMaterial({color:0x719ec9,transparent:true,opacity:.18,clippingPlanes:clip})));
   const nodeGeo = new THREE.SphereGeometry(.07, 8, 6), nodeMat = new THREE.MeshBasicMaterial({ color: 0x4f7890, toneMapped: false });
   for (const link of BACKGROUND_LINKS) for (const end of [link.path[0], link.path.at(-1)]) { const n = new THREE.Mesh(nodeGeo, nodeMat); n.position.set(...toMap(end[0], end[1], .24)); group.add(n); }
 
