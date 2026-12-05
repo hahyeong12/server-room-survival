@@ -31,8 +31,9 @@ export function createWorldMap() {
   const clip = [new THREE.Plane(V(-1, 0, 0), HALF_WIDTH), new THREE.Plane(V(1, 0, 0), HALF_WIDTH)];
   const base = new THREE.Mesh(new THREE.BoxGeometry(HALF_WIDTH * 2 + 1.4, .5, Z_BOTTOM - Z_TOP + 1.6), new THREE.MeshStandardMaterial({ color: 0x081e38, roughness: .8, metalness: .25 }));
   base.position.set(0, -.3, (Z_TOP + Z_BOTTOM) / 2); base.receiveShadow = true; group.add(base);
-  const landMaterial = new THREE.MeshStandardMaterial({ color: 0x648773, metalness: .2, roughness: .74, clippingPlanes: clip });
-  const coastMaterial = new THREE.LineBasicMaterial({ color: 0xa6bcaa, transparent: true, opacity: .6, clippingPlanes: clip });
+  // Natural dry-land tone on a deep sea: the map must not read as one green wash.
+  const landMaterial = new THREE.MeshStandardMaterial({ color: 0x6d6857, metalness: .08, roughness: .86, clippingPlanes: clip });
+  const coastMaterial = new THREE.LineBasicMaterial({ color: 0xb9b29c, transparent: true, opacity: .6, clippingPlanes: clip });
   const land = JSON.parse(landSource);
   for (const feature of land.features) {
     const polygons = feature.geometry.type === 'MultiPolygon' ? feature.geometry.coordinates : [feature.geometry.coordinates];

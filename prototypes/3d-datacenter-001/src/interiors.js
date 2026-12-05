@@ -50,10 +50,21 @@ export function createInteriors() {
     list.forEach(([x, y, z, sx, sy, sz, rx = 0, ry = 0, rz = 0], i) => mesh.setMatrixAt(i, new THREE.Matrix4().compose(V(x, y, z), Q.clone().setFromEuler(E.set(rx, ry, rz)), V(sx, sy, sz))));
     mesh.castShadow = mesh.receiveShadow = true; g.add(mesh); return mesh;
   }
-  function shell(g) {
-    box(g, mat.slab, 0, -.3, 0, 15, .5, 11); box(g, mat.floor, 0, -.02, 0, 14.6, .06, 10.6);
+  // Each plant room keeps its own floor and wall finish (sealed concrete, raised floor, painted block) with a
+  // dark base band, so the rooms are not one white box and pale metal equipment separates from the walls.
+  const LOOK = {
+    COOLING: { floor: 0x666b71, wall: 0xa3a9b0, base: 0x454b53 },
+    POWER: { floor: 0x63666b, wall: 0xaeafb2, base: 0x4c5056 },
+    UPS: { floor: 0x606469, wall: 0xa8adb4, base: 0x464b52 },
+    NETWORK: { floor: 0x5e646c, wall: 0xa6abb2, base: 0x343941 },
+  };
+  function shell(g, id) {
+    const look = LOOK[id], floor = mat.floor.clone(), wall = mat.wall.clone(), base = mat.dark.clone();
+    floor.color.setHex(look.floor); wall.color.setHex(look.wall); base.color.setHex(look.base); base.metalness = .2; base.roughness = .7;
+    box(g, mat.slab, 0, -.3, 0, 15, .5, 11); box(g, floor, 0, -.02, 0, 14.6, .06, 10.6);
     for (let x = -7; x <= 7; x += 1) box(g, mat.slab, x, .015, 0, .012, .01, 10.6);
-    box(g, mat.wall, 0, 2, -5.3, 14.6, 4, .15); box(g, mat.wall, -7.3, 2, 0, .15, 4, 10.6);
+    box(g, wall, 0, 2, -5.3, 14.6, 4, .15); box(g, wall, -7.3, 2, 0, .15, 4, 10.6);
+    box(g, base, 0, .45, -5.215, 14.6, .9, .02); box(g, base, -7.215, .45, 0, .02, .9, 10.6);
     const luminaire=new THREE.MeshBasicMaterial({color:0xf4f7ff,toneMapped:false});
     inst(g,boxGeo,mat.metal,[-4.8,0,4.8].map(x=>[x,4.0,-4.6,3.5,.1,.25]));
     inst(g,boxGeo,luminaire,[-4.8,0,4.8].map(x=>[x,3.94,-4.6,3.3,.025,.18]));
@@ -71,7 +82,7 @@ export function createInteriors() {
   }
 
   // ---- Cooling pump room ----
-  { const g = new THREE.Group(); shell(g); rooms.COOLING = g;
+  { const g = new THREE.Group(); shell(g, 'COOLING'); rooms.COOLING = g;
     for (const [i, z] of [[0, 1.4], [1, -1.4], [2, 3.9]]) {
       box(g, mat.dark, -3.5, .2, z, 3, .3, 1.4);
       const motor = new THREE.Mesh(new THREE.CylinderGeometry(.45, .45, 1.3, 24), mat.blue); motor.rotation.z = Math.PI / 2; motor.position.set(-4.3, .85, z); motor.castShadow = true; g.add(motor);
@@ -129,7 +140,7 @@ export function createInteriors() {
     anim.cooling.display = display(g, -3.4, 2.5, -5.15, 4.4, 2.2);
   }
   // ---- Power distribution room ----
-  { const g = new THREE.Group(); shell(g); rooms.POWER = g; anim.power.leds = [];
+  { const g = new THREE.Group(); shell(g, 'POWER'); rooms.POWER = g; anim.power.leds = [];
     for (let k = 0; k < 8; k++) { const x = -5.4 + k * 1.15; box(g, mat.cabinet, x, 1.1, -4.4, 1.05, 2.2, 1.1); box(g, mat.dark, x, 1.5, -3.84, .6, .35, .02);
       const led = new THREE.Mesh(boxGeo, new THREE.MeshBasicMaterial({ color: 0x6fe7d2, toneMapped: false })); led.position.set(x + .3, 1.9, -3.83); led.scale.set(.12, .12, .02); g.add(led); anim.power.leds.push(led); }
     box(g, mat.dark, -5.4, .9, 1.5, 2, 1.8, 2.4); for (let f = 0; f < 9; f++) box(g, mat.metal, -6.45, .9, .5 + f * .25, .06, 1.6, .12);
@@ -140,7 +151,7 @@ export function createInteriors() {
     anim.power.display = display(g, 2.8, 1.6, -5.15, 4, 2);
   }
   // ---- UPS / battery room ----
-  { const g = new THREE.Group(); shell(g); rooms.UPS = g; anim.ups.bars = [];
+  { const g = new THREE.Group(); shell(g, 'UPS'); rooms.UPS = g; anim.ups.bars = [];
     for (let row = 0; row < 3; row++) for (let k = 0; k < 6; k++) { const x = -4.2 + k * 1, z = -2.6 + row * 2.2; box(g, mat.cabinet, x, .95, z, .85, 1.9, .9);
       const bar = new THREE.Mesh(boxGeo, new THREE.MeshBasicMaterial({ color: 0x6fe7d2, toneMapped: false })); bar.position.set(x, .95, z + .46); bar.scale.set(.08, 1.4, .02); g.add(bar); anim.ups.bars.push(bar); }
     sign(g, 'BATTERY STRINGS', '배터리 랙 (모식)', -1.7, 2.4, 2.3, 2.6);
@@ -149,7 +160,7 @@ export function createInteriors() {
     anim.ups.display = display(g, -3.6, 2.6, -5.15, 3.8, 1.8);
   }
   // ---- Network meet-me room ----
-  { const g = new THREE.Group(); shell(g); rooms.NETWORK = g; anim.network.ports = [];
+  { const g = new THREE.Group(); shell(g, 'NETWORK'); rooms.NETWORK = g; anim.network.ports = [];
     for (let k = 0; k < 5; k++) { const x = -4.6 + k * 1.4; box(g, mat.dark, x, 1.15, -3.2, 1, 2.3, 1);
       for (let p = 0; p < 24; p++) { const led = new THREE.Mesh(boxGeo, new THREE.MeshBasicMaterial({ color: 0x6fe7d2, toneMapped: false })); led.position.set(x - .4 + (p % 8) * .11, .8 + Math.floor(p / 8) * .45, -2.69); led.scale.set(.05, .04, .02); g.add(led); anim.network.ports.push({ led, uplink: k === 2 && p < 8 }); } }
     sign(g, 'UPLINK · HALL 01', '서버동 01 업링크 (D-06 ToR 포함)', -1.8, 2.75, -2.68, 2.6);

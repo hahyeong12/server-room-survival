@@ -17,6 +17,20 @@ body[data-route] #goal-title{color:#eceff2}
 /* A long step name used to wrap under the progress pips; the pips keep their own column. */
 .goal-top{gap:8px}#goal-step{flex:1 1 auto;min-width:0;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #goal-pips{flex:none;gap:4px}.goal-top #goal-pips i{width:9px;margin-left:0}
+/* Navigation, selection and progress use steel blue. Green stays only where it means a healthy or finished state. */
+body[data-route] .goal-top{color:#a9c8ec}
+body[data-route] #goal-pips i.done{background:#7fa6d6}
+body[data-route] :is(#stepper,.inc-stepper) li.done{color:#bcd2ec;border-color:#5b6f87}
+body[data-route] :is(#places,#context-card) button.active{background:#34465e;border-color:#91b5df;color:#eef3f9}
+body[data-route] :is(.ws-row,.inbox-tools button).active{background:#34465e;border-color:#91b5df;color:#eef3f9}
+body[data-route] .inc-tabs button.active{border-color:#9bc9ff;color:#fff}
+body[data-route] .hop.on{color:#dceaff;border-color:#7fb2ea;background:#1c3350}
+body[data-route] :is(.ws-shift,.transit-path span.link){color:#b9d8ff}
+body[data-route] .flow span.active{color:#cfe2ff}
+body[data-route] .scene-caption b{border-color:#5b6f87;color:#bcd2ec}
+body[data-route] #toast{background:#26313ef2;border-color:#8aa9cc;color:#eef3f9}
+body[data-route] .portrait.mentor{background:#2e3d52;color:#d6e6fb;border-color:#7fa6d6}
+#opening-step{color:#a9c8ec}.opening-progress i{background:#9bc9ff}
 body[data-route] #coach{background:#373b40;border-left-color:#adb6c3}
 body[data-route] .req-summary,body[data-route] .rack-card,body[data-route] .facility-card{background:#30343a;border-color:#585e66}
 body[data-route] .mission-strip{background:#25292f;border-color:#595f67}

@@ -68,9 +68,9 @@ export function createScene(container, facility, onSelect, options = {}) {
 
   const mat = {
     slab: new THREE.MeshStandardMaterial({ color: 0x42464d, metalness: .35, roughness: .55 }),
-    floor: new THREE.MeshStandardMaterial({ color: 0xb1b6bc, metalness: .18, roughness: .62 }),
+    floor: new THREE.MeshStandardMaterial({ color: 0x9ba1a9, metalness: .18, roughness: .62 }), // light-grey raised floor, a step below the walls
     seam: new THREE.MeshStandardMaterial({ color: 0x717983, roughness: .8 }),
-    wall: new THREE.MeshStandardMaterial({ color: 0xbfc3c9, metalness: .05, roughness: .85 }),
+    wall: new THREE.MeshStandardMaterial({ color: 0xb2b7be, metalness: .05, roughness: .85 }),
     dark: new THREE.MeshStandardMaterial({ color: 0x242831, metalness: .72, roughness: .38 }),
     rail: new THREE.MeshStandardMaterial({ color: 0xa3abb5, metalness: .8, roughness: .34 }),
     blade: new THREE.MeshStandardMaterial({ color: 0x555d69, metalness: .65, roughness: .44 }),
@@ -374,7 +374,7 @@ export function createScene(container, facility, onSelect, options = {}) {
     const wallMat = new THREE.MeshStandardMaterial({ color: 0xb6bbc3, metalness: .15, roughness: .72 });
     const makeWall = (x, signX, rot, text, sub) => {
       const g = new THREE.Group(), w = new THREE.Mesh(boxGeo, wallMat); w.scale.set(.1, 4.3, 21); w.position.set(x, 2.15, 0); w.receiveShadow = true; g.add(w);
-      const s = new THREE.Mesh(new THREE.PlaneGeometry(3.6, .9), new THREE.MeshBasicMaterial({ map: labelTexture(text, sub, '#8af0d4'), toneMapped: false }));
+      const s = new THREE.Mesh(new THREE.PlaneGeometry(3.6, .9), new THREE.MeshBasicMaterial({ map: labelTexture(text, sub, '#b5d7ff'), toneMapped: false }));
       s.position.set(signX, 2.9, 4.2); s.rotation.y = rot; g.add(s);
       const door = new THREE.Mesh(boxGeo, new THREE.MeshBasicMaterial({ color: 0x475a72, toneMapped: false })); door.scale.set(.02, 2.3, 1.6); door.position.set(signX, 1.15, 6.4); g.add(door);
       originalRoom.add(g); return g;
@@ -661,13 +661,15 @@ export function createScene(container, facility, onSelect, options = {}) {
     lightSpace(next);
   }
   function lightSpace(space) {
-    const outdoors = space === 'campus', map = space === 'world';
+    const outdoors = space === 'campus', map = space === 'world', plant = space === 'room';
+    // Plant rooms are enclosed and lit by their ceiling fixtures: a lower key light keeps pale floors, walls and
+    // cabinets from washing out to one white surface. The server hall keeps the brighter hall lighting.
     ambient.color.setHex(outdoors ? 0xe6efff : 0xf3f6ff);
-    ambient.groundColor.setHex(0x353841); ambient.intensity = map ? 1.1 : outdoors ? 1.55 : 1.15;
-    sun.color.setHex(outdoors ? 0xfff1df : 0xffffff); sun.intensity = map ? 2 : outdoors ? 3.2 : 2.5;
-    fill.color.setHex(0xe5eeff); fill.intensity = map ? .65 : outdoors ? .9 : .7;
-    controlLight.intensity = map || outdoors ? 0 : space === 'noc' ? 55 : space === 'room' ? 40 : 70;
-    taskLight.intensity = map || outdoors ? 0 : space === 'room' ? 35 : 50;
+    ambient.groundColor.setHex(0x353841); ambient.intensity = map ? 1.1 : outdoors ? 1.15 : plant ? .9 : 1.15;
+    sun.color.setHex(outdoors ? 0xfff1df : 0xffffff); sun.intensity = map ? 2 : outdoors ? 3.2 : plant ? 1.85 : 2.5;
+    fill.color.setHex(0xe5eeff); fill.intensity = map ? .65 : outdoors ? .9 : plant ? .55 : .7;
+    controlLight.intensity = map || outdoors ? 0 : space === 'noc' ? 55 : space === 'room' ? 30 : 70;
+    taskLight.intensity = map || outdoors ? 0 : space === 'room' ? 26 : 50;
     if (space === 'noc') { controlLight.position.set(8,3.85,-5.5); taskLight.position.set(11,3.85,3.5); }
     else if (space === 'room') { controlLight.position.set(-3.5,3.85,-2.8); taskLight.position.set(4.5,3.85,-1.8); }
     else { controlLight.position.set(-8,4.15,-4.25); taskLight.position.set(-5,4.15,2.25); }

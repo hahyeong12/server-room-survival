@@ -6,7 +6,7 @@ const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const COLORS={normal:0x68dfce,fault:0xff657d,repairing:0xf8be68,awaiting:0x89baff,request:0xf3c37b};
 export function createWorldGeometry() {
   const world=new THREE.Group(),campus=new THREE.Group(),pickables={world:[],campus:[]},markers={},buildings={},routes=[];
-  const materials={ dark:new THREE.MeshStandardMaterial({color:0x363e4b,roughness:.66,metalness:.42}), metal:new THREE.MeshStandardMaterial({color:0xb1b7c1,roughness:.45,metalness:.55}), roof:new THREE.MeshStandardMaterial({color:0x68788e,roughness:.56,metalness:.52}), road:new THREE.MeshStandardMaterial({color:0x3c424b,roughness:.95}), ground:new THREE.MeshStandardMaterial({color:0xa6a7a6,roughness:.82}), glass:new THREE.MeshStandardMaterial({color:0x628db4,roughness:.22,metalness:.7}), green:new THREE.MeshStandardMaterial({color:0x465e43,roughness:.9}), light:new THREE.MeshBasicMaterial({color:0xfff4df,toneMapped:false}), gold:new THREE.MeshBasicMaterial({color:0xc1a46e}), cyan:new THREE.MeshBasicMaterial({color:0x62dacd,toneMapped:false}) };
+  const materials={ dark:new THREE.MeshStandardMaterial({color:0x363e4b,roughness:.66,metalness:.42}), metal:new THREE.MeshStandardMaterial({color:0xb1b7c1,roughness:.45,metalness:.55}), roof:new THREE.MeshStandardMaterial({color:0x68788e,roughness:.56,metalness:.52}), road:new THREE.MeshStandardMaterial({color:0x3c424b,roughness:.95}), ground:new THREE.MeshStandardMaterial({color:0x7b7e81,roughness:.9}), glass:new THREE.MeshStandardMaterial({color:0x628db4,roughness:.22,metalness:.7}), green:new THREE.MeshStandardMaterial({color:0x465e43,roughness:.9}), light:new THREE.MeshBasicMaterial({color:0xfff4df,toneMapped:false}), gold:new THREE.MeshBasicMaterial({color:0xc1a46e}), cyan:new THREE.MeshBasicMaterial({color:0x62dacd,toneMapped:false}) };
   const geo=new THREE.BoxGeometry(1,1,1),batches=new Map();
   function box(root,mat,x,y,z,w,h,d,batched=true){
     if(batched){const key=mat.uuid;if(!batches.has(key))batches.set(key,{root,mat,items:[]});batches.get(key).items.push([x,y,z,w,h,d]);return;}
@@ -36,7 +36,8 @@ export function createWorldGeometry() {
   for(const z of[-11.3,11.3])for(const y of[.45,.9,1.35])box(campus,materials.metal,0,y,z,32,.023,.025);
   const outlines=[];
   // Facilities use painted cladding appropriate to their role, while roofs and service roads stay neutral.
-  const facade={ 'HALL-01':0xbfc5cf, NOC:0xd6caba, COOLING:0xb7c5cf, POWER:0xd0bc9c, UPS:0xb9bdc6, NETWORK:0x919fad };
+  // The compute hall is dark metal cladding; the surrounding district stays darker than the AIDC buildings.
+  const facade={ 'HALL-01':0x8f99a6, NOC:0xd6caba, COOLING:0xb7c5cf, POWER:0xd0bc9c, UPS:0xb9bdc6, NETWORK:0x919fad };
   const roofPaint={ 'HALL-01':0x717e91, NOC:0x53677f, COOLING:0x8c99a5, POWER:0x938577, UPS:0x7d8795, NETWORK:0x626c7e };
   for(const [id,f] of Object.entries(FACILITIES)){
     const w=id==='HALL-01'?8.3:id==='NOC'?6:id==='COOLING'?5.5:4.6,d=id==='HALL-01'?12:id==='NOC'?3.1:3.2,h=id==='HALL-01'?2.8:id==='NOC'?2.1:1.9;
@@ -104,9 +105,9 @@ export function createWorldGeometry() {
   // Not a site boundary, not a copy of any rendering or photo.
   const district=new THREE.Group();campus.add(district);
   const dm={ground:new THREE.MeshStandardMaterial({color:0x353e4a,roughness:.95}),sea:new THREE.MeshStandardMaterial({color:0x183e67,roughness:.35,metalness:.55}),
-    shed:new THREE.MeshStandardMaterial({color:0x858a92,roughness:.75,metalness:.35}),tank:new THREE.MeshStandardMaterial({color:0xc4c9d0,roughness:.5,metalness:.5}),
-    stack:new THREE.MeshStandardMaterial({color:0x929ba8,roughness:.6,metalness:.4}),road:new THREE.MeshStandardMaterial({color:0x3b424e,roughness:1}),
-    beacon:new THREE.MeshBasicMaterial({color:0xff5a5a,toneMapped:false})};
+    shed:new THREE.MeshStandardMaterial({color:0x5f656d,roughness:.75,metalness:.35}),tank:new THREE.MeshStandardMaterial({color:0x99a0a9,roughness:.5,metalness:.5}),
+    stack:new THREE.MeshStandardMaterial({color:0x6f7783,roughness:.6,metalness:.4}),road:new THREE.MeshStandardMaterial({color:0x3b424e,roughness:1}),
+    shedRoof:new THREE.MeshStandardMaterial({color:0x4b525b,roughness:.8,metalness:.3}),beacon:new THREE.MeshBasicMaterial({color:0xff5a5a,toneMapped:false})};
   box(district,dm.ground,-5,-1.05,0,140,.3,110);box(district,dm.sea,96,-1.2,0,92,.2,130);box(district,materials.metal,50.2,-.95,0,.6,.5,110);
   for(const z of[-17,18,40])box(district,dm.road,-5,-.88,z,140,.04,2.4);
   for(const x of[-28,24,44])box(district,dm.road,x,-.87,0,2.4,.04,110);
@@ -114,7 +115,7 @@ export function createWorldGeometry() {
   const sheds=[];
   for(const [x0,x1,z0,z1,n] of[[-68,-30,-50,-20,14],[-66,-32,22,52,12],[-20,20,22,52,10],[-20,18,-52,-22,9]])for(let i=0;i<n;i++){
     const w=3+rnd()*6,d=3+rnd()*8,h=1+rnd()*3.5;sheds.push([x0+rnd()*(x1-x0),z0+rnd()*(z1-z0),w,d,h]);}
-  for(const [x,z,w,d,h]of sheds){box(district,dm.shed,x,h/2-.85,z,w,h,d);box(district,materials.roof,x,h-.83,z,w+.1,.08,d+.1);}
+  for(const [x,z,w,d,h]of sheds){box(district,dm.shed,x,h/2-.85,z,w,h,d);box(district,dm.shedRoof,x,h-.83,z,w+.1,.08,d+.1);}
   const tanks=[];
   for(let i=0;i<3;i++)for(let j=0;j<3;j++)tanks.push([28+i*5.2,-46+j*5.2,2.1,3]);
   for(let i=0;i<4;i++)for(let j=0;j<2;j++)tanks.push([-62+i*3.8,0+j*4,1.5,2.4]);
