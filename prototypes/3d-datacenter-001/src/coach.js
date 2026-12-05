@@ -35,6 +35,10 @@ export function createCoach({ $, el, button, store, game, getScene, isBlocked, s
       case 'route': return go(t.route) || (t.then?.kind === 'campus' ? { kind: 'world', id: t.then.id.split(':')[1], label: '예: 냉각 플랜트 (다른 건물도 됩니다)' } : null);
       case 'campus-selected': return go('campus') || { kind: 'world', id: nav.facility, label: '두 번 클릭' };
       case 'world-request': { const p = focusPath(store.state); return go('world') || (p ? { kind: 'world', id: p.code, label: '요청이 온 곳' } : null); }
+      // The request already finished (its path is dark): ring the real origin country on the 3D map and also mark the
+      // always-clickable country button, so the player can tell where to click without a lit path.
+      case 'world-origin': return go('world') || { kind: 'world', id: t.code, label: `${j.request?.country ?? t.code} · 요청 #${j.request?.rid ?? ''} 출발 국가`,
+        alt: `[data-country=${t.code}]`, altLabel: `${t.code} 선택` };
       case 'racks-of-plan': return go('hall') || rack(primaryRack(r), '배정안의 서버 랙');
       case 'fault-rack': {
         const f = j.fault, target = j.verifyRacks?.[0] ?? f?.rack; if (!target) return null;
@@ -61,7 +65,9 @@ export function createCoach({ $, el, button, store, game, getScene, isBlocked, s
     if (target?.kind === 'dom') { spot = target.el; spot.classList.add('coach-spot'); tag = target.label || '';
       // Bring a target inside a scrolling panel or monitor pane into view once (no page scroll).
       if (spot !== shownSpot) { shownSpot = spot; spot.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } }
-    else if (target) ring = target;
+    else if (target) { ring = target;
+      const alt = target.alt && document.querySelector(target.alt);
+      if (alt && alt.offsetParent !== null) { spot = alt; spot.classList.add('coach-spot'); tag = target.altLabel || ''; } }
     box.hidden = false;
     box.replaceChildren();
     const head = el('div', 'coach-head'); head.append(el('span', 'portrait mentor', '선배'), el('span', 'coach-step', `선배의 안내 · ${cur.title}`)); box.append(head);

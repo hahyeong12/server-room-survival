@@ -45,7 +45,7 @@ document.querySelector('#app').innerHTML=`
 <div class="camera-help"><kbd>드래그</kbd> 회전 <kbd>우클릭</kbd> 이동 <kbd>휠</kbd> 확대 <kbd>W A S D</kbd> 이동 <kbd>F</kbd> 초점</div>
 <section id="talk" hidden aria-live="polite" aria-label="선배와의 대화"></section></section>
 <aside id="panel" aria-label="현재 목표와 작업">
-  <section class="goal-head"><div class="goal-top"><span id="goal-step"></span><span id="goal-pips" aria-hidden="true"></span></div><p id="goal-role" class="goal-role"></p><h2 id="goal-title"></h2><p id="goal-hint"></p><p id="goal-why"></p><p id="goal-where"></p></section>
+  <section class="goal-head"><div class="goal-top"><span id="goal-step"></span><span id="goal-pips" aria-hidden="true"></span></div><p id="goal-role" class="goal-role"></p><h2 id="goal-title"></h2><p id="goal-hint"></p><p id="goal-progress" hidden></p><p id="goal-why"></p><p id="goal-where"></p></section>
   <section id="coach" hidden aria-label="선배의 튜토리얼 안내" aria-live="polite"></section>
   <section id="panel-body">
     <div class="req-summary" id="req-summary"></div>
@@ -256,6 +256,10 @@ function goalHead(){
   else{const sg=storyGoal(g)||freeGoal(g);if(sg){step=sg.label;title=sg.title;hint=sg.what;why=sg.mentor?`선배: ${sg.mentor}`:'';}}
   $('goal-step').textContent=step;$('goal-title').textContent=title;$('goal-hint').textContent=hint;$('goal-why').textContent=why;$('goal-where').textContent=where;
   $('goal-why').hidden=!why;$('goal-where').hidden=!where;
+  // Tutorial: a customer job that is already over is not the same as the tutorial being over. Say both, plainly.
+  {const p=$('goal-progress'),req=j?.kind==='tutorial'&&!j.skipped&&!j.completed?j.request:null;p.hidden=!req?.closed;p.replaceChildren();
+    if(req?.closed){const rest=j.remaining||[];p.append(el('span','gp-done',`✓ 고객 업무 · 요청 #${req.rid} ${req.finished?'정상 완료':req.status} (점수·자원 반영됨)`),
+      el('span','gp-left',`남은 튜토리얼 실습 ${rest.length}개${rest.length?`: ${rest.join(' · ')}`:''}`));}}
   {const role=roleLine(g);$('goal-role').textContent=role;$('goal-role').hidden=!role;}
   $('goal-pips').replaceChildren(...pips.map(c=>{const p=el('i');p.className=c;return p;}));
   if(g?.global?.kind==='free'&&g.incident&&g.global.briefed&&!g.global.done&&!g.global.closing)$('goal-pips').append(button('교대 마무리·결과 보기',()=>send({type:'end_free_shift'}),'link',{'data-free-end':''}));
@@ -283,8 +287,10 @@ function contextCard(){
   if(route==='world'&&isGlobal(g)){root.append(siteList(state,g));return;}
   if(route==='world'){
     const chips=el('div','chip-row');for(const [id,c]of Object.entries(COUNTRIES)){const b=button(id,()=>selectCountry(id),id===nav.country?'active':'',{'data-country':id,'aria-label':`${c.name} 선택`});chips.append(b);}root.append(chips);
-    const fp=focusPath(state);root.append(el('p','card-line',fp?fp.message:g?'지금 열린 요청이 없습니다. 모든 고객 경로가 어둡습니다.':'게임을 시작하면 도착한 요청의 경로만 빛납니다.'));
-    if(nav.country&&nav.country!=='KR'){const live=activePaths(state).find(p=>p.code===nav.country);root.append(el('p','card-sub',live?`${COUNTRY_NAMES[nav.country]} · 요청 #${live.rid} 경로 점등 중`:`${COUNTRY_NAMES[nav.country]} · 지금 도착한 요청 없음`));}
+    // Tutorial request finished before its origin was looked up: say where it came from (its path stays dark).
+    const fp=focusPath(state),tr=g?.journey?.kind==='tutorial'&&g.journey.request?.closed?g.journey.request:null;
+    root.append(el('p','card-line',fp?fp.message:tr?`진행 중인 요청은 없습니다. 요청 #${tr.rid} ${tr.company}은 ${tr.finished?'정상 완료되어':'끝나'} 경로가 소등됐고, 출발 국가는 ${tr.country}(${tr.code})입니다.`:g?'지금 열린 요청이 없습니다. 모든 고객 경로가 어둡습니다.':'게임을 시작하면 도착한 요청의 경로만 빛납니다.'));
+    if(nav.country&&nav.country!=='KR'){const live=activePaths(state).find(p=>p.code===nav.country);root.append(el('p','card-sub',live?`${COUNTRY_NAMES[nav.country]} · 요청 #${live.rid} 경로 점등 중`:tr?.code===nav.country?`${COUNTRY_NAMES[nav.country]} · 요청 #${tr.rid}의 출발 국가 · ${tr.finished?'정상 완료':tr.status} (경로 소등)`:`${COUNTRY_NAMES[nav.country]} · 지금 도착한 요청 없음`));}
   }else if(route==='campus'){
     const chips=el('div','chip-row facilities');for(const [id,f]of Object.entries(FACILITIES)){const b=button(f.name,()=>selectFacility(id,'chip'),id===nav.facility?'active':'',{'data-facility':id});chips.append(b);}root.append(chips);
     root.append(facilityCard(nav.facility,state));

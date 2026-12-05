@@ -86,3 +86,8 @@ body.desk-view .plan-left .mode-list{grid-template-columns:1fr;gap:10px}
 @media(max-width:800px){.plan-split,.inbox-cols{grid-template-columns:1fr}.plan-right{overflow:visible}.mission-strip{height:auto}#panel{width:100%}#viewport{right:auto}.screen h2{font-size:23px}.screen>.ops-readings{grid-template-columns:100px 1fr}}
 /* Preserve the expanded Linux terminal and compact operational tabs on short screens. */
 @media(max-height:860px){body.desk-view #workstation.ws-expanded .ws-tabs,:is(body[data-mode=global],body[data-mode=incident],body[data-mode=linux]).desk-view .ws-tabs{padding:4px 8px 0;gap:4px}body.desk-view #workstation.ws-expanded .ws-tabs button,:is(body[data-mode=global],body[data-mode=incident],body[data-mode=linux]).desk-view .ws-tabs button{padding:4px 9px;font-size:12px}}
+
+/* Tutorial goal card: the finished customer job and the tutorial steps still to do, on separate lines. */
+#goal-progress{margin:8px 0 0;display:grid;gap:3px;font-size:14px;line-height:1.45}
+#goal-progress .gp-done{color:#9fd3a8}
+#goal-progress .gp-left{color:#e1e3e7;font-weight:600}

@@ -53,6 +53,13 @@ API_COMPAT = (1,)
 PRACTICE_CHAPTERS = (2, 3, '3b', 'lab')
 # Phase 6: derived from the single catalog (legacy aliases SG/JP/US), no longer kept by hand in three files.
 COUNTRY_CODES = global_view.COUNTRY_CODES
+COUNTRY_NAMES = {'SG': '싱가포르', 'JP': '일본', 'US': '미국'}
+
+
+def _object_particle(word):
+    """Korean object particle for the guide's wording (을 after a final consonant, otherwise 를)."""
+    last = word[-1] if word else ''
+    return ('을' if (ord(last) - 0xAC00) % 28 else '를') if '가' <= last <= '힣' else '를'
 SITE_IDS = frozenset(global_view.CATALOG.sites)
 FEATURES = ('global', 'incidents')
 # Engine servers A~D live in column 1 of the 3D hall. The other 20 racks are decoration only.
@@ -170,6 +177,49 @@ class Game:
             'finished': bool(run and run.state.phase == 'finished' and run.state.succeeded and run.request['status'] == 'completed'),
             'reported': bool(rid and rid in self.journey.data['reported']),
         }
+
+    def _tutorial_request(self):
+        """The tutorial customer request as the guide needs it: where it came from and whether it is still on the map.
+        Read-only: a closed request is never re-lit or reopened; only the guide's wording follows the real state."""
+        run = self._tutorial_run()
+        if run is None:
+            return None
+        code = COUNTRY_CODES.get(run.mission['country'])
+        stage = self._stage(run)
+        return {'rid': run.request['id'], 'code': code, 'country': COUNTRY_NAMES.get(code, code), 'company': run.mission['company_name'],
+                'status': REQUEST_LABELS[run.request['status']], 'closed': stage in ('done', 'failed', 'rejected'),
+                'finished': stage == 'done' and self.facts()['finished']}
+
+    def _journey_view(self):
+        """Journey view plus the situation the guide must describe. Completion predicates stay in journey.py: when the
+        request finished before its origin was looked up (its path is dark), the world/origin steps ask for the real
+        origin country by name instead of a lit path that no longer exists, and the card separates the customer job
+        from the tutorial steps still to do."""
+        view = self.journey.view()
+        if self.journey.kind != 'tutorial':
+            return view
+        view['verifyRacks'] = self.verify_racks()
+        req = self._tutorial_request()
+        view['request'] = req
+        cur = view.get('current')
+        if req:
+            view['remaining'] = [s['title'] for g in view['goals'] for s in g['steps'] if not s['done']]
+        if req and req['closed'] and cur and cur['id'] in ('world', 'origin'):
+            ended = '정상 완료됐' if req['finished'] else f'{req["status"]} 상태로 끝났'
+            last = len(view['remaining']) == 1
+            cur = dict(cur)
+            if cur['id'] == 'world':
+                cur['what'] = f'요청 #{req["rid"]} {req["company"]}은 이미 {ended}어요. 이 요청이 어디서 왔는지 [세계지도]를 열어 확인하세요.'
+                cur['why'] = '고객 업무는 끝났지만 튜토리얼의 요청 출처 확인 실습이 남아 있어요.'
+            else:
+                cur['title'] = '완료한 요청의 출처 확인'
+                cur['what'] = (f'요청 #{req["rid"]}은 {ended}습니다. {"마지막으로" if last else "이제"} 이 요청의 출발 국가인 '
+                               f'{req["country"]}({req["code"]}){_object_particle(req["country"])} 지도에서 직접 클릭하세요.')
+                cur['why'] = '끝난 요청은 경로가 소등됩니다. 경로가 꺼져도 요청서에 적힌 출발 국가는 그대로예요.'
+                cur['where'] = f'3D 세계지도의 {req["country"]} 표시 또는 오른쪽 [{req["code"]}] 버튼'
+                cur['target'] = {'kind': 'world-origin', 'code': req['code']}
+            view['current'] = cur
+        return view
 
     def _stage(self, run):
         """One visual stage per request, used by the world map, campus and racks."""
@@ -362,7 +412,7 @@ class Game:
                         'ending': bool(s.global_.result and s.global_.result.get('senior', {}).get('ending')),
                         'qualification': '독립 관제 엔지니어 (교육 수료 · 직무와 별도)'} if isinstance(s, SeniorSession) else None),
             'incident': incident_view.view(s, self._location() if isinstance(s, IncidentSession) else None),
-            'journey': {**self.journey.view(), **({'verifyRacks': self.verify_racks()} if self.journey.kind == 'tutorial' else {})},
+            'journey': self._journey_view(),
             'world': self._world(),
             'racks': {'engine': SERVER_RACKS, 'decor': list(DECOR_RACKS)},
             'responses': {k: v['label'] for k, v in RESPONSES.items()},
@@ -456,6 +506,11 @@ class Game:
         if code == 'KR':
             return {'info': '울산 AIDC 캠퍼스입니다. 요청은 다른 나라에서 이곳으로 들어옵니다.'}
         if not active:
+            req = self._tutorial_request() if self.journey.kind == 'tutorial' else None
+            if req and req['closed'] and req['code'] == code:
+                # The tutorial request's real origin: a correct look-up of a finished request, not a misclick.
+                ended = '정상 완료되어' if req['finished'] else f'{req["status"]} 상태로 끝나'
+                return {'info': f'{req["country"]} · 요청 #{req["rid"]} {req["company"]}의 출발 국가입니다. 요청이 {ended} 경로는 소등됐습니다.'}
             self.journey.misclick()
             origins = sorted({COUNTRY_CODES.get(r.mission['country'], '??') for r in self.session.runs.values()
                               if self._stage(r) not in ('done', 'failed', 'rejected')})
