@@ -1,0 +1,433 @@
+{
+  "checks": [
+    {
+      "name": "original portrait and unchanged first-shift briefing",
+      "pass": true
+    },
+    {
+      "name": "monitor close and return preserve the engine and selected tab",
+      "pass": true
+    },
+    {
+      "name": "repeated preview switches reuse GPU resources and never send an engine action",
+      "pass": true
+    },
+    {
+      "name": "steady-state performance and requested display layouts",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "performance": [
+    {
+      "name": "world-warm",
+      "actual": {
+        "wallMs": 2503.4000000059605,
+        "frames": 601,
+        "fps": 240.07350003937407,
+        "p95Ms": 4.700000002980232
+      },
+      "stats": {
+        "fps": 239.98080153587603,
+        "p95FrameMs": 4.30000000000291,
+        "maxFrameMs": 4.30000000000291,
+        "gpuMs": 3.0686991999999997
+      },
+      "renderer": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "width": 1016,
+        "height": 567,
+        "dpr": 1,
+        "calls": 697,
+        "triangles": 189302,
+        "geometries": 473,
+        "textures": 77,
+        "camera": [
+          0,
+          27,
+          11.499999999999998
+        ],
+        "target": [
+          0,
+          0,
+          -2.6
+        ],
+        "contextLost": false,
+        "location": "world",
+        "illumination": {
+          "ambient": 1.1,
+          "key": 2,
+          "fill": 0.65,
+          "task": [
+            {
+              "color": "ffffff",
+              "intensity": 0,
+              "position": [
+                -8,
+                4.15,
+                -4.25
+              ]
+            },
+            {
+              "color": "ffffff",
+              "intensity": 0,
+              "position": [
+                -5,
+                4.15,
+                2.25
+              ]
+            }
+          ]
+        },
+        "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+        "layers": {
+          "network": true,
+          "cooling": true,
+          "power": true
+        },
+        "nocView": "desk",
+        "clip": [],
+        "clipSlots": 2,
+        "fog": false,
+        "cinematic": false
+      },
+      "heap": {
+        "used": 36397455,
+        "total": 91447971
+      }
+    },
+    {
+      "name": "hall-warm",
+      "actual": {
+        "wallMs": 2503.9000000059605,
+        "frames": 595,
+        "fps": 237.62929829409467,
+        "p95Ms": 4.9000000059604645
+      },
+      "stats": {
+        "fps": 238.4169117062698,
+        "p95FrameMs": 4.30000000000291,
+        "maxFrameMs": 12.39999999999418,
+        "gpuMs": 3.300091199999999
+      },
+      "renderer": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "width": 1016,
+        "height": 567,
+        "dpr": 1,
+        "calls": 861,
+        "triangles": 189830,
+        "geometries": 505,
+        "textures": 90,
+        "camera": [
+          12.999999999999995,
+          20,
+          22.999999999999996
+        ],
+        "target": [
+          -6.4,
+          0,
+          -0.3999999999999999
+        ],
+        "contextLost": false,
+        "location": "hall",
+        "illumination": {
+          "ambient": 1.15,
+          "key": 2.5,
+          "fill": 0.7,
+          "task": [
+            {
+              "color": "ffffff",
+              "intensity": 70,
+              "position": [
+                -8,
+                4.15,
+                -4.25
+              ]
+            },
+            {
+              "color": "ffffff",
+              "intensity": 50,
+              "position": [
+                -5,
+                4.15,
+                2.25
+              ]
+            }
+          ]
+        },
+        "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+        "layers": {
+          "network": true,
+          "cooling": true,
+          "power": true
+        },
+        "nocView": "desk",
+        "clip": [
+          {
+            "normal": [
+              -1,
+              0,
+              0
+            ],
+            "constant": 4.2
+          },
+          {
+            "normal": [
+              0,
+              -1,
+              0
+            ],
+            "constant": 3.93
+          }
+        ],
+        "clipSlots": 2,
+        "fog": false,
+        "cinematic": false
+      },
+      "heap": {
+        "used": 57244903,
+        "total": 96685247
+      }
+    },
+    {
+      "name": "rack-warm",
+      "actual": {
+        "wallMs": 2503.8999999910593,
+        "frames": 601,
+        "fps": 240.02556012706017,
+        "p95Ms": 4.5999999940395355
+      },
+      "stats": {
+        "fps": 239.99999999999997,
+        "p95FrameMs": 4.30000000000291,
+        "maxFrameMs": 4.30000000000291,
+        "gpuMs": 3.4427877333333328
+      },
+      "renderer": {
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "width": 1016,
+        "height": 567,
+        "dpr": 1,
+        "calls": 288,
+        "triangles": 162884,
+        "geometries": 505,
+        "textures": 90,
+        "camera": [
+          -8.7,
+          2.8500000000000005,
+          -3.5000000000000004
+        ],
+        "target": [
+          -12.1,
+          1.45,
+          -5.6
+        ],
+        "contextLost": false,
+        "location": "hall",
+        "illumination": {
+          "ambient": 1.15,
+          "key": 2.5,
+          "fill": 0.7,
+          "task": [
+            {
+              "color": "ffffff",
+              "intensity": 70,
+              "position": [
+                -8,
+                4.15,
+                -4.25
+              ]
+            },
+            {
+              "color": "ffffff",
+              "intensity": 50,
+              "position": [
+                -5,
+                4.15,
+                2.25
+              ]
+            }
+          ]
+        },
+        "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+        "layers": {
+          "network": true,
+          "cooling": true,
+          "power": true
+        },
+        "nocView": "desk",
+        "clip": [
+          {
+            "normal": [
+              -1,
+              0,
+              0
+            ],
+            "constant": 4.2
+          },
+          {
+            "normal": [
+              0,
+              -1,
+              0
+            ],
+            "constant": 3.93
+          }
+        ],
+        "clipSlots": 2,
+        "fog": false,
+        "cinematic": false
+      },
+      "heap": {
+        "used": 51787079,
+        "total": 95898855
+      }
+    }
+  ],
+  "started": "2026-12-05T03:59:40.799Z",
+  "reuse": {
+    "warmupSwitches": 30,
+    "switches": 30,
+    "before": {
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "width": 1016,
+      "height": 567,
+      "dpr": 1,
+      "calls": 257,
+      "triangles": 152626,
+      "geometries": 140,
+      "textures": 66,
+      "camera": [
+        9.3,
+        2.05,
+        3.0499999999999994
+      ],
+      "target": [
+        9.3,
+        1.3,
+        -3.4
+      ],
+      "contextLost": false,
+      "location": "noc",
+      "illumination": {
+        "ambient": 1.15,
+        "key": 2.5,
+        "fill": 0.7,
+        "task": [
+          {
+            "color": "ffffff",
+            "intensity": 55,
+            "position": [
+              8,
+              3.85,
+              -5.5
+            ]
+          },
+          {
+            "color": "ffffff",
+            "intensity": 50,
+            "position": [
+              11,
+              3.85,
+              3.5
+            ]
+          }
+        ]
+      },
+      "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+      "layers": {
+        "network": true,
+        "cooling": true,
+        "power": true
+      },
+      "nocView": "desk",
+      "clip": [
+        {
+          "normal": [
+            1,
+            0,
+            0
+          ],
+          "constant": -4.12
+        }
+      ],
+      "clipSlots": 2,
+      "fog": false,
+      "cinematic": false
+    },
+    "after": {
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 (0x00002F04) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "width": 1016,
+      "height": 567,
+      "dpr": 1,
+      "calls": 257,
+      "triangles": 152626,
+      "geometries": 140,
+      "textures": 66,
+      "camera": [
+        9.3,
+        2.05,
+        3.0499999999999994
+      ],
+      "target": [
+        9.3,
+        1.3,
+        -3.4
+      ],
+      "contextLost": false,
+      "location": "noc",
+      "illumination": {
+        "ambient": 1.15,
+        "key": 2.5,
+        "fill": 0.7,
+        "task": [
+          {
+            "color": "ffffff",
+            "intensity": 55,
+            "position": [
+              8,
+              3.85,
+              -5.5
+            ]
+          },
+          {
+            "color": "ffffff",
+            "intensity": 50,
+            "position": [
+              11,
+              3.85,
+              3.5
+            ]
+          }
+        ]
+      },
+      "quality": "Desktop High · 2048 shadow · SSAO · bloom · FXAA · DPR ≤ 2",
+      "layers": {
+        "network": true,
+        "cooling": true,
+        "power": true
+      },
+      "nocView": "desk",
+      "clip": [
+        {
+          "normal": [
+            1,
+            0,
+            0
+          ],
+          "constant": -4.12
+        }
+      ],
+      "clipSlots": 2,
+      "fog": false,
+      "cinematic": false
+    }
+  },
+  "finished": "2026-12-05T04:00:58.264Z"
+}

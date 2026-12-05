@@ -1,0 +1,18 @@
+[engine] SRS 3D engine ready on http://127.0.0.1:8789  (saves: C:\Users\hahye\AppData\Local\Temp\srs3d-qa-RPIp50)
+[vite] 
+  VITE v7.3.8  ready in 192 ms
+[vite]   ➜  Local:   http://127.0.0.1:5189/
+PASS public career map and senior lock
+[engine] SRS 3D engine ready on http://127.0.0.1:8789  (saves: C:\Users\hahye\AppData\Local\Temp\srs3d-qa-RPIp50)
+PASS free none: start, jobs, restart, finish
+[engine] SRS 3D engine ready on http://127.0.0.1:8789  (saves: C:\Users\hahye\AppData\Local\Temp\srs3d-qa-RPIp50)
+[engine] SRS 3D engine ready on http://127.0.0.1:8789  (saves: C:\Users\hahye\AppData\Local\Temp\srs3d-qa-RPIp50)
+PASS seeded challenge: real incidents, recovery, report, finish; same seed replay
+[engine] SRS 3D engine ready on http://127.0.0.1:8789  (saves: C:\Users\hahye\AppData\Local\Temp\srs3d-qa-RPIp50)
+PASS different seed standard produces distinct incident layout
+PASS story chapters 1 to 5 through first public menu
+PASS regular global three shifts through UI
+PASS regular incident three shifts through UI
+PASS Linux five shifts through UI, education remains separate
+[engine] SRS 3D engine ready on http://127.0.0.1:8789  (saves: C:\Users\hahye\AppData\Local\Temp\srs3d-qa-RPIp50)
+PASS senior evaluation 1 and 2, restart, ending, free branch

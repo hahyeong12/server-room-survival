@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><title>서버실 생존기 · 아트디렉션 전후 비교</title>
+<style>body{font:16px/1.6 system-ui;background:#20242a;color:#edf1f5;margin:24px}select,button,a{font:inherit;color:#d3e5ff}select,button{background:#343b47;border:1px solid #657285;padding:8px}header{position:sticky;top:0;background:#20242af5;padding:12px 0}main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}figure{margin:0}img{width:100%;height:auto;border:1px solid #596270}figcaption{margin:8px 0}p{color:#bcc8d8}a{padding-right:20px}@media(max-width:950px){main{grid-template-columns:1fr}}</style>
+<header><h1>현실적인 시설과 국소 상태 표시</h1><select id="scene" aria-label="비교 장면"></select>
+<button id="previous">이전</button> <button id="next">다음</button>
+<p>기존 claude-final과 같은 실제 UI 경로의 최종 캡처입니다. 이미지 편집·합성 없이 원본을 표시합니다.</p>
+<a href="../visual-polish/art-before-20261205/report.json">새 기준선 3/3</a><a href="pass1/report.json">1차 검수</a><a href="final/report.json">최종 검수</a></header>
+<main><figure><figcaption>이전 2차 개선 · claude-final</figcaption><a id="beforeLink"><img id="before" alt="이전 장면"></a></figure><figure><figcaption>최종 아트디렉션 · final</figcaption><a id="afterLink"><img id="after" alt="수정 후 장면"></a></figure></main>
+<p>밝기·재질·표식 가림을 이미지 도구로 직접 검토했습니다. 자동 PASS는 미술 품질의 보증이 아닙니다. 이미지를 클릭하면 원본 크기로 열립니다.</p>
+<script>
+const names=[['02-world','세계지도'],['03-campus','울산 캠퍼스'],['04-noc','관제실 전체'],['05-desk','내 자리'],['06-plan-a','배정안 A'],['06-plan-b','배정안 B'],['06-plan-1920','배정 미리보기 1920'],['06-plan-zoom150-equivalent','배정 미리보기 1280'],['07-selected-rack','실제 선택 랙'],['07-gpu-running','GPU 점유'],['07-aisle','통로'],['07-hall-ceiling','서버동 천장'],['08-cooling','냉각 플랜트'],['08-network','네트워크동'],['09-fault','장애'],['09-recovered','복구'],['10-success','결과']];
+const scenes=document.querySelector('#scene');for(const [name,title] of names)scenes.add(new Option(title,name));
+function show(){const n=scenes.value;for(const [id,url]of [['before','../visual-polish/claude-final/'+n+'.png'],['after','final/'+n+'.png']]){document.getElementById(id).src=url;document.getElementById(id+'Link').href=url;}}
+scenes.onchange=show;for(const [id,dir]of [['previous',-1],['next',1]])document.getElementById(id).onclick=()=>{scenes.selectedIndex=(scenes.selectedIndex+dir+scenes.length)%scenes.length;show();};show();
+</script></html>

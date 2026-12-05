@@ -1,0 +1,87 @@
+{
+  "tag": "art-direction-regression-20261205",
+  "startedAt": "2026-12-05T04:01:10.577Z",
+  "checks": [
+    {
+      "name": "submission-ux",
+      "pass": true,
+      "code": 0,
+      "ms": 150273,
+      "total": 4,
+      "errors": []
+    },
+    {
+      "name": "release",
+      "pass": true,
+      "code": 0,
+      "ms": 109430,
+      "total": 7,
+      "errors": []
+    },
+    {
+      "name": "linux",
+      "pass": true,
+      "code": 0,
+      "ms": 123086,
+      "total": 10,
+      "errors": []
+    },
+    {
+      "name": "story",
+      "pass": true,
+      "code": 0,
+      "ms": 356275,
+      "total": 9,
+      "errors": []
+    },
+    {
+      "name": "phase10",
+      "pass": true,
+      "code": 0,
+      "ms": 163032,
+      "total": 6,
+      "errors": []
+    },
+    {
+      "name": "global-senior",
+      "pass": true,
+      "code": 0,
+      "ms": 2016254,
+      "total": 9,
+      "errors": []
+    },
+    {
+      "name": "python-headless",
+      "pass": true,
+      "code": 0,
+      "ms": 114616,
+      "errors": []
+    },
+    {
+      "name": "adapter",
+      "pass": true,
+      "code": 0,
+      "ms": 16022,
+      "errors": []
+    },
+    {
+      "name": "javascript",
+      "pass": true,
+      "code": 0,
+      "ms": 191,
+      "errors": []
+    },
+    {
+      "name": "build",
+      "pass": true,
+      "code": 0,
+      "ms": 1075,
+      "errors": []
+    }
+  ],
+  "finishedAt": "2026-12-05T04:52:00.840Z",
+  "summary": {
+    "pass": 10,
+    "total": 10
+  }
+}
