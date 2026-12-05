@@ -1,0 +1,184 @@
+{
+  "tag": "claude-final",
+  "checks": [
+    {
+      "name": "A first-time player: clean profile → tutorial new start → real 3D opening → briefing → real tutorial work",
+      "pass": true,
+      "ms": 21710
+    },
+    {
+      "name": "B existing browser (seen.v1 = 1): story new start still plays the opening, then the story briefing",
+      "pass": true,
+      "ms": 14676
+    },
+    {
+      "name": "C save → reload → 이어하기: no opening, same game, place and work restored",
+      "pass": true,
+      "ms": 11244
+    },
+    {
+      "name": "D Esc skip → briefing; replay plays fully and returns to the same place with the engine unchanged",
+      "pass": true,
+      "ms": 24605
+    },
+    {
+      "name": "E every accessible new-start mode plays the opening first; a failed create plays nothing and keeps the old game",
+      "pass": true,
+      "ms": 16096
+    }
+  ],
+  "screenshots": [
+    "A-01-menu-clean-profile.png",
+    "A-02-opening-world.png",
+    "A-03-opening-campus.png",
+    "A-04-briefing-after-opening.png",
+    "A-05-tutorial-work.png",
+    "B-01-opening-story.png",
+    "B-02-story-briefing.png",
+    "C-01-reload-resumed.png",
+    "C-02-menu-continue.png",
+    "D-01-after-esc.png",
+    "D-02-replay-playing.png",
+    "D-03-after-replay.png",
+    "E-free-opening.png",
+    "E-free-after.png",
+    "E-practice-opening.png",
+    "E-practice-after.png",
+    "E-incident_practice-opening.png",
+    "E-incident_practice-after.png",
+    "E-linux_practice-opening.png",
+    "E-linux_practice-after.png",
+    "E-global_free-opening.png",
+    "E-global_free-after.png",
+    "E-failed-create.png"
+  ],
+  "errors": [],
+  "traces": {
+    "A": {
+      "frames": 2997,
+      "firstOpeningFrame": 25,
+      "firstTalkFrame": 2812,
+      "overlapFrames": 0,
+      "titles": [
+        "세계를 잇는 통신망",
+        "대한민국 · 울산",
+        "울산미포국가산단 인근",
+        "울산 AIDC 캠퍼스 · 관제동",
+        "관제동 운영석 03 · 내 자리"
+      ]
+    },
+    "B": {
+      "frames": 3054,
+      "firstOpeningFrame": 17,
+      "firstTalkFrame": 2899,
+      "overlapFrames": 0,
+      "titles": [
+        "세계를 잇는 통신망",
+        "대한민국 · 울산",
+        "울산미포국가산단 인근",
+        "울산 AIDC 캠퍼스 · 관제동",
+        "관제동 운영석 03 · 내 자리"
+      ]
+    },
+    "D-skip": {
+      "frames": 535,
+      "firstOpeningFrame": 20,
+      "firstTalkFrame": 352,
+      "overlapFrames": 0,
+      "titles": [
+        "세계를 잇는 통신망"
+      ]
+    },
+    "D-replay": {
+      "frames": 4001,
+      "firstOpeningFrame": 22,
+      "firstTalkFrame": -1,
+      "overlapFrames": 0,
+      "titles": [
+        "세계를 잇는 통신망",
+        "대한민국 · 울산",
+        "울산미포국가산단 인근",
+        "울산 AIDC 캠퍼스 · 관제동"
+      ]
+    },
+    "E-free": {
+      "frames": 496,
+      "firstOpeningFrame": 15,
+      "firstTalkFrame": -1,
+      "overlapFrames": 0,
+      "titles": [
+        "세계를 잇는 통신망"
+      ]
+    },
+    "E-practice": {
+      "frames": 1016,
+      "firstOpeningFrame": 36,
+      "firstTalkFrame": 670,
+      "overlapFrames": 0,
+      "titles": [
+        "세계를 잇는 통신망"
+      ]
+    },
+    "E-incident_practice": {
+      "frames": 1500,
+      "firstOpeningFrame": 60,
+      "firstTalkFrame": 984,
+      "overlapFrames": 0,
+      "titles": [
+        "세계를 잇는 통신망"
+      ]
+    },
+    "E-linux_practice": {
+      "frames": 1996,
+      "firstOpeningFrame": 84,
+      "firstTalkFrame": 1316,
+      "overlapFrames": 0,
+      "titles": [
+        "세계를 잇는 통신망"
+      ]
+    },
+    "E-global_free": {
+      "frames": 2480,
+      "firstOpeningFrame": 115,
+      "firstTalkFrame": 1620,
+      "overlapFrames": 0,
+      "titles": [
+        "세계를 잇는 통신망"
+      ]
+    }
+  },
+  "modes": [
+    {
+      "mode": "free",
+      "game": "free",
+      "opening": true,
+      "briefingAfter": true
+    },
+    {
+      "mode": "practice",
+      "game": "story",
+      "opening": true,
+      "briefingAfter": true
+    },
+    {
+      "mode": "incident_practice",
+      "game": "incident",
+      "opening": true,
+      "briefingAfter": true
+    },
+    {
+      "mode": "linux_practice",
+      "game": "linux",
+      "opening": true,
+      "briefingAfter": true
+    },
+    {
+      "mode": "global_free",
+      "game": "global",
+      "opening": true,
+      "briefingAfter": true
+    }
+  ],
+  "browser": "158.0.8127.108",
+  "pass": true
+}

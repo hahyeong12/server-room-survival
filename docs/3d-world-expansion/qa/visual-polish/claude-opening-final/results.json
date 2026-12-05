@@ -1,0 +1,87 @@
+{
+  "tag": "claude-opening-final",
+  "startedAt": "2026-12-05T06:49:33.565Z",
+  "checks": [
+    {
+      "name": "submission-ux",
+      "pass": true,
+      "code": 0,
+      "ms": 141893,
+      "total": 4,
+      "errors": []
+    },
+    {
+      "name": "release",
+      "pass": true,
+      "code": 0,
+      "ms": 99228,
+      "total": 7,
+      "errors": []
+    },
+    {
+      "name": "linux",
+      "pass": true,
+      "code": 0,
+      "ms": 117447,
+      "total": 10,
+      "errors": []
+    },
+    {
+      "name": "story",
+      "pass": true,
+      "code": 0,
+      "ms": 336589,
+      "total": 9,
+      "errors": []
+    },
+    {
+      "name": "phase10",
+      "pass": true,
+      "code": 0,
+      "ms": 158626,
+      "total": 6,
+      "errors": []
+    },
+    {
+      "name": "global-senior",
+      "pass": true,
+      "code": 0,
+      "ms": 2007800,
+      "total": 9,
+      "errors": []
+    },
+    {
+      "name": "python-headless",
+      "pass": true,
+      "code": 0,
+      "ms": 122223,
+      "errors": []
+    },
+    {
+      "name": "adapter",
+      "pass": true,
+      "code": 0,
+      "ms": 16108,
+      "errors": []
+    },
+    {
+      "name": "javascript",
+      "pass": true,
+      "code": 0,
+      "ms": 191,
+      "errors": []
+    },
+    {
+      "name": "build",
+      "pass": true,
+      "code": 0,
+      "ms": 1077,
+      "errors": []
+    }
+  ],
+  "finishedAt": "2026-12-05T07:39:34.756Z",
+  "summary": {
+    "pass": 10,
+    "total": 10
+  }
+}

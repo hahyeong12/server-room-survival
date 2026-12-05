@@ -101,6 +101,12 @@
 - 검증: `scripts/art-direction-qa.mjs --tag=새이름`(8816/5216, 23장·슬롯·조명 복원), `art-direction-detail-qa.mjs --tag=새이름`(8817/5217), 직렬 회귀 `visual-regression.mjs --tag=새이름`, 보호 `protect_art_direction.py check`(3,892개, 실행 중 게임의 `.db.lock`은 잠긴 동안 크기·시각만 기록되므로 게임 종료 후 해시 불일치로 보일 수 있음: 크기·시각·DB 본체로 확인)·`protect_visual.py check`·`protect_submission.py check`. 기록: `QA_REPORT_ART_DIRECTION.md`·`WORK_LOG_ART_DIRECTION.md`, 비교 `qa/art-direction/comparison.html`(Codex)·`comparison-claude.html`(3단계).
 - 3차 최종 제출 검수·main 병합은 사용자 요청 없이 시작하지 않습니다.
 
+## 오프닝 흐름 수정 인계 (Issue #12)
+
+- 같은 브랜치 `experiment/pre-submission-visual-polish` (Claude Code). 흐름: 모드 선택 → (엔진 `POST /games` 성공 뒤) 오프닝 → 해당 모드 브리핑 → 실제 업무. `world-main.js` `newGame()`만 `startOpening('new-game')`을 부르며 이어하기·새로고침·`retryChapter`·`startCheckpoint`·생성 실패는 재생하지 않습니다.
+- 재생 중(`openingActive`)에는 대화·코치·메뉴·결과 창·자동 시간을 막고 지도는 게임 없는 중립 상태로 그립니다. 끝나면 `openingReturn`(경로·관제실 보기·방·시설)으로 돌아갑니다. [오프닝 다시 보기]는 `srs3d.opening.played.v2`(실제 재생·건너뛰기 기록)가 있을 때만 보입니다. 옛 `srs3d.opening.seen.v1`은 지우지 않고 무시합니다.
+- 회귀 QA는 `srs3d.qa.skip-opening=1`로만 오프닝을 생략합니다(기존 스크립트에 반영). 오프닝 자체 검증은 생략 없는 `scripts/opening-qa.mjs --tag=새이름`(8820/5220, A~E 5개, 프레임 추적)입니다. `qa-lib`의 기본 포트(8775/5175)를 실행 중인 게임이 쓰면 `SRS_QA_DEFAULT_ENGINE_PORT`/`SRS_QA_DEFAULT_VITE_PORT`로 옮깁니다(사용 중인 포트는 여전히 거부). 기록: `docs/3d-world-expansion/QA_REPORT_OPENING.md`.
+
 ## 프로젝트 정보
 
 - 프로젝트명: 서버실 생존기 (Server Room Survival)

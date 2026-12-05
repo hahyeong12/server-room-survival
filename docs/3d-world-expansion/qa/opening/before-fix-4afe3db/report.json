@@ -1,0 +1,38 @@
+{
+  "commit": "4afe3db",
+  "observations": [
+    {
+      "case": "clean profile, page load",
+      "gameId": null,
+      "opening": true,
+      "talk": false,
+      "menu": false,
+      "replay": true
+    },
+    {
+      "case": "clean profile, after Esc → tutorial 새로 시작",
+      "mode": "tutorial",
+      "cinematic": false,
+      "opening": false,
+      "talk": true,
+      "menu": false,
+      "replay": true
+    },
+    {
+      "case": "seen.v1=1, page load",
+      "opening": false,
+      "talk": false,
+      "menu": true,
+      "replay": true
+    },
+    {
+      "case": "seen.v1=1, story 새로 시작",
+      "mode": "story",
+      "cinematic": false,
+      "opening": false,
+      "talk": true,
+      "menu": false,
+      "replay": true
+    }
+  ]
+}
