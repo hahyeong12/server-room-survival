@@ -7,7 +7,7 @@ import {createScene} from './scene.js';
 import {createWorldStore,LOCATIONS,COUNTRIES,FACILITIES,breadcrumbs} from './world-store.js';
 import {readings,STATES} from './model.js';
 import {COOLING,coolingView,powerView,upsView,networkView,hallView} from './facility-ops.js';
-import {OPENING,OPENING_SECONDS,OPENING_STORAGE_KEY} from './opening.js';
+import {OPENING,OPENING_SECONDS} from './opening.js';
 import {createEngineClient} from './api.js';
 import {focusRequest,requestById,isOpen,STAGE_LABEL,MODE_NAMES,COUNTRY_NAMES,serverOfRack,termsLine,allowedLine,engineTotals,storyGoal,freeGoal,planRacks,placeName,isGlobal,globalGoal,inboxRows,inboxCounts,INBOX_FILTERS,INBOX_SORTS,planKey,plansFresh} from './game-view.js';
 import {focusPath,activePaths,litSites,pathName,SITE_PATHS} from './network-data.js';
@@ -29,7 +29,7 @@ document.querySelector('#app').innerHTML=`
 <header class="topbar"><a class="brand" href="#noc"><span class="brand-icon">▤</span><span>SERVER ROOM<span class="brand-sub">SURVIVAL / ULSAN AIDC</span></span></a>
 <div class="mode-badge" id="mode-badge">게임 선택 전</div>
 <div id="clock" aria-label="가상 시각과 시간 진행"><span class="clock-label">가상 시각</span><strong id="clock-time">—</strong><span class="time-btns"><button data-advance="10" title="가상 시간 10분 진행">+10분</button><button id="auto-toggle" data-auto aria-pressed="false" title="작업이 진행되는 동안 엔진에 10분씩 자동으로 진행을 요청합니다">▶ 자동 진행</button><button id="auto-speed" data-auto-speed title="자동 진행 속도 (10분당 3초 / 1.5초)">1×</button><button id="time-more" aria-expanded="false" title="더 긴 시간 한 번에 진행">⋯</button><span id="time-more-box" hidden><button data-advance="30">+30분</button><button data-advance="60">+60분</button></span></span><span id="auto-state" aria-live="polite"></span></div>
-<div class="top-right"><button id="menu-open">메뉴 · 모드</button><button id="opening-replay">오프닝 다시 보기</button><button id="help-open">플레이 안내</button></div></header>
+<div class="top-right"><button id="menu-open">메뉴 · 모드</button><button id="opening-replay" hidden>오프닝 다시 보기</button><button id="help-open">플레이 안내</button></div></header>
 <div class="routebar"><button id="back" aria-label="상위 공간으로 복귀">← 상위 공간</button><nav id="breadcrumbs" aria-label="현재 위치"></nav><span class="route-note">이동·카메라·조회는 시간·자원·점수를 바꾸지 않습니다</span></div>
 <main>
 <section id="viewport" aria-label="3D 세계 탐색"><div class="scene-heading"><div id="scene-eyebrow" class="eyebrow"></div><h1 id="scene-title"></h1><p id="scene-description"></p></div>
@@ -65,7 +65,7 @@ document.querySelector('#app').innerHTML=`
 const $=id=>document.getElementById(id),store=createWorldStore(),api=createEngineClient();
 const GAME_KEY='srs3d.game.v1';
 let scene,lastViewKey=null,frame=0,lastTime=performance.now(),lastPerf=0,perfOpen=false,reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let openingActive=false,openingStart=0,openingResult=null,openingLocation=null,transitTimer=0,toastTimer=0;
+let openingActive=false,openingStart=0,openingResult=null,openingLocation=null,openingReturn=null,openingReason='',transitTimer=0,toastTimer=0;
 let gameId=null,engine={online:null,message:''},pending=0;
 let autoTime=null;   // created after send() (Issue #11 P2)
 const ui={shownProgress:{},tab:'inbox',plans:{},planLoading:{},diagnosis:{},conversation:{},talkPage:0,talkKey:'',talkClosed:'',filter:'open',sort:'arrival'};
@@ -110,7 +110,10 @@ async function openGame(snapshotOrId){
   const route=res.game.journey?.route||'noc';store.state.navigation.nocView='desk';store.navigate(route);history.replaceState(null,'',`#${route}`);
   menu.hide();return true;
 }
-async function newGame(mode,chapter,options){const res=await api.create(mode,chapter,options);if(!res.ok){toast(res.message||'새 게임을 시작할 수 없습니다.','hint');if(res.offline)setEngine(false,res.message);return false;}return openGame(res.game);}
+// A newly created session (any mode's [새로 시작]) plays the opening before its briefing. 이어하기, reload, retry and
+// chapter checkpoints reopen an existing journey and never replay it. A failed create plays nothing and keeps the old save.
+async function newGame(mode,chapter,options){const res=await api.create(mode,chapter,options);if(!res.ok){toast(res.message||'새 게임을 시작할 수 없습니다.','hint');if(res.offline)setEngine(false,res.message);return false;}
+  const ok=await openGame(res.game);if(ok&&!openingSkippedForQA())startOpening('new-game');return ok;}
 // [현재 장 재도전] / chapter select: the engine copies the chapter-start checkpoint into a NEW slot; the current save stays.
 async function retryChapter(){if(!gameId)return false;const res=await api.retry(gameId);logAction({type:'retry'},res);if(!res.ok){toast((res.message||'재도전을 준비할 수 없습니다.')+(res.hint?` · ${res.hint}`:''),'hint');return false;}toast(`새 슬롯에서 재도전 · ${res.game.story?.chapter?.heading??(res.game.global?`교대 ${res.game.global.shift}`:'')} (이전 저장은 그대로)`);return openGame(res.game);}
 async function startCheckpoint(id,chapter){const res=await api.checkpoint(id,chapter);logAction({type:'checkpoint',id,chapter},res);if(!res.ok){toast(res.message||'장 시작 기록을 열 수 없습니다.','hint');return false;}return openGame(res.game);}
@@ -164,7 +167,7 @@ autoTime=createAutoTime({game:()=>game(),send:(a,o)=>send(a,o),toast:(t,tone)=>t
   blocked:()=>document.hidden?'탭이 숨겨져 있음':!menu.hidden()?'메뉴를 보는 중':$('screen-dialog').open?'결과 화면':routeModal.isOpen()?'경로 지도':$('help').open?'플레이 안내':!$('talk').hidden?'선배 대화':openingActive?'오프닝':pending>0?'엔진 응답 대기':document.activeElement?.matches?.('#workstation input,#workstation textarea,#workstation select,#panel input,#panel select')?'입력 중':''});
 $('auto-toggle').addEventListener('click',()=>autoTime.toggle());$('auto-speed').addEventListener('click',()=>autoTime.speed());
 $('time-more').addEventListener('click',()=>{const box=$('time-more-box'),open=box.hidden;box.hidden=!open;$('time-more').setAttribute('aria-expanded',String(open));});
-$('opening-skip').addEventListener('click',()=>finishOpening('skipped'));$('opening-replay').addEventListener('click',()=>startOpening());
+$('opening-skip').addEventListener('click',()=>finishOpening('skipped'));$('opening-replay').addEventListener('click',()=>startOpening('replay'));
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&openingActive){e.preventDefault();finishOpening('skipped');return;}
   // Esc returns an expanded Linux terminal to its normal size (no other Esc meaning on the monitor). Draft/history are kept.
@@ -625,7 +628,7 @@ function renderTalk(){
 
 function render(){
   const state=store.state,nav=state.navigation,route=nav.route,viewKey=`${route}:${nav.nocView}:${nav.room}`;
-  document.body.dataset.route=route;document.body.dataset.mode=game()?.mode||'';
+  document.body.dataset.route=route;document.body.dataset.mode=game()?.mode||'';$('opening-replay').hidden=!openingPlayed();
   if(scene&&!openingActive&&lastViewKey!==viewKey){scene.setLocation(route,lastViewKey===null,nav.nocView,nav.room);lastViewKey=viewKey;}
   $('scene-eyebrow').textContent=LOCATIONS[route].subtitle;$('scene-title').textContent=routeTitle(route);$('scene-description').textContent=descriptions[route];
   $('scene-code').textContent=({world:'GLOBAL / KR-CENTRED',noc:'NOC / 01',campus:'ULSAN / 01',hall:'HALL / 01',room:`ROOM / ${nav.room}`})[route];$('scene-footnote').textContent=route==='room'&&isIncident(game())?'시설 내부 모식 / 계기 = Python 엔진 사건 상태 (교육용 가상 값)':notes[route];
@@ -743,21 +746,33 @@ const menu=(()=>{
   return {show,hide,hidden:()=>!shown};
 })();
 
-// ---------- opening (skippable, once per browser unless replayed). No game state is touched. ----------
-function openingSeen(){try{return localStorage.getItem(OPENING_STORAGE_KEY)==='1';}catch{return false;}}
-function startOpening(){
-  if(openingActive||!scene)return;
+// ---------- opening: plays when a new game starts, before its briefing; replayable once seen. No game state is touched. ----------
+// played.v2 is written only when the cinematic actually starts, so [오프닝 다시 보기] never appears before a first viewing.
+// The old seen.v1 flag is left as it is and no longer suppresses the opening. The QA key is for existing automated
+// regressions only; the dedicated opening QA never sets it.
+const OPENING_PLAYED_KEY='srs3d.opening.played.v2',QA_SKIP_OPENING_KEY='srs3d.qa.skip-opening';
+function stored(key){try{return localStorage.getItem(key);}catch{return null;}}
+function openingPlayed(){return openingResult!==null||openingActive||stored(OPENING_PLAYED_KEY)==='1';}
+function openingSkippedForQA(){return stored(QA_SKIP_OPENING_KEY)==='1';}
+function startOpening(reason='replay'){
+  if(openingActive||!scene)return false;
+  const nav=store.state.navigation;openingReturn={route:nav.route,nocView:nav.nocView,room:nav.room,facility:nav.facility};openingReason=reason;
+  try{localStorage.setItem(OPENING_PLAYED_KEY,'1');}catch{/* private mode: replay stays available for this page */}
   openingActive=true;openingStart=performance.now();openingLocation=null;document.body.classList.add('cinematic');$('opening').hidden=false;$('workstation').hidden=true;$('talk').hidden=true;coach.render();
   scene.playCinematic(OPENING,{onSegment:(i,k)=>{
     $('opening-step').textContent=`${String(i+1).padStart(2,'0')} / ${String(OPENING.length).padStart(2,'0')}`;$('opening-title').textContent=k.title;$('opening-sub').textContent=k.sub;
     if(openingLocation!==null&&openingLocation!==k.location){const f=$('opening-fade');f.classList.remove('cut');void f.offsetWidth;f.classList.add('cut');}openingLocation=k.location;
   },onDone:()=>finishOpening('completed')});
+  render();return true;
 }
 function finishOpening(how){
   if(!openingActive)return;scene.stopCinematic();openingActive=false;openingResult={how,seconds:+((performance.now()-openingStart)/1000).toFixed(2)};
-  try{localStorage.setItem(OPENING_STORAGE_KEY,'1');}catch{/* private mode: replay simply stays available */}
-  document.body.classList.remove('cinematic');$('opening').hidden=true;lastViewKey=null;store.setNocView('desk');
-  const route=game()?store.state.navigation.route:'noc';store.navigate(route);render();
+  openingResult.reason=openingReason;
+  // Return to exactly where the player was (new game: the journey's recorded place at the desk). Local view only.
+  document.body.classList.remove('cinematic');$('opening').hidden=true;lastViewKey=null;
+  const back=openingReturn||{route:'noc',nocView:'desk'};openingReturn=null;const nav=store.state.navigation;
+  nav.nocView=back.nocView||'desk';if(back.room)nav.room=back.room;if(back.facility)nav.facility=back.facility;
+  store.navigate(game()?back.route:'noc');render();
   if(!gameId)menu.show();
 }
 function openingProgress(){const c=scene.cinematicState();if(!c)return 0;return (OPENING.slice(0,c.index).reduce((s,k)=>s+k.duration,0)+c.t)/OPENING_SECONDS;}
@@ -770,7 +785,7 @@ const linuxPane=createLinuxPane({el,button,send,ui,render,toast});
 store.subscribe(render);
 $('screen-dialog').addEventListener('close',()=>render());
 try{
-  scene=createScene($('viewport'),store.state.facility,id=>selectRack(id),{worldMode:true,getState:()=>store.state,reducedMotion:()=>reducedMotion,
+  scene=createScene($('viewport'),store.state.facility,id=>selectRack(id),{worldMode:true,getState:()=>openingActive?{...store.state,game:null}:store.state,reducedMotion:()=>reducedMotion,
     onPick:id=>{const [type,key]=id.split(':');if(type==='country'){const code=pickCode(key);if(code)selectCountry(code);}if(type==='facility')selectFacility(key,'pick');},
     onEnter:id=>{const [type,key]=id.split(':');if(type==='facility')enterFacility(key,'dblclick');}});
   const hash=location.hash.slice(1);if(hash&&!store.navigate(hash))history.replaceState(null,'','#noc');render();$('loading').hidden=true;
@@ -778,10 +793,10 @@ try{
     const health=await api.health();setEngine(!!health.ok,health.message);
     let saved=null;try{saved=sessionStorage.getItem(GAME_KEY);}catch{}
     if(health.ok&&saved)await openGame(saved);
-    if(!openingSeen())startOpening();else if(!gameId)menu.show();
+    if(!gameId)menu.show();
     render();
   })();
-  window.worldQA=Object.freeze({snapshot:()=>({state:store.snapshot(),game:store.snapshot().game,gameId,engine:{...engine},pending,ui:{tab:ui.tab,talkPage:ui.talkPage,menu:!menu.hidden()},renderer:scene.snapshot(),stats:{...stats},heap:performance.memory?{used:performance.memory.usedJSHeapSize,total:performance.memory.totalJSHeapSize}:null,visuals:scene.visuals(),worldMarkers:{SG:scene.worldMarker('SG'),JP:scene.worldMarker('JP'),US:scene.worldMarker('US'),KR:scene.worldMarker('KR')},ui2:{filter:ui.filter,sort:ui.sort},cooling:scene.coolingVisual(),deskScreen:scene.deskScreenKey(),network:scene.networkVisual?.()??null,interior:scene.interiorVisual?.()??null,rack:scene.rackVisual?.()??null,slots:scene?.slotVisual?.()??null,opening:{active:openingActive,state:scene.cinematicState(),result:openingResult,seconds:OPENING_SECONDS},coach:coach.state(),screens:screens.state()}),
+  window.worldQA=Object.freeze({snapshot:()=>({state:store.snapshot(),game:store.snapshot().game,gameId,engine:{...engine},pending,ui:{tab:ui.tab,talkPage:ui.talkPage,menu:!menu.hidden()},renderer:scene.snapshot(),stats:{...stats},heap:performance.memory?{used:performance.memory.usedJSHeapSize,total:performance.memory.totalJSHeapSize}:null,visuals:scene.visuals(),worldMarkers:{SG:scene.worldMarker('SG'),JP:scene.worldMarker('JP'),US:scene.worldMarker('US'),KR:scene.worldMarker('KR')},ui2:{filter:ui.filter,sort:ui.sort},cooling:scene.coolingVisual(),deskScreen:scene.deskScreenKey(),network:scene.networkVisual?.()??null,interior:scene.interiorVisual?.()??null,rack:scene.rackVisual?.()??null,slots:scene?.slotVisual?.()??null,opening:{active:openingActive,reason:openingActive?openingReason:null,played:openingPlayed(),replayVisible:!$('opening-replay').hidden,state:scene.cinematicState(),result:openingResult,seconds:OPENING_SECONDS},coach:coach.state(),screens:screens.state()}),
     actions:()=>actionLog.map(x=>({...x})),idle:()=>api.idle().then(()=>pending),projectAsset:id=>scene.projectAsset(id),projectWorld:id=>scene.projectWorld(id),projectPoint:p=>scene.projectPoint?.(p)??null,cameraState:()=>scene.cameraState()});
   function animate(now){const dt=Math.min((now-lastTime)/1000,.1),raw=now-lastTime;lastTime=now;
     if(!document.hidden){scene.pollGpuTimer();const timed=frame%30===0;if(timed)scene.beginGpuTimer();scene.animate(dt);if(timed)scene.endGpuTimer();const gpu=scene.pollGpuTimer();if(timed&&gpu!==null){gpuTimes.push(gpu);if(gpuTimes.length>60)gpuTimes.shift();}frameTimes.push(raw);if(frameTimes.length>300)frameTimes.shift();frame++;

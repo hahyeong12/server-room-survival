@@ -8,6 +8,8 @@ const U = COUNTRIES.KR, ulsan = toMap(U.lon, U.lat, .3);
 export const WORLD_POSE = Object.freeze({ eye: [0, 27, 11.5], target: [0, 0, -2.6] });
 export const DESK_POSE = Object.freeze({ eye: [9.3, 2.05, 3.05], target: [9.3, 1.3, -3.4] });
 export const NOC_OVERVIEW_POSE = Object.freeze({ eye: [17.5, 8.2, 10.5], target: [9.2, 1.2, -2.2] });
+// Legacy first-visit flag (kept for older saves of browser state). It no longer suppresses the opening: a new game
+// always plays it; world-main.js records an actual viewing in 'srs3d.opening.played.v2'.
 export const OPENING_STORAGE_KEY = 'srs3d.opening.seen.v1';
 
 export const OPENING = Object.freeze([
